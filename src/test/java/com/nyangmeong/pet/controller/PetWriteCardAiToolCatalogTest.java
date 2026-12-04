@@ -43,7 +43,7 @@ import com.nyangmeong.pet.service.PointService;
  * [검사 - 반려동물 쓰기 AI 카드 도구]
  * - draft_pet : 칸·필수·코드·조건부 규칙
  * - 공동양육 초대·착용·구매 : 번호 목록 칸은 array + itemType
- * - set_representative_pet·reject·cancel : 본문 없이 경로 칸만
+ * - set_representative_pet·reject·cancel : 본문 없이 경로 칸만 있음
  */
 @WebMvcTest(controllers = {AiToolCatalogController.class, PetController.class, CaregiverInvitationController.class,
         CareMissionController.class, PointController.class, PointLedgerController.class,
@@ -224,3 +224,4 @@ class PetWriteCardAiToolCatalogTest {
                 .andExpect(jsonPath(t + ".params.*", hasSize(3)));
     }
 }
+

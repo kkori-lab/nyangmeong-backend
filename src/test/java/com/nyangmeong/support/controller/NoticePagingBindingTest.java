@@ -35,7 +35,7 @@ import com.nyangmeong.support.service.NoticeService;
 
 /**
  * [검사 - 공지사항 목록 페이지 쿼리 바인딩]
- * - page·size 가 PageQuery 로 service 까지 넘어가는지 (FN-CSC-001-04)
+ * - page/size가 PageQuery로 service까지 넘어가는지 (FN-CSC-001-04)
  */
 @WebMvcTest(controllers = NoticeController.class)
 @Import({SecurityConfig.class, JwtTokenProvider.class, JwtProperties.class, TokenCookies.class,

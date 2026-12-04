@@ -41,7 +41,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [관찰 컨트롤러]
- * - SCR-HLT-002 관찰 항목 목록·등록·종료, 관찰 회차 목록·사진·추가·수정·삭제 (docs/api/health.md)
+ * - 관찰 항목 목록/등록/종료, 관찰 회차 목록/사진/추가/수정/삭제
  */
 @RestController
 @RequiredArgsConstructor

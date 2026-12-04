@@ -23,7 +23,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [건강기록 대시보드 고른 항목 컨트롤러]
- * - 반려동물별 고른 항목·순서 조회·저장, 튜토리얼 저장은 회원의 모든 반려동물에 한꺼번에 (docs/api/health.md)
+ * - 반려동물별 고른 항목/순서 조회/저장, 튜토리얼 저장은 회원의 모든 반려동물에 한꺼번에
  */
 @RestController
 @RequiredArgsConstructor

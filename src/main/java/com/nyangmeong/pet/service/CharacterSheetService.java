@@ -33,8 +33,8 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [캐릭터 시트 서비스]
- * - 합성용 맨몸·착용 시트 조회와 굽기 결과 저장 (FN-MYP-011-01, FN-MYP-010-13)
- * - 시트는 안 산 아이템도 대상 : 보유(HLD_ITEM)와 무관
+ * - 합성용 맨몸/착용 시트 조회와 굽기 결과 저장
+ * - 안 산 아이템도 시트 대상 (보유 여부 확인 안 함)
  */
 @Service
 @RequiredArgsConstructor
@@ -103,7 +103,7 @@ public class CharacterSheetService {
     }
 
     /**
-     * 시트 PNG 내용 (규격 밖 -> FILE_TYPE_NOT_ALLOWED)
+     * 시트 PNG 내용, 규격 밖은 거절
      */
     static byte[] readSheet(MultipartFile sheet) {
         byte[] content = readBytes(sheet);
@@ -113,9 +113,6 @@ public class CharacterSheetService {
         return content;
     }
 
-    /**
-     * 업로드 파일 내용
-     */
     static byte[] readBytes(MultipartFile file) {
         try {
             return file.getBytes();
@@ -125,7 +122,7 @@ public class CharacterSheetService {
     }
 
     /**
-     * 요청 아이템별 시트 : 안 구운 아이템은 빈 값
+     * 요청 아이템별 시트, 안 구운 아이템은 빈 값
      */
     private List<CharacterSheetItem> toItems(Long pixelCharSn, List<Long> itemSns) {
         if (itemSns.isEmpty()) {
@@ -140,9 +137,6 @@ public class CharacterSheetService {
                 .toList();
     }
 
-    /**
-     * 굽기 결과를 받을 수 있는 캐릭터·아이템인지 검사
-     */
     private PixelCharacter checkBakeTarget(Long mbrSn, boolean admin, Long pixelCharSn, Long itemSn) {
         PixelCharacter character = getPrimaryCharacter(mbrSn, admin, pixelCharSn);
         if (itemMapper.countBakeItem(itemSn) == 0) {
@@ -152,8 +146,7 @@ public class CharacterSheetService {
     }
 
     /**
-     * 주양육자 캐릭터 조회
-     * - 관리자는 전체 굽기(FN-ADM-070-02)로 남의 캐릭터 시트도 읽고 쓴다
+     * 관리자는 전체 굽기 때문에 남의 캐릭터 시트도 읽고 씀
      */
     private PixelCharacter getPrimaryCharacter(Long mbrSn, boolean admin, Long pixelCharSn) {
         PixelCharacter character = pixelCharacterMapper.selectPixelCharacter(pixelCharSn);

@@ -47,7 +47,7 @@ public interface RepeatPreventionMapper {
     String selectCodeName(String comCd);
 
     /**
-     * 반려동물의 반복 예방 관리 전체 삭제 (반려동물 삭제)
+     * 반려동물의 반복 예방 전체 삭제 (반려동물 삭제 때)
      */
     int deleteByPetSn(@Param("petSn") Long petSn, @Param("actorId") String actorId);
 }

@@ -3,7 +3,7 @@ package com.nyangmeong.community.domain;
 /**
  * [게시판 코드]
  * - CMUG01 (PST.BBS_CD)
- * - LOST 는 실종센터, CARE 는 우리동네 펫돌봄 전용, 펫이야기 API 는 PET_INFO·PET_DAILY 만 받는다
+ * - LOST 는 실종센터, CARE 는 우리동네 펫돌봄 전용, 펫이야기 API 는 PET_INFO/PET_DAILY 만 받음
  */
 public enum BoardType {
     PET_INFO("CMUC0001"),

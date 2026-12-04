@@ -33,31 +33,30 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [일상 건강기록 서비스]
- * - 일상 건강기록 목록·등록·수정·삭제 (SCR-HLT-002, FN-HLT-002-09~13)
- * - 날짜별 합계는 묶지 않고 프론트가 묶음 (docs/api/health.md)
+ * - 날짜별 합계는 안 묶고 프론트가 묶음
  */
 @Service
 @RequiredArgsConstructor
 public class DailyHealthRecordService {
 
-    /** 체중 기록 상한(kg, ※신규 정책) */
+    /** 체중 기록 상한(kg) */
     private static final BigDecimal MAX_WEIGHT_KG = new BigDecimal("200");
 
-    /** 산책 기록 1회 상한(분, ※신규 정책) */
+    /** 산책 기록 1회 상한(분) */
     private static final BigDecimal MAX_WALK_MIN = new BigDecimal("120");
 
-    /** 음수량 1회 상한 배율(체중 1kg당 ml, ※신규 정책) */
+    /** 음수량 1회 상한 배율(체중 1kg당 ml) */
     private static final BigDecimal MAX_WATER_ML_PER_KG = new BigDecimal("100");
 
-    /** 식사량 1회 상한 배율(체중 1kg당 g, ※신규 정책) */
+    /** 식사량 1회 상한 배율(체중 1kg당 g) */
     private static final BigDecimal MAX_MEAL_G_PER_KG = new BigDecimal("50");
 
-    /** 기록 시각 허용 여유(분). 사용자 PC 시계와 서버 시계 차이 (※신규 정책: 지난 일만 기록) */
+    /** 기록 시각 허용 여유(분), PC와 서버 시계 차이 */
     private static final long RCD_DT_CLOCK_SKEW_MIN = 5;
 
     private static final ZoneId ZONE = ZoneId.of("Asia/Seoul");
 
-    /** 일괄 등록 최대 건수 (※신규 정책) */
+    /** 일괄 등록 최대 건수 */
     private static final int MAX_BULK_SIZE = 5;
 
     private static final Map<DailyRecordIndicator, CareMission> MISSIONS = new EnumMap<>(DailyRecordIndicator.class);
@@ -103,9 +102,7 @@ public class DailyHealthRecordService {
 
     /**
      * 일상 건강기록 일괄 등록
-     * - 1~5건, 같은 지표는 한 번만 : 틀리면 칸 이름 없는 400 (※신규 정책)
-     * - 건마다 단건 등록과 같은 검사, 오류 칸은 values[번호].칸 : 전부 검사한 뒤 저장해 하나라도 틀리면 아무것도 저장하지 않음 (※신규 정책)
-     * - 음수량·식사량 상한은 요청 전 프로필 체중 기준 : 같은 요청의 체중 기록은 반영하지 않음 (※신규 정책)
+     * - 하나라도 틀리면 전부 저장 안 함, 음수량/식사량 상한은 요청 전 프로필 체중으로 계산
      */
     @Transactional
     public List<DailyHealthRecordResponse> createAll(Long mbrSn, Long petSn,
@@ -137,9 +134,6 @@ public class DailyHealthRecordService {
         return responses;
     }
 
-    /**
-     * 등록 요청 검사 : 지표·값·기록 시각
-     */
     private DailyRecordIndicator checkCreate(Long mbrSn, Long petSn, DailyHealthRecordCreateRequest req) {
         DailyRecordIndicator indicator = DailyRecordIndicator.of(req.dailyRcdIdctCd())
                 .orElseThrow(() -> invalid("dailyRcdIdctCd"));
@@ -149,7 +143,7 @@ public class DailyHealthRecordService {
     }
 
     /**
-     * 검사를 마친 등록 요청 저장 : 케어미션 반영, 체중 동기화
+     * 저장 뒤 케어미션 반영, 체중 동기화
      */
     private DailyHealthRecordResponse insert(Long mbrSn, Long petSn, DailyRecordIndicator indicator,
             DailyHealthRecordCreateRequest req) {
@@ -170,7 +164,7 @@ public class DailyHealthRecordService {
     }
 
     /**
-     * 건 검사 오류의 칸 이름 앞에 values[번호]. 를 붙임 (칸이 없는 오류는 그대로)
+     * 오류 칸 이름 앞에 values[번호]. 붙임
      */
     private CustomException withIndex(CustomException e, int index) {
         if (e.getFields().isEmpty()) {
@@ -184,7 +178,7 @@ public class DailyHealthRecordService {
 
     /**
      * 일상 건강기록 수정
-     * - 보낸 값만 수정, 지표와 맞지 않는 필드는 400
+     * - 보낸 값만 수정
      */
     @Transactional
     public DailyHealthRecordResponse update(Long mbrSn, Long petSn, Long dailyHlthRcdSn,
@@ -231,9 +225,6 @@ public class DailyHealthRecordService {
         DailyRecordIndicator.of(record.getDailyRcdIdctCd()).ifPresent(indicator -> syncWeight(indicator, petSn, mbrSn));
     }
 
-    /**
-     * 경로 반려동물의 일상 건강기록 조회
-     */
     private DailyHealthRecord getOwn(Long petSn, Long dailyHlthRcdSn) {
         DailyHealthRecord record = dailyHealthRecordMapper.selectRecord(petSn, dailyHlthRcdSn);
         if (record == null) {
@@ -243,8 +234,7 @@ public class DailyHealthRecordService {
     }
 
     /**
-     * 등록 값 검사
-     * - 배변상태 : 상태 코드만, 그 밖 : 수치만
+     * 배변상태는 상태 코드만, 나머지는 수치만 허용
      */
     private void checkValue(Long mbrSn, Long petSn, DailyRecordIndicator indicator, BigDecimal rcdNvl,
             String crsdSttsCd) {
@@ -274,9 +264,7 @@ public class DailyHealthRecordService {
     }
 
     /**
-     * 수치 검사
-     * - 0 초과, 체중은 200kg 이하, 산책은 1회 120분 이하
-     * - 음수량은 1회 프로필 체중×100ml 이하, 식사량은 1회 프로필 체중×50g 이하
+     * 음수량/식사량 상한은 프로필 체중에 비례
      */
     private void checkNumber(Long mbrSn, Long petSn, DailyRecordIndicator indicator, BigDecimal rcdNvl) {
         if (rcdNvl.signum() <= 0) {
@@ -299,7 +287,7 @@ public class DailyHealthRecordService {
     }
 
     /**
-     * 체중 기록이 바뀌면 남은 최신 체중으로 프로필 동기화(남은 기록이 없으면 하지 않음)
+     * 남은 최신 체중으로 프로필 동기화, 남은 기록이 없으면 그대로
      */
     private void syncWeight(DailyRecordIndicator indicator, Long petSn, Long mbrSn) {
         if (indicator != DailyRecordIndicator.WEIGHT) {
@@ -312,7 +300,7 @@ public class DailyHealthRecordService {
     }
 
     /**
-     * 기록 시각은 지금(+여유)까지만 허용 (※신규 정책: 예정은 캘린더에서 등록)
+     * 기록 시각은 지금까지만 허용, 예정은 캘린더에서 등록
      */
     private void checkRecordTime(LocalDateTime rcdDt) {
         if (rcdDt != null && rcdDt.isAfter(LocalDateTime.now(ZONE).plusMinutes(RCD_DT_CLOCK_SKEW_MIN))) {
@@ -324,3 +312,4 @@ public class DailyHealthRecordService {
         return new CustomException(ErrorCode.INVALID_INPUT_VALUE, fields);
     }
 }
+

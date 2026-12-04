@@ -33,9 +33,9 @@ import com.nyangmeong.notification.mapper.NotificationSendingLogMapper;
 import lombok.extern.slf4j.Slf4j;
 
 /**
- * [케어 일정 사전 알림 발송 (SCR-AIM-006)]
- * - 수신자 설정 판정 -> 채널별 NOTI_SNDNG_LOG 선점(중복방지키) -> 인앱 생성·메일 발송 -> 결과 기록
- * - 메일 실패 : 10분 간격 최대 3회 재시도, 대기분은 메모리 예약이라 서버 재시작 시 소실
+ * [케어 일정 사전 알림 발송]
+ * - 수신자 설정 판정 뒤 채널별 NOTI_SNDNG_LOG 선점(중복방지키), 인앱 생성/메일 발송, 결과 기록
+ * - 메일 실패는 10분 간격 최대 3회 재시도, 대기분은 메모리 예약이라 서버 재시작 시 사라짐
  */
 @Slf4j
 @Service
@@ -51,7 +51,7 @@ public class CareScheduleAlarmService {
     private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd");
     private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("HH:mm");
 
-    /** 템플릿 미등록 시 기본 문구 (화면설계서 SCR-AIM-006 ①②) */
+    /** 템플릿 미등록 시 기본 문구 */
     static final String DEFAULT_MAIL_TTL = "[냥멍케어] {{반려동물명}}의 {{검진유형}} 일정이 {{D-N}} 남았어요";
     static final String DEFAULT_MAIL_CN = """
             {{닉네임}}님, 안녕하세요.
@@ -144,7 +144,7 @@ public class CareScheduleAlarmService {
         }
         NotificationTemplate template = template(NotificationChannel.EMAIL);
         String subject = render(titleOf(template, DEFAULT_MAIL_TTL), values, leadTime);
-        /** 수신 해제 안내는 템플릿과 무관하게 하단 고정 (FN-AIM-006-14) */
+        /** 수신 해제 안내는 템플릿과 상관없이 하단 고정 (FN-AIM-006-14) */
         String content = render(contentOf(template, DEFAULT_MAIL_CN), values, leadTime)
                 + "\n\n" + UNSUBSCRIBE_GUIDE + frontBaseUrl + SETTING_PATH;
         deliver(sendingLog.getNotiSndngLogSn(), to, subject, content, 0);
@@ -152,7 +152,7 @@ public class CareScheduleAlarmService {
 
     /**
      * 메일 발송과 결과 기록
-     * - 재시도 회차는 트랜잭션 밖 스케줄러 스레드에서 실행 : 결과 수정 1건씩 자동 커밋
+     * - 재시도 회차는 트랜잭션 밖 스케줄러 스레드에서 실행, 결과 수정 1건씩 자동 커밋
      */
     private void deliver(Long notiSndngLogSn, String to, String subject, String content, int rtryNmtm) {
         try {
@@ -228,7 +228,7 @@ public class CareScheduleAlarmService {
 
     /**
      * 템플릿 치환
-     * - 당일(D-0)은 "오늘이에요" 문형 (FN-AIM-006-10), 시간 미입력이면 앞 공백까지 생략
+     * - 당일(D-0)은 "오늘이에요" 문형, 시간 미입력이면 앞 공백까지 생략
      */
     String render(String template, Map<String, String> values, NotificationLeadTime leadTime) {
         boolean isToday = leadTime == NotificationLeadTime.TODAY;
@@ -245,7 +245,7 @@ public class CareScheduleAlarmService {
     }
 
     /**
-     * 케어 캘린더 링크 : 그 일정의 반려동물이 선택된 상태로 열린다
+     * 케어 캘린더 링크, 그 일정의 반려동물이 선택된 상태로 열림
      */
     static String calendarPath(Long petSn) {
         return CALENDAR_PATH + "?petSn=" + petSn;

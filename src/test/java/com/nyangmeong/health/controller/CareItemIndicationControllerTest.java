@@ -42,7 +42,7 @@ import com.nyangmeong.health.dto.CareMissionProgressResponse;
 import com.nyangmeong.health.service.CareItemService;
 
 /**
- * [검사 - 케어리스트 표시 항목·미션 진행 API] (※신규 정책)
+ * [케어리스트 표시 항목/미션 진행 API]
  */
 @WebMvcTest(controllers = CareItemController.class)
 @Import({SecurityConfig.class, JwtTokenProvider.class, JwtProperties.class, TokenCookies.class,

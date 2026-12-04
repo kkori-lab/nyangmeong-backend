@@ -13,7 +13,7 @@ import com.nyangmeong.health.dto.HospitalScheduleSummary;
 
 /**
  * [일정 매퍼]
- * - SCHDL, 반려동물 변경 시 연결 케어 항목·반복 예방 관리 이동
+ * - SCHDL, 반려동물 변경 시 연결 케어 항목/반복 예방도 같이 이동
  */
 @Mapper
 public interface CareScheduleMapper {
@@ -57,7 +57,7 @@ public interface CareScheduleMapper {
     int updateSchedule(@Param("schedule") Schedule schedule, @Param("actorId") String actorId);
 
     /**
-     * 검진기록 저장에 맞춰 일정의 병원명·검진유형 변경 (※신규 정책)
+     * 검진기록 저장에 맞춰 일정의 병원명/검진유형 변경
      */
     int updateScheduleHospital(@Param("schdlSn") Long schdlSn, @Param("hsptlNm") String hsptlNm,
             @Param("ckupTypeCd") String ckupTypeCd, @Param("actorId") String actorId);

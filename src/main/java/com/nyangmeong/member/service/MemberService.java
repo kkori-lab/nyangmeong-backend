@@ -48,8 +48,8 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [회원 서비스]
- * - 다른 도메인(auth 등)은 mapper 대신 이 서비스를 부른다
- * - 가입 때 이메일·번호·닉네임 중복 검사와 회원 저장, 닉네임 설정, 회원정보 수정(휴대전화번호·프로필 사진)
+ * - 다른 도메인(auth 등)은 mapper 대신 이 서비스를 부름
+ * - 가입 때 이메일/번호/닉네임 중복 검사와 회원 저장, 닉네임 설정, 회원정보 수정
  */
 @Service
 @RequiredArgsConstructor
@@ -69,7 +69,7 @@ public class MemberService {
 
     /**
      * 관리자 회원 목록 조회
-     * - 페이지 정보를 잃지 않도록 목록을 새로 만들지 않고 행에 마스킹 값만 채움
+     * - 페이지 정보를 안 잃게 행에 마스킹 값만 채움
      */
     @Transactional(readOnly = true)
     public PageResponse<AdminMemberSummary> searchForAdmin(AdminMemberSearchCond cond, PageQuery pq) {
@@ -90,7 +90,7 @@ public class MemberService {
 
     /**
      * 관리자 탈퇴 회원 목록 조회
-     * - 페이지 정보를 잃지 않도록 목록을 새로 만들지 않고 행에 마스킹 값과 파기 예정일만 채움
+     * - 페이지 정보를 안 잃게 행에 마스킹 값과 파기 예정일만 채움
      */
     @Transactional(readOnly = true)
     public PageResponse<AdminWithdrawnMemberSummary> searchWithdrawnForAdmin(PageQuery pq) {
@@ -176,7 +176,7 @@ public class MemberService {
     }
 
     /**
-     * 로그인용 회원 조회 : 없으면 null (없는 아이디도 불일치와 같게 다루기 위해)
+     * 로그인용 회원 조회, 없으면 null (없는 아이디도 불일치와 같게 다루려고)
      */
     @Transactional(readOnly = true)
     public Member findForLogin(String acntEmlHmac) {
@@ -192,8 +192,8 @@ public class MemberService {
     }
 
     /**
-     * 가입 이메일 사용 가능 검사 : 정상·정지 회원은 중복, 탈퇴 보관 회원은 복구 안내
-     * - 실패 횟수를 남기는 호출자의 트랜잭션이 롤백 표시되지 않도록 CustomException 에는 롤백하지 않는다
+     * 가입 이메일 사용 가능 검사, 정상/정지 회원은 중복, 탈퇴 보관 회원은 복구 안내
+     * - 실패 횟수를 남기는 호출자 트랜잭션이 롤백 표시되지 않게 CustomException에는 롤백 안 함
      */
     @Transactional(readOnly = true, noRollbackFor = CustomException.class)
     public void checkEmailAvailable(String acntEmlHmac) {
@@ -208,9 +208,9 @@ public class MemberService {
     }
 
     /**
-     * 복구 대상 회원 확인 : 보관 기간 안의 탈퇴 회원만
-     * - 정상·정지·미가입은 MEMBER_NOT_FOUND, 보관 기간이 지났으면(탈퇴일시를 몰라 기간을 셀 수 없는 경우 포함) MEMBER_RECOVERY_EXPIRED
-     * - 인증 확인처럼 실패 횟수를 남기는 호출자의 트랜잭션이 롤백 표시되지 않도록 CustomException 에는 롤백하지 않는다
+     * 복구 대상 회원 확인, 보관 기간 안의 탈퇴 회원만 대상
+     * - 탈퇴일시를 몰라 기간을 셀 수 없으면 만료(MEMBER_RECOVERY_EXPIRED)로 봄
+     * - 실패 횟수를 남기는 호출자 트랜잭션이 롤백 표시되지 않게 CustomException에는 롤백 안 함
      */
     @Transactional(readOnly = true, noRollbackFor = CustomException.class)
     public Member getRecoverableMember(String acntEmlHmac) {
@@ -225,7 +225,7 @@ public class MemberService {
     }
 
     /**
-     * 복구 보관 만료시각 : 탈퇴일시 + 탈퇴회원보관일수
+     * 복구 보관 만료시각, 탈퇴일시 + 탈퇴회원보관일수
      */
     @Transactional(readOnly = true)
     public LocalDateTime getRecoveryExpiryDt(Member member) {
@@ -233,9 +233,9 @@ public class MemberService {
     }
 
     /**
-     * 기존 정보 복구 : 탈퇴 → 정상, 이력 한 번, 보관 번호가 없던 회원은 받은 번호를 저장
-     * - 상태 변경은 보관 기간 조건을 함께 걸어서 파기 배치와 겹쳐도 기간이 지난 회원은 되살리지 않는다(0행이면 기간 경과)
-     * - 닉네임·비밀번호·최종로그인 등 다른 값은 건드리지 않는다
+     * 기존 정보 복구, 탈퇴에서 정상으로, 이력 한 번, 보관 번호가 없던 회원은 받은 번호 저장
+     * - 상태 변경에 보관 기간 조건을 함께 걸어 파기 배치와 겹쳐도 기간이 지난 회원은 안 되살림 (0행이면 기간 경과)
+     * - 닉네임/비밀번호/최종로그인 등 다른 값은 그대로
      */
     @Transactional
     public void recover(Member member, String normalizedMblTelno) {
@@ -260,9 +260,9 @@ public class MemberService {
     }
 
     /**
-     * 비밀번호 찾기 계정 판단 : 본인확인이 끝난 이메일에만 쓴다
-     * - 비밀번호 없는 회원은 SNS 전용, 탈퇴 회원은 보관 기간 안이면 복구 안내 밖이면 미가입과 같다
-     * - 정지 회원은 비밀번호를 바꿔도 로그인이 막히므로 재설정 대상으로 둔다
+     * 비밀번호 찾기 계정 판단, 본인확인이 끝난 이메일에만 씀
+     * - 비밀번호 없는 회원은 SNS 전용, 탈퇴 회원은 보관 기간 안이면 복구 안내, 밖이면 미가입과 같음
+     * - 정지 회원도 재설정 대상 (바꿔도 로그인은 막힘)
      */
     @Transactional(readOnly = true)
     public PasswordResetAccount resolvePasswordResetAccount(String acntEmlHmac) {
@@ -285,7 +285,7 @@ public class MemberService {
     }
 
     /**
-     * 현재 비밀번호 해시 : 재설정 때 새 비밀번호가 같은지 비교하는 데 쓴다, SNS 전용 회원(비밀번호 없음)이거나 회원이 없으면 null
+     * 현재 비밀번호 해시, 재설정 때 새 비밀번호와 같은지 비교용, SNS 전용 회원이거나 회원이 없으면 null
      */
     @Transactional(readOnly = true)
     public String getPasswordHash(Long mbrSn) {
@@ -294,7 +294,7 @@ public class MemberService {
     }
 
     /**
-     * 비밀번호 재설정 저장 : 이미 BCrypt 로 만든 해시를 받는다, 바뀐 행이 없으면(그 사이 탈퇴) 재설정 불가
+     * 비밀번호 재설정 저장, 이미 BCrypt로 만든 해시를 받음, 바뀐 행이 없으면(그 사이 탈퇴) 재설정 불가
      */
     @Transactional
     public void changePassword(Long mbrSn, String pswdHash) {
@@ -305,7 +305,7 @@ public class MemberService {
     }
 
     /**
-     * 휴대전화번호 정규화와 중복확인 : 로그인 회원 본인의 번호는 사용 가능
+     * 휴대전화번호 정규화와 중복확인, 로그인 회원 본인 번호는 사용 가능
      */
     @Transactional(readOnly = true)
     public MemberPhoneAvailabilityResponse getPhoneAvailability(String mblTelno, Long actorSn) {
@@ -325,7 +325,7 @@ public class MemberService {
     }
 
     /**
-     * 닉네임 중복확인 : 현재 본인 닉네임은 사용 가능
+     * 닉네임 중복확인, 현재 본인 닉네임은 사용 가능
      */
     @Transactional(readOnly = true)
     public MemberNicknameAvailabilityResponse getNicknameAvailability(String mbrNcnm, Long actorSn) {
@@ -334,7 +334,7 @@ public class MemberService {
     }
 
     /**
-     * 이메일 회원 등록 : 기본 닉네임, 최초 상태 이력(없음 → 정상)과 함께 저장하고 첫 로그인 전이라 최종 로그인은 비운다
+     * 이메일 회원 등록, 기본 닉네임과 최초 상태 이력(없음에서 정상)을 함께 저장, 첫 로그인 전이라 최종 로그인은 비움
      */
     @Transactional
     public Member create(String acntEml, String normalizedMblTelno, String pswdHash) {
@@ -342,7 +342,7 @@ public class MemberService {
     }
 
     /**
-     * SNS 회원 등록 : 이메일 회원과 같은 방식으로 저장하되 비밀번호는 만들지 않고 SNS 연동을 함께 저장
+     * SNS 회원 등록, 이메일 회원과 같되 비밀번호 없이 SNS 연동을 함께 저장
      * - 같은 제공자 계정이 이미 연동돼 있으면 SNS_ACCOUNT_ALREADY_LINKED
      */
     @Transactional
@@ -357,10 +357,10 @@ public class MemberService {
     }
 
     /**
-     * 로그인 회원에 SNS 계정 연동 : 연동 뒤의 회원 응답을 돌려준다
+     * 로그인 회원에 SNS 계정 연동, 연동 뒤의 회원 응답 반환
      * - 이미 내 연동이면 그대로 성공, 다른 회원 연동이면 SNS_ACCOUNT_LINKED_TO_OTHER
      * - 같은 제공자의 다른 계정이 내게 연동돼 있으면 SNS_PROVIDER_ALREADY_LINKED
-     * - 해제한 같은 계정 행은 UK 때문에 새 행 대신 되살린다
+     * - 해제한 같은 계정 행은 UK 때문에 새 행 대신 되살림
      */
     @Transactional
     public MemberResponse linkSns(Long mbrSn, String snsOffrCd, String offrAcntId) {
@@ -394,7 +394,7 @@ public class MemberService {
     }
 
     /**
-     * SNS 제공자 계정에 연결된 회원 조회 (탈퇴·정지 포함), 없으면 null
+     * SNS 제공자 계정에 연결된 회원 조회 (탈퇴/정지 포함), 없으면 null
      */
     @Transactional(readOnly = true)
     public Member findBySnsAccount(String snsOffrCd, String offrAcntId) {
@@ -422,7 +422,7 @@ public class MemberService {
     }
 
     /**
-     * 회원 응답 (복호화한 이메일·번호)
+     * 회원 응답 (복호화한 이메일/번호)
      */
     @Transactional(readOnly = true)
     public MemberResponse getMember(Long mbrSn) {
@@ -434,7 +434,7 @@ public class MemberService {
     }
 
     /**
-     * 닉네임 설정 완료 : 저장과 설정 완료 표시를 함께, 현재 닉네임 그대로도 확정
+     * 닉네임 설정 완료, 저장과 설정 완료 표시를 함께, 현재 닉네임 그대로도 확정
      */
     @Transactional
     public MemberResponse updateNickname(Long mbrSn, MemberNicknameUpdateRequest req) {
@@ -458,9 +458,9 @@ public class MemberService {
     }
 
     /**
-     * 회원정보 수정 : 보낸 값만 바꾸고, 아무 값도 없으면 현재 값을 돌려준다
-     * - 휴대전화번호는 정규화 뒤 다른 회원이 쓰면 거절, 본인 번호면 그대로 통과 (저장 시 서버 재검사, FN-MYP-040-05)
-     * - 프로필 사진은 공개 이미지로 저장, 기본 이미지로는 비운다. 이전 사진 파일은 그대로 둔다
+     * 회원정보 수정, 보낸 값만 바꾸고 아무 값도 없으면 현재 값 반환
+     * - 휴대전화번호는 정규화 뒤 다른 회원이 쓰면 거절, 본인 번호는 통과, 저장 시 서버에서 재검사 (FN-MYP-040-05)
+     * - 프로필 사진은 공개 이미지로 저장, 기본 이미지로는 비움, 이전 사진 파일은 그대로 둠
      */
     @Transactional
     public MemberResponse updateMember(Long mbrSn, MemberUpdateRequest req) {
@@ -513,7 +513,7 @@ public class MemberService {
                 "Y".equals(member.getNcnmStngCmptnYn()), snsLinks, member.getRegDt(), member.getLastLgnDt());
     }
 
-    /** 냥멍 + 숫자 8자리(10글자), 중복이면 다시 만든다 */
+    /** 냥멍 + 숫자 8자리(10글자), 중복이면 다시 만듦 */
     private String createDefaultNickname() {
         for (int i = 0; i < NICKNAME_MAX_TRY; i++) {
             String nickname = NICKNAME_PREFIX + String.format("%08d", ThreadLocalRandom.current().nextInt(100_000_000));
@@ -524,7 +524,7 @@ public class MemberService {
         throw new CustomException(ErrorCode.INTERNAL_SERVER_ERROR);
     }
 
-    /** 동시 요청으로 유일 키가 부딪힌 경우 : 키 이름으로 어느 값인지 가른다 */
+    /** 동시 요청으로 유일 키가 부딪히면 키 이름으로 어느 값인지 구분 */
     private CustomException duplicateException(DuplicateKeyException e) {
         String message = String.valueOf(e.getMessage());
         if (message.contains("UK_MBR_1")) {
@@ -582,7 +582,7 @@ public class MemberService {
 
     /**
      * 서비스 튜토리얼 봤음 저장
-     * - 이미 봤어도 오류 없이 같은 응답 (모달을 다시 열고 닫을 때도 부른다)
+     * - 이미 봤어도 오류 없이 같은 응답 (모달을 다시 열고 닫을 때도 호출)
      */
     @Transactional
     public MemberTutorialResponse markTutorialViewed(Long mbrSn) {
@@ -593,10 +593,11 @@ public class MemberService {
     }
 
     /**
-     * 관리자 대시보드 일별 가입·탈퇴 수 조회 (일반 회원, fromDt 이상 toDt 미만)
+     * 관리자 대시보드 일별 가입/탈퇴 수 조회 (일반 회원, fromDt 이상 toDt 미만)
      */
     @Transactional(readOnly = true)
     public List<AdminDailyMemberSummary> getDailyJoinWithdrawCounts(LocalDateTime fromDt, LocalDateTime toDt) {
         return memberMapper.selectDailyJoinWithdrawCounts(MemberAuthority.USER.getCode(), fromDt, toDt);
     }
 }
+

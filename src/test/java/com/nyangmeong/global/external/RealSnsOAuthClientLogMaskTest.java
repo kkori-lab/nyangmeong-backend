@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Test;
 
 /**
  * [검사 - SNS 제공자 오류 로그 가리기]
- * - 제공자가 오류 설명에 인가 코드·토큰을 실어 보내도 로그 요약에는 값이 남지 않는다
+ * - 제공자가 오류 설명에 인가 코드/토큰을 실어도 로그 요약에는 값이 남지 않음
  */
 class RealSnsOAuthClientLogMaskTest {
 

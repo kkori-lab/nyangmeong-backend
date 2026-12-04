@@ -24,7 +24,7 @@ import com.nyangmeong.support.dto.InquiryCreateRequest;
 import com.nyangmeong.support.mapper.InquiryMapper;
 
 /**
- * [검사 - 1:1 문의 제목·내용에 금칙어가 있으면 저장하지 않는다]
+ * [검사 - 1:1 문의 제목/내용 금칙어 저장 거절]
  */
 class InquiryProfanityTest {
 

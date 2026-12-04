@@ -8,7 +8,7 @@ import jakarta.validation.constraints.Size;
 /**
  * [운영 설정 수정 요청]
  * - PATCH /api/admin/settings : 보낸 필드만 바꿈, 모두 선택
- * - 범위 : DDL 자릿수 안의 제안값 (docs/api/global.md)
+ * - 범위: DDL 자릿수 안의 제안값
  */
 public record AdminSettingUpdateRequest(
         @Min(1) @Max(100) Long petMaxCnt,

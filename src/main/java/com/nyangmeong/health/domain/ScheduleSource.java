@@ -5,8 +5,8 @@ import java.util.Optional;
 
 /**
  * [일정 출처 코드]
- * - HLTG22 (SCHDL.SCHDL_SRC_CD)
- * - AI 대화 등록은 AI_GENERATED (FN-AIM-012-13)
+ * - HLTG22, SCHDL.SCHDL_SRC_CD
+ * - AI 대화 등록은 AI_GENERATED
  */
 public enum ScheduleSource {
     DIRECT("HLTC0065"),

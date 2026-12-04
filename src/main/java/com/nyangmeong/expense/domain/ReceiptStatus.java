@@ -3,7 +3,7 @@ package com.nyangmeong.expense.domain;
 import java.util.Arrays;
 
 /**
- * [영수증 OCR 처리 상태 코드]
+ * [영수증 OCR 상태 코드]
  * - AIMG01 (RECPT.OCR_PRCS_STTS_CD)
  */
 public enum ReceiptStatus {

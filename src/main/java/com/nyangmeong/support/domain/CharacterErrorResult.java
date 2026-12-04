@@ -1,7 +1,7 @@
 package com.nyangmeong.support.domain;
 
 /**
- * [캐릭터 오류 처리 결과 코드]
+ * [캐릭터 오류 결과 코드]
  * - CHRG04 (OTO_INQRY.CHAR_ERR_PRCS_RSLT_CD)
  */
 public enum CharacterErrorResult {

@@ -4,7 +4,6 @@ import lombok.Data;
 
 /**
  * [기타검사 목록 행]
- * - 검사 결과 탭 기타검사 칩 (FN-HLT-005-02)
  */
 @Data
 public class EtcInspectionSummary {

@@ -48,9 +48,8 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [토탈 케어리스트]
- * - 케어 항목 조회·추가·수정·삭제, 완료 체크·취소 (SCR-HLT-003, FN-HLT-003-12·21~24·38)
- * - 기본 항목은 반려동물의 첫 조회 때 만듦 : 기본 항목이 0건일 때만
- * - 케어리스트 표시 항목은 반려동물 단위로 고름, 5개 이상 (※신규 정책)
+ * - 기본 항목은 반려동물의 첫 조회 때 만듦 (기본 항목이 0건일 때만)
+ * - 표시 항목은 반려동물 단위, 5개 이상
  */
 @Service
 @RequiredArgsConstructor
@@ -61,7 +60,7 @@ public class CareItemService {
     private static final String MEDICATION_ICON = "medication";
     private static final String PREVENTION_ICON = "vaccines";
     private static final String SYSTEM_ID = "SYSTEM";
-    /** 케어리스트에 보일 최소 항목 수 (※신규 정책) */
+    /** 케어리스트에 보일 최소 항목 수 */
     private static final int MIN_INDICATION_CNT = 5;
 
     /** 기본 항목 완료 시 반영할 케어미션 */
@@ -87,16 +86,14 @@ public class CareItemService {
 
     /**
      * 완료 체크 결과
-     * - created : 새로 체크했는지(201), 이미 체크한 항목이면 false(200)
+     * - created: 이미 체크한 항목이면 false
      */
     public record Completed(CareCompletionResponse response, boolean created) {
     }
 
     /**
-     * 케어미션 출제 후보 조회 (※신규 정책, SCR-MYP-020 케어미션 개편)
-     * - 케어리스트 기본 항목이 있는 반려동물만 담음 : 후보가 없으면 빈 집합, 기본 항목이 없는 반려동물은 pet 이 기본 후보를 씀
-     * - 보이는 항목만 : INDCT_YN 이 Y 이거나, 고른 적 없으면(NULL) 추천 항목
-     * - 매일 항목은 매일 후보, 정기 항목은 다음 예정일이 오늘이거나 지났을 때만(비어 있으면 후보 아님), 구분은 항목의 현재 구역으로 함
+     * 케어미션 출제 후보 조회
+     * - 기본 항목이 없는 반려동물은 pet 이 기본 후보를 씀
      */
     @Transactional(readOnly = true)
     public Map<Long, Set<CareMission>> searchMissionCandidates(LocalDate today) {
@@ -130,7 +127,7 @@ public class CareItemService {
 
     /**
      * 케어 항목 목록 조회
-     * - 숨긴 항목도 담음 : 행마다 표시여부, 오늘 케어미션 여부·포인트·완료 여부
+     * - 숨긴 항목도 포함
      */
     @Transactional
     public List<CareItemSummary> search(Long mbrSn, Long petSn, CareItemSearchCond cond) {
@@ -142,14 +139,13 @@ public class CareItemService {
     }
 
     /**
-     * 케어리스트 표시 항목 저장 (※신규 정책)
-     * - 보낸 항목만 보이고 나머지는 숨김 : 처방·반복 예방 연동 항목은 빠져도 보임
-     * - 보일 항목이 5개 미만(연동 항목 포함)·남의 항목·중복이면 거절
+     * 케어리스트 표시 항목 저장
+     * - 보낸 항목만 보이고 나머지는 숨김, 처방/반복 예방 연동 항목은 빠져도 보임
      */
     @Transactional
     public List<CareItemSummary> saveIndications(Long mbrSn, Long petSn, CareItemIndicationSaveRequest req) {
         petAuthorizer.checkCaregiver(mbrSn, petSn);
-        /** 같은 반려동물의 표시 저장·항목 삭제를 순서대로 처리 */
+        /** 표시 저장/항목 삭제 동시 실행 방지 */
         if (careItemMapper.selectPetForUpdate(petSn) == null || !createBasicItems(petSn, String.valueOf(mbrSn))) {
             throw new CustomException(ErrorCode.PET_NOT_FOUND);
         }
@@ -172,8 +168,8 @@ public class CareItemService {
     }
 
     /**
-     * 케어리스트 오늘 케어미션 진행 조회 (※신규 정책)
-     * - 공동양육자도 봄 : 포인트는 주양육자에게 적립되므로 담지 않음
+     * 케어리스트 오늘 케어미션 진행 조회
+     * - 공동양육자도 봄, 포인트는 주양육자에게 적립되므로 안 담음
      */
     @Transactional(readOnly = true)
     public CareMissionProgressResponse searchMissionProgress(Long mbrSn, Long petSn) {
@@ -185,9 +181,7 @@ public class CareItemService {
 
     /**
      * 반려동물별 케어 항목명 목록 조회
-     * - AI 대화 같은 이름 항목 확인용 (FN-AIM-012-08) : 반려동물 권한은 호출하는 쪽에서 검사
-     * - 기본 항목이 없는 반려동물은 먼저 만듦 : 토탈 케어리스트를 연 적 없어도 기본 항목명 포함, 삭제된 반려동물은 빈 목록
-     * - 새 트랜잭션 : 호출하는 쪽이 읽기 전용 트랜잭션이어도 기본 항목을 쓸 수 있게
+     * - 권한 검사 없음, 기본 항목이 없으면 먼저 만듦 (새 트랜잭션)
      */
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     public Map<Long, List<String>> searchNamesByPets(List<Long> petSns) {
@@ -199,7 +193,7 @@ public class CareItemService {
         if (names.isEmpty()) {
             return names;
         }
-        /** 여러 반려동물 행 잠금은 번호순 : 동시 호출끼리 교착 방지 */
+        /** 여러 반려동물 행은 번호순 잠금, 교착 방지 */
         names.keySet().stream().sorted().forEach(petSn -> createBasicItems(petSn, SYSTEM_ID));
         for (CareItem item : careItemMapper.selectNamesByPets(List.copyOf(names.keySet()))) {
             names.get(item.getPetSn()).add(item.getCareArtclNm());
@@ -302,7 +296,7 @@ public class CareItemService {
     @Transactional
     public void delete(Long mbrSn, Long petSn, Long careArtclSn) {
         petAuthorizer.checkCaregiver(mbrSn, petSn);
-        /** 표시 저장과 같은 순서로 반려동물 먼저 잠금 : 남은 표시 항목 수를 셀 때 겹치지 않게 */
+        /** 남은 표시 항목 수 동시 계산 방지, 반려동물 먼저 잠금 */
         careItemMapper.selectPetForUpdate(petSn);
         CareItem item = getOwnItem(petSn, careArtclSn);
         checkNotLinked(item);
@@ -349,7 +343,7 @@ public class CareItemService {
 
     /**
      * 케어 완료 취소
-     * - 기록 내용 아이콘 : 그날 완료 기록 전부 취소, 투약은 회차와 관계없이 그날 체크 전부
+     * - 투약은 회차와 관계없이 그날 체크 전부 취소
      */
     @Transactional
     public void cancel(Long mbrSn, Long petSn, Long careCmptnHstrySn) {
@@ -374,7 +368,7 @@ public class CareItemService {
 
     /**
      * 투약 오늘 마지막 1회 취소
-     * - 케어리스트 [마지막 1회 취소] : 오늘 회차를 1 내리고, 1회였으면 기록 삭제
+     * - 오늘 회차를 1 내리고, 1회였으면 기록 삭제
      */
     @Transactional
     public void cancelLastToday(Long mbrSn, Long petSn, Long careArtclSn) {
@@ -400,7 +394,7 @@ public class CareItemService {
 
     /**
      * 처방약 투약 항목 추가
-     * - 일상관리, 목표 횟수·표시 종료일은 처방약을 따름 : 이미 있으면 그대로
+     * - 목표 횟수와 표시 종료일은 처방약을 따름
      */
     @Transactional
     public void createMedicationItem(Long mbrSn, Long petSn, Prescription prescription) {
@@ -421,9 +415,10 @@ public class CareItemService {
     }
 
     /**
-     * 반복 예방 정기관리 항목 추가
-     * - 첫 예정일 = 시작일 -> 다음 예정일 반환
-     */
+     /**
+      * 반복 예방 정기관리 항목 추가
+      * - 첫 예정일은 시작일, 다음 예정일 반환
+      */
     @Transactional
     public LocalDate createPreventionItem(Long mbrSn, RepeatPrevention prevention, String careArtclNm) {
         CareItem item = linkedItem(mbrSn, prevention.getPetSn(), CareZone.REGULAR, careArtclNm, PREVENTION_ICON);
@@ -444,7 +439,7 @@ public class CareItemService {
     }
 
     /**
-     * 처방약·반복 예방 연동 항목 생성
+     * 처방약/반복 예방 연동 항목 생성
      */
     private CareItem linkedItem(Long mbrSn, Long petSn, CareZone zone, String careArtclNm, String rprsIconId) {
         CareItem item = new CareItem();
@@ -460,13 +455,13 @@ public class CareItemService {
 
     /**
      * 기본 항목 생성
-     * - 반환 : 반려동물이 없거나 삭제됐으면 false
+     * - 반려동물이 없거나 삭제됐으면 false
      */
     private boolean createBasicItems(Long petSn, String actorId) {
         if (careItemMapper.countBasicItems(petSn) > 0) {
             return true;
         }
-        /** 같은 반려동물의 동시 첫 조회를 순서대로 처리 */
+        /** 동시 첫 조회 시 중복 생성 방지 */
         if (careItemMapper.selectPetForUpdate(petSn) == null) {
             return false;
         }
@@ -494,7 +489,7 @@ public class CareItemService {
     }
 
     /**
-     * 최종 완료일·다음 예정일 다시 계산
+     * 최종 완료일/다음 예정일 다시 계산
      * - 정기관리 : 남은 완료 기록 중 가장 최근 날짜 + 주기, 기록이 없으면 등록일 + 주기
      */
     private void refreshDates(CareItem item, String actorId) {
@@ -520,7 +515,7 @@ public class CareItemService {
     }
 
     /**
-     * 주기 검증·반영
+     * 주기 검증/반영
      */
     private CareCycle applyCycle(CareItem item, String careCycleCd, Integer dayCnt) {
         CareCycle cycle = CareCycle.of(careCycleCd).orElseThrow(() -> invalid("careCycleCd"));
@@ -544,7 +539,7 @@ public class CareItemService {
     }
 
     /**
-     * 보이는 항목 삭제 뒤 5개 이상 남는지 검사 (※신규 정책)
+     * 보이는 항목 삭제 뒤 5개 이상 남는지 검사
      * - 숨긴 항목 삭제는 막지 않음
      */
     private void checkIndicationsLeft(Long petSn, Long careArtclSn) {
@@ -566,9 +561,9 @@ public class CareItemService {
     }
 
     /**
-     * 목록 행에 표시여부·오늘 케어미션 채우기
-     * - 미션은 기본 항목만 : MISSIONS로 오늘 출제된 미션(DAY_MSN)과 미션명 대조 (이름은 CareMission 기준, 등급 배점은 DAY_MSN.SCOR_PNT)
-     * - 포인트는 주양육자에게만 (※신규 정책)
+     * 목록 행에 표시여부/오늘 케어미션 채우기
+     * - 미션은 기본 항목만, 오늘 출제된 미션(DAY_MSN)과 미션명으로 맞춤
+     * - 포인트는 주양육자에게만 지급
      */
     private List<CareItemSummary> decorate(Long mbrSn, Long petSn, List<CareItemSummary> items) {
         resolveIndications(items);
@@ -595,8 +590,8 @@ public class CareItemService {
     }
 
     /**
-     * 고른 적 없는 기본 항목의 표시여부 판단 (※신규 정책)
-     * - SQL이 NULL로 준 행만 : 추천 항목이면 보임
+     * 고른 적 없는 기본 항목의 표시여부 판단
+     * - SQL이 NULL로 준 행만, 추천 항목이면 보임
      */
     private void resolveIndications(List<CareItemSummary> items) {
         for (CareItemSummary item : items) {
@@ -659,3 +654,4 @@ public class CareItemService {
         return new CustomException(ErrorCode.CARE_COMPLETION_NOT_FOUND);
     }
 }
+

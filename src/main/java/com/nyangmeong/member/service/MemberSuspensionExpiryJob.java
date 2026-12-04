@@ -9,9 +9,9 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
 /**
- * [회원 정지 만료 해제 배치 (FN-ADM-012-04)]
- * - 매일 00:00 KST : 정지 종료 일시가 지난 회원 정상 전환
- * - member 안에서 끝나는 배치라 scheduler 가 아닌 이 도메인에 둠 (docs/convention/architecture.md)
+ * [회원 정지 만료 해제 배치]
+ * - 매일 00:00 KST, 정지 종료 일시가 지난 회원을 정상으로 전환
+ * - member 안에서 끝나는 배치라 scheduler가 아닌 이 도메인에 둠
  */
 @Slf4j
 @Component

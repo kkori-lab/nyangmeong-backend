@@ -7,7 +7,7 @@ import com.nyangmeong.ai.domain.AiRoutMpng;
 
 /**
  * [AI 서버용 라우팅 매핑 한 줄]
- * - 사용 중 행만 (FN-ADM-080-04). 지시어는 쉼표로 나눠 앞뒤 공백을 뺀 배열
+ * - 사용 중 행만, 지시어는 쉼표로 나눠 앞뒤 공백을 뺀 배열
  */
 public record AiRouteResponse(Long aiRoutMpngSn, String trgtScrnNm, String scrnId, String scrnParamCn,
         List<String> instKwrds, String mvmnMthdCd, boolean rprsChipYn, Integer prrtSeq) {

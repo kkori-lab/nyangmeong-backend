@@ -124,7 +124,7 @@
            AND CERT_USE_CMPTN_DT IS NULL
     </update>
 
-    <!-- 재설정 권한은 한 번만 : 토큰 일치·인증 완료·미사용·미무효화·미만료일 때만 1행이 바뀐다 -->
+    <!-- 재설정 권한은 한 번만, 토큰 일치/인증 완료/미사용/미무효화/미만료일 때만 1행이 바뀜 -->
     <update id="updatePasswordResetUsed">
         UPDATE EML_CERT
            SET CERT_USE_CMPTN_DT = #{now}

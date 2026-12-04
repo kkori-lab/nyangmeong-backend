@@ -4,7 +4,7 @@ import lombok.Data;
 
 /**
  * [보관함 아이템 항목]
- * - 캐릭터 귀속 (FN-MYP-010-14)
+ * - 캐릭터 귀속
  */
 @Data
 public class HeldItemSummary {

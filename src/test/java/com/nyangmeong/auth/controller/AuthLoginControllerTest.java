@@ -55,8 +55,8 @@ import com.nyangmeong.member.service.NicknameSetupTokenManager;
 
 /**
  * [검사 - 이메일 로그인 API]
- * - 로그인 없이 열려 있다 / 실패는 4xx 이고 data 에 상태가 실린다 / 성공만 쿠키를 발급한다
- * - 쿠키 발급은 실제 LoginSessionManager 로 확인하고 RFRSH_TKN Mapper 만 가짜로 둔다
+ * - 로그인 없이 열림, 실패는 4xx에 data로 상태, 성공만 쿠키 발급
+ * - 쿠키 발급은 실제 LoginSessionManager로 확인하고 RFRSH_TKN Mapper만 가짜
  */
 @WebMvcTest(controllers = AuthLoginController.class)
 @Import({SecurityConfig.class, JwtTokenProvider.class, JwtProperties.class, TokenCookies.class,

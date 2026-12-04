@@ -5,7 +5,7 @@ import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 
 /**
- * [월 지출 한도 저장 요청] (FN-MYP-030-13)
+ * [월 지출 한도 저장 요청]
  * - 계정 전체 한도 하나
  */
 public record ExpenseLimitSaveRequest(

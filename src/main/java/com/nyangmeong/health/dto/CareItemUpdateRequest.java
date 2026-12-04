@@ -9,7 +9,7 @@ import jakarta.validation.constraints.Size;
 
 /**
  * [케어 항목 수정 요청]
- * - 기본 항목은 정기관리의 주기·직접입력 일수만 변경
+ * - 기본 항목은 정기관리의 주기/직접입력 일수만 변경
  */
 @AiRequiredIf(field = "cycleDrctInptDayCnt", when = "careCycleCd", equals = "HLTC0042")
 public record CareItemUpdateRequest(

@@ -11,7 +11,7 @@ import com.nyangmeong.community.domain.News;
 /**
  * [뉴스 수집 중복 판정]
  * - 수집 한 번마다 최근 기사로 만들고, 저장한 기사를 더해 가며 비교
- * - 같은 제목·비슷한 제목은 기사째 건너뛰고, 요약이 엉뚱한 기사는 요약만 제목으로 바꿈
+ * - 같은 제목/비슷한 제목은 기사째 건너뛰고, 요약이 엉뚱한 기사는 요약만 제목으로 바꿈
  */
 class NewsDuplicateChecker {
 
@@ -37,7 +37,7 @@ class NewsDuplicateChecker {
     }
 
     /**
-     * 제목 정규화 : 대괄호 머리말과 글자·숫자 외 문자를 지우고 소문자로
+     * 제목 비교용 정리, 대괄호 머리말과 글자/숫자 외 문자 제거, 소문자로
      */
     static String normalize(String text) {
         String stripped = HEAD_TAGS.matcher(text).replaceFirst("");
@@ -84,7 +84,7 @@ class NewsDuplicateChecker {
     }
 
     /**
-     * 요약을 제목으로 바꿔야 하는지 : 제목이 다른 기사와 같은 요약, 또는 제목과 겹치는 낱말이 없는 요약
+     * 요약을 제목으로 바꿀지, 다른 기사와 같은 요약이거나 제목과 겹치는 낱말이 없을 때
      */
     boolean shouldReplaceSummary(String title, String summary) {
         String trimmed = summary.trim();

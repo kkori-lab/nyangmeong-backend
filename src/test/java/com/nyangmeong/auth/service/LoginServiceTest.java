@@ -40,7 +40,7 @@ import com.nyangmeong.member.service.MemberService;
 
 /**
  * [검사 - 이메일 로그인 서비스]
- * - 실패 누적·보안코드 요구·탈퇴/정지·첫 로그인 재안내
+ * - 실패 누적/보안코드 요구/탈퇴/정지/첫 로그인 재안내
  */
 class LoginServiceTest {
 

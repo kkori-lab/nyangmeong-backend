@@ -16,11 +16,11 @@ import lombok.extern.slf4j.Slf4j;
 
 /**
  * [금칙어 검사]
- * - 금칙어(AIMC0041)·예외(AIMC0042)는 KWRD_DICT 에서 읽어 메모리에 두고 5분마다 다시 읽는다
- * - 정규화 : 한글·자모·영문만 남기고 소문자로. 숫자·기호·공백으로 끼워 넣은 우회(「시.발」「시1발」「시 발」)를 막는다
- * - 한 글자 토막이 이어질 때만 붙인다(「시 발」「ㅅ ㅂ」은 잡고 「다시 발견」「개 새끼를 낳았어요」는 통과)
- * - 예외어(「시바견」 등)는 정규화 전에 글에서 지운다
- * - 단어를 못 읽으면 막지 않고 마지막으로 읽은 목록(없으면 빈 목록)으로 검사한다
+ * - 금칙어(AIMC0041)/예외(AIMC0042)는 KWRD_DICT 에서 읽어 메모리에 두고 5분마다 다시 읽음
+ * - 정규화 : 한글/자모/영문만 남기고 소문자로. 숫자/기호/공백으로 끼워 넣은 우회(「시.발」「시1발」「시 발」)를 막음
+ * - 한 글자 토막이 이어질 때만 붙임(「시 발」「ㅅ ㅂ」은 잡고 「다시 발견」「개 새끼를 낳았어요」는 통과)
+ * - 예외어(「시바견」 등)는 정규화 전에 글에서 지움
+ * - 단어를 못 읽으면 막지 않고 마지막으로 읽은 목록(없으면 빈 목록)으로 검사
  */
 @Slf4j
 @Component
@@ -42,7 +42,7 @@ public class ProfanityFilter {
     }
 
     /**
-     * 칸별 글에 금칙어가 있으면 400 PROFANITY_DETECTED (걸린 칸 이름만 응답 data 로)
+     * 칸별 글에 금칙어가 있으면 PROFANITY_DETECTED, 걸린 칸 이름만 응답 data로
      *
      * @param fields 칸 이름(camelCase) -> 입력한 글. 비어 있거나 null 인 글은 건너뜀
      */
@@ -59,7 +59,7 @@ public class ProfanityFilter {
     }
 
     /**
-     * 칸 이름과 글을 번갈아 넘겨 검사 (예: check("pstTtl", ttl, "pstCn", cn)). 글이 null 이어도 된다
+     * 칸 이름과 글을 번갈아 넘겨 검사 (예: check("pstTtl", ttl, "pstCn", cn)), 글이 null이어도 됨
      */
     public void check(String... fieldAndTextPairs) {
         Map<String, String> fields = new LinkedHashMap<>();
@@ -98,7 +98,7 @@ public class ProfanityFilter {
     }
 
     /**
-     * 한글·자모·영문 토막으로 나눈 뒤, 한 글자 토막이 이어진 구간만 붙여 한 덩어리로 만든다
+     * 한글/자모/영문 토막으로 나눈 뒤, 한 글자 토막이 이어진 구간만 붙여 한 덩어리로 만듦
      */
     static String normalize(String lowered) {
         List<String> tokens = new ArrayList<>();
@@ -137,7 +137,7 @@ public class ProfanityFilter {
         }
     }
 
-    /** 한글 음절·한글 자모·영문 소문자 */
+    /** 한글 음절/한글 자모/영문 소문자 */
     private static boolean isLetter(char c) {
         return (c >= '가' && c <= '힣') || (c >= 'ㄱ' && c <= 'ㅣ') || (c >= 'a' && c <= 'z');
     }

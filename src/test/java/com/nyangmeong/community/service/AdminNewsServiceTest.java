@@ -27,7 +27,7 @@ import com.nyangmeong.global.log.AdminTaskLogService;
 import com.nyangmeong.global.response.PageQuery;
 
 /**
- * [검사 - 관리자 펫뉴스 (SCR-ADM-050)]
+ * [검사 - 관리자 펫뉴스]
  */
 class AdminNewsServiceTest {
 

@@ -19,7 +19,7 @@ import com.nyangmeong.pet.dto.PixelCharacterSummary;
 
 /**
  * [픽셀 캐릭터 Mapper]
- * - PET·BRUP_REL 은 조회만 (등록·수정은 반려동물 관리)
+ * - PET/BRUP_REL은 조회만, 등록/수정은 PetMapper
  */
 @Mapper
 public interface PixelCharacterMapper {
@@ -51,13 +51,13 @@ public interface PixelCharacterMapper {
             @Param("actorId") String actorId);
 
     /**
-     * 착용 모습 대표 이미지 저장·삭제 : NULL이면 삭제
+     * 착용 모습 대표 이미지 저장/삭제, NULL이면 삭제
      */
     int updateWearImage(@Param("pixelCharSn") Long pixelCharSn, @Param("wearImgFileSn") Long wearImgFileSn,
             @Param("actorId") String actorId);
 
     /**
-     * 맨몸 시트·배치값 저장
+     * 맨몸 시트/배치값 저장
      */
     int updateBodySheet(@Param("pixelCharSn") Long pixelCharSn, @Param("bodySheetFileSn") Long bodySheetFileSn,
             @Param("sheetScale") Double sheetScale, @Param("sheetOriginX") Double sheetOriginX,
@@ -109,13 +109,13 @@ public interface PixelCharacterMapper {
     void insertJob(CharacterCreationJob job);
 
     /**
-     * 생성 시작 처리
+     * 생성 시작
      */
     int updateJobStarted(@Param("charCrtJobSn") Long charCrtJobSn, @Param("bfrSttsCd") String bfrSttsCd,
             @Param("aftrSttsCd") String aftrSttsCd);
 
     /**
-     * 생성 종료 처리
+     * 생성 종료
      */
     int updateJobFinished(@Param("charCrtJobSn") Long charCrtJobSn, @Param("bfrSttsCds") List<String> bfrSttsCds,
             @Param("aftrSttsCd") String aftrSttsCd, @Param("failRsn") String failRsn);
@@ -197,12 +197,12 @@ public interface PixelCharacterMapper {
     int updateItemSheetDelete(Long pixelCharSn);
 
     /**
-     * 아이템의 착용 시트 전부 삭제 (굽기 지시 변경 -> 다시 굽기 대상)
+     * 아이템의 착용 시트 전부 삭제 (굽기 지시가 바뀌면 다시 굽기 대상)
      */
     int updateItemSheetDeleteByItemSn(Long itemSn);
 
     /**
-     * 아이템을 아직 안 구운 캐릭터 번호 조회 (맨몸 시트 있음, 착용 시트·굽기 실패 표시 없음)
+     * 아이템을 아직 안 구운 캐릭터 번호 조회 (맨몸 시트 있음, 착용 시트/굽기 실패 표시 없음)
      */
     List<Long> selectBakeTargets(Long itemSn);
 
@@ -223,18 +223,18 @@ public interface PixelCharacterMapper {
     PetProfileSummary selectPetProfile(Long petSn);
 
     /**
-     * 관리자 캐릭터 생성 작업 상태별 건수 (있는 상태만, SCR-ADM-082)
+     * 관리자 캐릭터 생성 작업 상태별 건수 (있는 상태만)
      */
     List<AdminCharacterJobStatusCount> selectAdminJobStatusCounts();
 
     /**
-     * 관리자 캐릭터 생성 작업 기간 내 상태별 건수 (있는 상태만, 상태 필터 무관, SCR-ADM-082)
+     * 관리자 캐릭터 생성 작업 기간 내 상태별 건수 (있는 상태만, 상태 필터는 안 걺)
      */
     List<AdminCharacterJobStatusCount> selectAdminJobStatusCountsInPeriod(
             @Param("cond") AdminCharacterJobSearchCond cond);
 
     /**
-     * 관리자 캐릭터 생성 작업 목록 (기간·상태 필터, 최신순, SCR-ADM-082)
+     * 관리자 캐릭터 생성 작업 목록 (기간/상태 필터, 최신순)
      */
     List<AdminCharacterJobRow> selectAdminJobList(@Param("cond") AdminCharacterJobSearchCond cond);
 }

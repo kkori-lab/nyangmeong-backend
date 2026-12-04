@@ -6,7 +6,7 @@ import java.util.Optional;
 
 /**
  * [케어 주기 코드]
- * - HLTG15 (CARE_ARTCL.CARE_CYCLE_CD) : 직접입력은 일수(n일마다)를 따로 받음
+ * - HLTG15 (CARE_ARTCL.CARE_CYCLE_CD), 직접입력은 일수를 따로 받음
  */
 public enum CareCycle {
     WEEK_1("HLTC0038"),

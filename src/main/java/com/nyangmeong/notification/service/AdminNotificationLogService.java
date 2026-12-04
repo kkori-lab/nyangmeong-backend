@@ -24,7 +24,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [관리자 알림 발송 이력 서비스]
- * - SCR-ADM-091 (FN-ADM-091-01) 조회만 : 재발송은 없다 (FN-ADM-091-02, 자동 재시도만)
+ * - 조회만, 재발송은 없고 자동 재시도만 있음
  */
 @Service
 @RequiredArgsConstructor
@@ -70,3 +70,4 @@ public class AdminNotificationLogService {
         return notificationSendingLogMapper.countByResultSince(SendingResult.FAIL.getCode(), sinceDt);
     }
 }
+

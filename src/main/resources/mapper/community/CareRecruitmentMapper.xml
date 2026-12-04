@@ -95,7 +95,7 @@
         , R.CFMTN_PET_PRTC_MTCH_SN
     </sql>
 
-    <!-- 사람이 보낸 메시지가 있고 보호자·지원자 둘 다 방에 남아 있는 방만 지원으로 센다 (채팅 = 지원, 시스템 메시지만 있는 방·한쪽이라도 나간 방 제외) -->
+    <!-- 사람이 보낸 메시지가 있고 보호자/지원자 둘 다 남은 방만 지원으로 침 (시스템 메시지만 있는 방, 한쪽이 나간 방 제외) -->
     <sql id="applicantCount">
         (SELECT COUNT(*)
            FROM OTO_CHAT_ROOM C
@@ -229,7 +229,7 @@
            AND P.PST_STTS_CD = #{pstSttsCd}
     </select>
 
-    <!-- 로그인 회원이 이 글로 채팅 중인지 : 내가 나가지 않은 방 중 사람이 보낸 메시지가 있는 방이 있으면 true (상대가 나갔는지는 보지 않음, 지원자 수는 둘 다 남은 방만 셈) -->
+    <!-- 내가 나가지 않은 방 중 사람이 보낸 메시지가 있는 방이 있으면 true (상대 퇴장은 안 봄) -->
     <select id="existsChatting" resultType="boolean">
         SELECT EXISTS (SELECT 1
                          FROM OTO_CHAT_ROOM C
@@ -439,7 +439,7 @@
              , NOW() )
     </insert>
 
-    <!-- 상태·동의 여부·확정 매칭은 바꾸지 않음 -->
+    <!-- 상태, 동의 여부, 확정 매칭은 바꾸지 않음 -->
     <update id="updateRecruitment">
         UPDATE PET_PRTC_RCRT
            SET RGN_SN = #{recruitment.rgnSn}
@@ -457,7 +457,7 @@
            AND RCRT_STTS_CD = #{recruitingCd}
     </update>
 
-    <!-- 방 잠금보다 먼저 잡는 모집 단위 잠금 : 스냅샷이 아닌 최신 커밋 값을 읽음 -->
+    <!-- 방 잠금보다 먼저 잡는 모집 잠금, 최신 커밋 값을 읽음 -->
     <select id="selectForUpdate" parameterType="long" resultMap="careRecruitmentResultMap">
         SELECT R.PET_PRTC_RCRT_SN
              , R.PST_SN
@@ -481,7 +481,7 @@
            FOR UPDATE
     </select>
 
-    <!-- 자동 마감 대상 : 정상 게시글의 모집중 글, 수락 대기 매칭 없음, 일정이 있으면 종료 일시가 지났고 없으면 작성 후 기준 일수가 지남 -->
+    <!-- 자동 마감 대상, 모집중 정상 글에 수락 대기 매칭 없음, 일정 종료 일시 또는 작성 후 기준 일수 경과 -->
     <sql id="closeTargetCond">
                R.RCRT_STTS_CD = #{recruitingCd}
            AND P.PST_STTS_CD = #{pstSttsCd}

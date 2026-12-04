@@ -53,8 +53,8 @@ import tools.jackson.databind.json.JsonMapper;
 
 /**
  * [검사 - /internal/ai/tools 도구 목록 수집]
- * - 가짜 컨트롤러로 칸·필수·규칙·제외·해시 확인
- * - 열린 경로는 로컬 application.properties와 무관하게 고정
+ * - 가짜 컨트롤러로 칸/필수/규칙/제외/해시 확인
+ * - 열린 경로는 로컬 application.properties와 상관없이 고정
  * - 테스트 안 컨트롤러는 스캔에서 빠져 @Import로 등록
  */
 @WebMvcTest(controllers = AiToolCatalogController.class)

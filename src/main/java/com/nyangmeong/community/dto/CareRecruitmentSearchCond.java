@@ -10,12 +10,12 @@ import lombok.Data;
 
 /**
  * [펫돌봄 모집 검색 조건]
- * - 모두 선택, 주면 AND (FN-CMU-004-02)
- * - rcrtSttsCd : 없으면 전체, 모집중이면 PCAC0001
- * - rgnSn 은 그 지역과 하위 지역 전체
- * - prtcBgngDe ~ prtcEndDe : 돌봄 일정이 이 기간과 겹치는 글, 일정이 없는 글은 빠진다
- * - petSizeCd : SMALL·MEDIUM·LARGE, 강아지가 포함된 글의 크기 필터. 고양이만 고르면 무시
- * - mineYn : true 면 내 글만
+ * - 모두 선택, 주면 AND
+ * - rcrtSttsCd는 없으면 전체, 모집중은 PCAC0001
+ * - rgnSn은 하위 지역 포함
+ * - prtcBgngDe ~ prtcEndDe는 일정이 겹치는 글, 일정 없는 글은 빠짐
+ * - petSizeCd는 강아지 포함 글의 크기 필터, 고양이만 고르면 무시
+ * - mineYn true면 내 글만 조회
  */
 @Data
 public class CareRecruitmentSearchCond {
@@ -31,3 +31,4 @@ public class CareRecruitmentSearchCond {
     private String petSeCd;
     private String petSizeCd;
 }
+

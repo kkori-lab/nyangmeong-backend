@@ -19,8 +19,8 @@ import com.nyangmeong.global.notification.CertificationMailEvent;
 
 /**
  * [검사 - 인증번호 메일 리스너]
- * - 성공하면 그대로, 발송이 실패하면 MAIL_SEND_FAILED 로 본 작업을 롤백하게 한다
- * - 커밋 직전(BEFORE_COMMIT)에 실행된다 : 커밋 뒤면 예외가 응답에 닿지 않는다
+ * - 성공하면 그대로, 발송이 실패하면 MAIL_SEND_FAILED로 본 작업 롤백
+ * - 커밋 직전(BEFORE_COMMIT)에 실행, 커밋 뒤면 예외가 응답에 닿지 않음
  */
 class CertificationMailListenerTest {
 

@@ -22,7 +22,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [뉴스 컨트롤러]
- * - SCR-CMU-003 목록·상세, 상세 하단 최신 5건은 목록을 size=5 로 호출
+ * - 상세 하단 최신 5건은 목록을 size=5 로 호출
  */
 @RestController
 @RequiredArgsConstructor

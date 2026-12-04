@@ -346,7 +346,7 @@ class ChatMessageServiceTest {
         assertError(() -> service.search(99L, ROOM, null, null), ErrorCode.CHAT_ROOM_ACCESS_DENIED);
     }
 
-    // 종료 방 차단
+    /** 종료 방 차단 */
 
     private void stubRoomStatus(String chatRoomSttsCd) {
         ChatRoom locked = new ChatRoom();
@@ -356,13 +356,13 @@ class ChatMessageServiceTest {
 
     @Test
     void 읽기_전용_방에는_텍스트_사진_주소를_보낼_수_없고_저장하지_않는다() {
-        /** 실제 읽기 전용 방은 다른 분 매칭으로 요청이 취소됐거나 매칭이 없다 */
+        /** 읽기 전용 방은 매칭이 없거나 다른 매칭으로 요청이 취소된 방 */
         stubRoomStatus("CHTC0002");
         stubMatchStatus("PCAC0017");
 
         assertError(() -> service.send(OWNER, ROOM, text("안녕하세요", "m-9")), ErrorCode.CHAT_ROOM_CLOSED);
         assertError(() -> service.send(OWNER, ROOM, photos(1)), ErrorCode.CHAT_ROOM_CLOSED);
-        /** 주소는 기존 검사(매칭 확정 전 주소 공유 불가)가 먼저 막는다 (사람 결정 2026-11-16) */
+        /** 주소는 기존 검사가 먼저 막음 (매칭 확정 전 주소 공유 불가) */
         assertError(() -> service.send(OWNER, ROOM, address("서곡공원", null)), ErrorCode.CHAT_ADDRESS_NOT_ALLOWED);
         verify(chatMessageMapper, never()).insertMessage(any());
     }

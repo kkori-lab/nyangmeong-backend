@@ -43,7 +43,7 @@ import com.nyangmeong.member.dto.TermsAgreeRequest;
 
 /**
  * [검사 - 회원가입 서비스]
- * - 검사를 모두 통과한 뒤에만 인증을 쓰고 회원·약관을 저장 / 같은 인증의 재요청은 기존 결과만
+ * - 검사를 모두 통과한 뒤에만 인증을 쓰고 회원/약관 저장, 같은 인증의 재요청은 기존 결과만 반환
  */
 class MemberJoinServiceTest {
 
@@ -387,3 +387,4 @@ class MemberJoinServiceTest {
         verify(memberService, never()).createWithSns(any(), anyString());
     }
 }
+

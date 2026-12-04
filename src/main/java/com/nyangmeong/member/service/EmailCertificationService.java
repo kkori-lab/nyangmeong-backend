@@ -34,11 +34,9 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [이메일 인증 서비스]
- * - 가입용·비밀번호 찾기용·복구용 인증번호 발송·재전송·확인, 가입 때 인증 검사와 사용 처리
- * - 인증번호 원문은 저장하지 않고 이메일 HMAC 가 섞인 해시만 저장한다
- * - 비밀번호 찾기는 회원 조회 없이 발송하고 확인 때 계정을 가려 재설정 대상에게만 토큰을 준다
- * - 재설정 권한 토큰으로 비밀번호를 바꾸고 그 회원의 기존 로그인을 모두 끝낸다
- * - 복구는 탈퇴 보관 기간 안의 회원에게만 발송하고, 확인하면 복구 확인 권한 토큰을 준다(재설정 토큰과 같은 칸에 해시)
+ * - 인증번호 원문은 저장 안 하고 이메일 HMAC가 섞인 해시만 저장
+ * - 비밀번호 찾기는 회원 조회 없이 발송하고, 확인 때 계정을 가려 재설정 대상에게만 토큰 발급
+ * - 복구는 탈퇴 보관 기간 안의 회원에게만 발송, 복구 확인 권한 토큰도 재설정 토큰과 같은 칸에 해시로 저장
  */
 @Service
 @RequiredArgsConstructor
@@ -60,17 +58,17 @@ public class EmailCertificationService {
     private final MailDomainChecker mailDomainChecker;
 
     /**
-     * 인증번호 발송·재전송 : 이전 번호는 무효, 간격·횟수 제한에 걸리면 재시도 가능 시각을 돌려준다
+     * 인증번호 발송/재전송, 이전 번호는 무효, 간격/횟수 제한에 걸리면 재시도 가능 시각을 돌려줌
      */
     @Transactional
     public EmailCertificationResult send(EmailCertificationCreateRequest req) {
         EmailCertPurpose purpose = sendablePurpose(req.emlCertPrpsCd());
         String email = fieldCryptoService.normalizeEmail(req.certTrgtEml());
         String emailHmac = fieldCryptoService.hmac(email);
-        /** 비밀번호 찾기는 가입 여부가 드러나지 않게 회원을 조회하지 않는다 */
+        /** 비밀번호 찾기는 가입 여부가 드러나지 않게 회원을 조회 안 함 */
         if (purpose == EmailCertPurpose.SIGNUP) {
             memberService.checkEmailAvailable(emailHmac);
-            /** 없는 도메인으로는 인증번호를 만들지도 보내지도 않는다 */
+            /** 없는 도메인으로는 인증번호를 안 만들고 안 보냄 */
             if (!mailDomainChecker.isReceivable(email.substring(email.lastIndexOf('@') + 1))) {
                 throw new CustomException(ErrorCode.EMAIL_DOMAIN_NOT_RECEIVABLE);
             }
@@ -81,7 +79,7 @@ public class EmailCertificationService {
         LocalDateTime now = LocalDateTime.now();
         List<LocalDateTime> recent = emailCertificationMapper.selectRegDtList(emailHmac, purpose.getCode(),
                 now.minusMinutes(properties.getResendWindowMinutes()));
-        /** 직전 인증을 틀려서 무효가 됐으면 곧바로 다시 보낼 수 있게 간격만 건너뛴다(1시간 횟수 한도는 그대로) */
+        /** 직전 인증이 틀려서 무효가 됐으면 간격만 건너뜀 (1시간 횟수 한도는 그대로) */
         boolean afterFailLock = !recent.isEmpty() && emailCertificationMapper.countLatestFailLocked(emailHmac,
                 purpose.getCode(), properties.getFailLimit()) > 0;
         LocalDateTime resendAvailableDt = resendAvailableAt(recent, now, afterFailLock);
@@ -108,7 +106,7 @@ public class EmailCertificationService {
     }
 
     /**
-     * 인증번호 확인 : 틀린 횟수는 오류로 끝나도 남아야 해서 CustomException 에도 롤백하지 않는다
+     * 인증번호 확인, 틀린 횟수는 오류로 끝나도 남아야 해서 CustomException에도 롤백 안 함
      */
     @Transactional(noRollbackFor = CustomException.class)
     public EmailCertificationResponse verify(Long emlCertSn, EmailCertificationVerifyRequest req) {
@@ -146,7 +144,7 @@ public class EmailCertificationService {
     }
 
     /**
-     * 비밀번호 찾기·복구 인증 무효화 : 일련번호는 순번이라 인증한 이메일이 맞아야 한다, 이미 무효·사용 완료면 그대로 둔다
+     * 비밀번호 찾기/복구 인증 무효화, 일련번호가 순번이라 인증한 이메일이 맞아야 함, 이미 무효/사용 완료면 그대로
      */
     @Transactional
     public void invalidate(Long emlCertSn, EmailCertificationInvalidateRequest req) {
@@ -162,8 +160,8 @@ public class EmailCertificationService {
     }
 
     /**
-     * 비밀번호 재설정 : 입력 검증 → 권한 확인 → 저장 순서, 권한 문제는 이유를 가리지 않고 한 오류로 답한다
-     * - 사용 처리가 먼저 1행을 잡아야 해서 같은 토큰을 동시에 써도 한 요청만 바뀌고, 하나라도 실패하면 모두 롤백한다
+     * 비밀번호 재설정, 성공하면 그 회원의 기존 로그인을 모두 끝냄
+     * - 같은 토큰을 동시에 써도 한 요청만 성공, 하나라도 실패하면 전체 롤백
      */
     @Transactional
     public void resetPassword(Long emlCertSn, EmailCertificationPasswordResetRequest req) {
@@ -180,11 +178,11 @@ public class EmailCertificationService {
         }
         String tokenHash = fieldCryptoService.hmac("pswdinit:" + req.pswdInitTkn());
         LocalDateTime now = LocalDateTime.now();
-        /** 비밀번호를 비교하기 전에 권한부터 확인한다 : 토큰 없이 순번 일련번호로 현재 비밀번호를 맞춰 볼 수 없게 */
+        /** 비밀번호 비교보다 권한 확인이 먼저, 토큰 없이 현재 비밀번호를 맞춰 볼 수 없게 */
         if (!isPasswordResetUsable(cert, tokenHash, now)) {
             throw new CustomException(ErrorCode.PASSWORD_RESET_NOT_AVAILABLE);
         }
-        /** 권한을 사용 처리하기 전에 검사해, 거절돼도 같은 권한으로 다른 비밀번호를 다시 보낼 수 있다 */
+        /** 권한 사용 전에 검사해서 거절돼도 같은 권한으로 다른 비밀번호를 다시 보낼 수 있음 */
         String currentHash = memberService.getPasswordHash(account.mbrSn());
         if (currentHash != null && passwordEncoder.matches(req.pswd(), currentHash)) {
             throw new CustomException(ErrorCode.PASSWORD_SAME_AS_CURRENT);
@@ -199,8 +197,8 @@ public class EmailCertificationService {
     }
 
     /**
-     * 복구 확인 권한 인증 찾기 : 복구 목적·인증 완료·무효화 안 됨·토큰 일치, 쓴 것인지와 만료는 보지 않는다
-     * - 권한 문제는 이유를 가리지 않고 한 오류로 답한다
+     * 복구 확인 권한 인증 찾기, 복구 목적/인증 완료/무효화 안 됨/토큰 일치만 보고 사용 여부와 만료는 안 봄
+     * - 권한 문제는 이유를 가리지 않고 한 오류로 답함
      */
     @Transactional(readOnly = true, noRollbackFor = CustomException.class)
     public EmailCertification findRecoveryCert(Long emlCertSn, String rcvryAuthrtTkn) {
@@ -215,7 +213,7 @@ public class EmailCertificationService {
     }
 
     /**
-     * 복구 확인 권한이 아직 쓸 수 있는지 : 쓰지 않았고 권한 만료 전
+     * 복구 확인 권한을 아직 쓸 수 있는지, 안 썼고 권한 만료 전
      */
     @Transactional(readOnly = true, noRollbackFor = CustomException.class)
     public void checkRecoveryUsable(EmailCertification cert) {
@@ -226,7 +224,7 @@ public class EmailCertificationService {
     }
 
     /**
-     * 복구 확인 권한 확인 : 찾기 + 쓸 수 있는지
+     * 복구 확인 권한 확인, 찾기와 사용 가능 여부
      */
     @Transactional(readOnly = true, noRollbackFor = CustomException.class)
     public EmailCertification checkRecoveryAuthority(Long emlCertSn, String rcvryAuthrtTkn) {
@@ -236,7 +234,7 @@ public class EmailCertificationService {
     }
 
     /**
-     * 복구 확인 권한 사용 처리 : 한 번만, 먼저 쓴 요청이 있으면 1행이 아니라서 거절
+     * 복구 확인 권한 사용 기록, 한 번만, 먼저 쓴 요청이 있으면 1행이 아니라서 거절
      */
     @Transactional
     public void useRecoveryAuthority(Long emlCertSn, String rcvryAuthrtTkn) {
@@ -248,7 +246,7 @@ public class EmailCertificationService {
     }
 
     /**
-     * 가입 때 인증 검사 : 별도 트랜잭션이라 번호가 틀려 가입이 롤백돼도 실패 횟수는 남는다
+     * 가입 때 인증 검사, 별도 트랜잭션이라 가입이 롤백돼도 실패 횟수는 남음
      */
     @Transactional(propagation = Propagation.REQUIRES_NEW, noRollbackFor = CustomException.class)
     public EmailCertification checkForSignup(Long emlCertSn, String certNo) {
@@ -261,7 +259,7 @@ public class EmailCertificationService {
         if (cert.getCertCmptnDt() == null) {
             throw new CustomException(ErrorCode.EMAIL_CERT_NOT_VERIFIED);
         }
-        /** 이미 쓴 인증은 호출한 쪽이 같은 가입의 재요청인지 가린다 */
+        /** 이미 쓴 인증이면 같은 가입의 재요청인지는 호출한 쪽이 판단 */
         if (cert.getCertUseCmptnDt() == null && isVerifiedExpired(cert, now)) {
             throw new CustomException(ErrorCode.EMAIL_CERT_EXPIRED);
         }
@@ -269,7 +267,7 @@ public class EmailCertificationService {
     }
 
     /**
-     * 인증 사용 처리 : 한 번만, 먼저 쓴 요청이 있으면 처리 중 오류
+     * 인증 사용 기록, 한 번만, 먼저 쓴 요청이 있으면 오류
      */
     @Transactional
     public void use(Long emlCertSn) {
@@ -279,8 +277,8 @@ public class EmailCertificationService {
     }
 
     /**
-     * 비밀번호 찾기 인증 확인 뒤 계정 분기 : 재설정 대상에게만 토큰을 준다
-     * - 같은 번호로 다시 확인하면 새 토큰으로 바꾸고 이전 토큰은 쓸 수 없다, 권한 만료는 인증 완료 시각 기준 그대로
+     * 비밀번호 찾기 인증 확인 뒤 계정 분기, 재설정 대상에게만 토큰 발급
+     * - 같은 번호로 다시 확인하면 새 토큰으로 바뀌고 이전 토큰은 못 씀, 권한 만료는 인증 완료 시각 그대로
      */
     private EmailCertificationResponse verifiedForPasswordReset(EmailCertification cert, LocalDateTime completedDt) {
         PasswordResetAccount account = memberService.resolvePasswordResetAccount(cert.getCertTrgtEmlHmac());
@@ -298,7 +296,7 @@ public class EmailCertificationService {
     }
 
     /**
-     * 복구 인증 확인 뒤 토큰 발급 : 같은 번호로 다시 확인하면 새 토큰이고 이전 토큰은 쓸 수 없다, 권한 만료는 인증 완료 시각 기준 그대로
+     * 복구 인증 확인 뒤 토큰 발급, 같은 번호로 다시 확인하면 새 토큰이고 이전 토큰은 못 씀, 권한 만료는 인증 완료 시각 그대로
      */
     private EmailCertificationResponse verifiedForRecovery(EmailCertification cert, LocalDateTime completedDt) {
         byte[] bytes = new byte[PASSWORD_RESET_TOKEN_BYTES];
@@ -322,7 +320,7 @@ public class EmailCertificationService {
         };
     }
 
-    /** 발송 목적 : 가입·비밀번호 찾기·복구 */
+    /** 발송 목적, 가입/비밀번호 찾기/복구 */
     private EmailCertPurpose sendablePurpose(String code) {
         if (EmailCertPurpose.SIGNUP.is(code)) {
             return EmailCertPurpose.SIGNUP;
@@ -341,14 +339,14 @@ public class EmailCertificationService {
                 || EmailCertPurpose.RECOVERY.is(code);
     }
 
-    /** 가입 인증은 가입 요청이 쓰므로 무효화 대상이 아니다 */
+    /** 가입 인증은 가입 요청이 쓰므로 무효화 대상 아님 */
     private boolean isInvalidatablePurpose(String code) {
         return EmailCertPurpose.PASSWORD_RESET.is(code) || EmailCertPurpose.RECOVERY.is(code);
     }
 
     /**
-     * 재설정 권한을 지금 쓸 수 있는지 : 사용 처리 UPDATE 조건(updatePasswordResetUsed)과 같다
-     * - 동시에 같은 토큰을 쓰는 경우는 그 UPDATE 가 한 요청만 통과시킨다
+     * 재설정 권한을 지금 쓸 수 있는지, 사용 UPDATE 조건(updatePasswordResetUsed)과 같음
+     * - 동시에 같은 토큰을 쓰는 경우는 그 UPDATE가 한 요청만 통과
      */
     private boolean isPasswordResetUsable(EmailCertification cert, String tokenHash, LocalDateTime now) {
         return cert.getPswdInitTknHash() != null
@@ -379,7 +377,7 @@ public class EmailCertificationService {
         return now.isAfter(cert.getCertCmptnDt().plusMinutes(properties.getVerifiedKeepMinutes()));
     }
 
-    /** 다시 보낼 수 있는 시각, 바로 보낼 수 있으면 null. skipInterval 이면 발송 간격은 보지 않고 횟수 한도만 본다 */
+    /** 다시 보낼 수 있는 시각, 바로 보낼 수 있으면 null (skipInterval이면 간격은 안 보고 횟수 한도만) */
     private LocalDateTime resendAvailableAt(List<LocalDateTime> recent, LocalDateTime now, boolean skipInterval) {
         LocalDateTime availableAt = null;
         if (!recent.isEmpty() && !skipInterval) {

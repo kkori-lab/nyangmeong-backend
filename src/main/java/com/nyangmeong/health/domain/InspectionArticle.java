@@ -2,7 +2,7 @@ package com.nyangmeong.health.domain;
 
 /**
  * [검사 항목 코드]
- * - HLTG12 (INSP_NVL.INSP_ARTCL_CD) : 직접입력은 항목명을 따로 받음
+ * - HLTG12 (INSP_NVL.INSP_ARTCL_CD), 직접입력은 항목명을 따로 받음
  */
 public enum InspectionArticle {
     WBC("HLTC0024"),

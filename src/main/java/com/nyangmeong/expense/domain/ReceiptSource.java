@@ -24,7 +24,7 @@ public enum ReceiptSource {
     }
 
     /**
-     * 코드로 출처 조회 : 없거나 모르는 코드는 건강 일지 (출처를 주지 않은 업로드의 기본값)
+     * 코드로 출처 조회, 없거나 모르는 코드는 건강 일지 (기본값)
      */
     public static ReceiptSource from(String code) {
         for (ReceiptSource source : values()) {

@@ -24,8 +24,8 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [약관 서비스]
- * - 사용 중인 약관 조회와 가입 때 약관별 동의 검사·저장
- * - 필수 여부는 TRMS.ESNTL_AGRE_YN 으로 판단하고 약관 키를 코드에 박지 않는다
+ * - 사용 중인 약관 조회와 가입 때 약관별 동의 검사/저장
+ * - 필수 여부는 TRMS.ESNTL_AGRE_YN으로 판단, 약관 키를 코드에 박지 않음
  */
 @Service
 @RequiredArgsConstructor
@@ -66,7 +66,7 @@ public class TermsService {
     }
 
     /**
-     * 가입 약관 동의 검사 : 약관별 동의 여부(보내지 않은 선택 약관은 미동의)
+     * 가입 약관 동의 검사, 보내지 않은 선택 약관은 미동의
      */
     @Transactional(readOnly = true)
     public Map<Long, Boolean> checkAgreements(List<TermsAgreeRequest> items) {
@@ -96,7 +96,7 @@ public class TermsService {
     }
 
     /**
-     * 복구 때 다시 받아야 할 현재 필수 약관 : 이미 같은 버전으로 동의한 것은 빠진다
+     * 복구 때 다시 받아야 할 현재 필수 약관, 이미 같은 버전으로 동의한 것은 제외
      */
     @Transactional(readOnly = true)
     public List<TermsSummary> searchMissingEssential(Long mbrSn) {
@@ -104,7 +104,7 @@ public class TermsService {
     }
 
     /**
-     * 복구 약관 동의 검사 : 빠진 필수 약관을 모두 동의해야 한다, 그 밖의 항목은 무시
+     * 복구 약관 동의 검사, 빠진 필수 약관을 모두 동의해야 하고 그 밖의 항목은 무시
      * - 돌려주는 값은 저장할 약관 번호
      */
     @Transactional(readOnly = true, noRollbackFor = CustomException.class)

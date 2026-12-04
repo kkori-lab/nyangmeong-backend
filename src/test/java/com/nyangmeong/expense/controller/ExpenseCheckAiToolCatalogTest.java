@@ -36,8 +36,7 @@ import com.nyangmeong.expense.service.ExpenseService;
 import com.nyangmeong.expense.service.ReceiptSaveService;
 
 /**
- * [검사 - 가계부 도메인 AI 확인 도구]
- * - 저장 전 확인 2개는 READ, 영수증 직접 입력 검진 등록은 CARD로 칸과 함께 실리는지
+ * [검사 - 가계부 AI 확인 도구]
  */
 @WebMvcTest(controllers = {AiToolCatalogController.class, ExpenseController.class, ReceiptSaveController.class})
 @Import({SecurityConfig.class, JwtTokenProvider.class, JwtProperties.class, TokenCookies.class,

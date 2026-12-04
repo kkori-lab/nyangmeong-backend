@@ -22,9 +22,9 @@ import com.nyangmeong.global.file.StoredFile;
 import lombok.RequiredArgsConstructor;
 
 /**
- * [영수증 상태 처리]
- * - 업로드·다시 분석·분석 종료·취소 각각 별도 트랜잭션 : OCR 호출은 트랜잭션 밖 (ReceiptAnalyzer)
- * - 출처 : 건강기록(기본값)·가계부·AI 대화창 (FN-AIM-008-02·013-04, FN-MYP-031-03)
+ * [영수증 상태]
+ * - 업로드/다시 분석/분석 종료/취소는 각각 별도 트랜잭션, OCR 호출은 트랜잭션 밖
+ * - 출처는 건강기록(기본값)/가계부/AI 대화창
  */
 @Service
 @RequiredArgsConstructor
@@ -44,7 +44,7 @@ public class ReceiptService {
     @Transactional
     public Long create(Long mbrSn, Long petSn, MultipartFile file, String ocrDmndSrcCd) {
         ReceiptSource source = ReceiptSource.from(ocrDmndSrcCd);
-        // 가계부 출처 : RECPT에 반려동물 칸이 없고 반려동물은 확인 모달에서 고른다 (FN-MYP-031-03)
+        /** 가계부 출처는 RECPT에 반려동물 칸이 없어 확인 모달에서 고름 (FN-MYP-031-03) */
         if (source != ReceiptSource.EXPENSE) {
             if (petSn == null) {
                 throw new CustomException(ErrorCode.INVALID_INPUT_VALUE);
@@ -64,8 +64,8 @@ public class ReceiptService {
     }
 
     /**
-     * 회원 영수증 조회 : 결과 다시 열기 (FN-AIM-013-06)
-     * - 가계부 출처만 반려동물 생략 가능 (업로드와 같은 규칙, FN-MYP-031-03)
+     * 회원 영수증 조회, 결과 다시 열기
+     * - 가계부 출처만 반려동물 생략 가능 (업로드와 같은 규칙)
      */
     @Transactional(readOnly = true)
     public Receipt get(Long mbrSn, Long recptSn, Long petSn) {
@@ -79,7 +79,7 @@ public class ReceiptService {
     }
 
     /**
-     * 본인 영수증의 요청 출처 : 인식 판정 기준 (FN-AIM-010-01)
+     * 본인 영수증의 요청 출처, 인식 판정용
      */
     @Transactional(readOnly = true)
     public ReceiptSource getSource(Long mbrSn, Long recptSn) {
@@ -87,7 +87,7 @@ public class ReceiptService {
     }
 
     /**
-     * 마지막 상태 변경 사유 : 일시 오류 사유
+     * 마지막 상태 변경 사유, 일시 오류 사유
      */
     @Transactional(readOnly = true)
     public String getLastChgRsn(Long recptSn) {
@@ -116,7 +116,7 @@ public class ReceiptService {
     }
 
     /**
-     * Python AI 서버의 분석 결과·상태 반영 : 분석중인 본인 영수증만 (FN-AIM-010-01·013-04)
+     * Python AI 서버의 분석 결과/상태 반영, 분석중인 본인 영수증만 대상
      */
     @Transactional
     public void report(Long mbrSn, Long recptSn, ReceiptStatus after, String chgRsn, String ocrRspnsJson) {
@@ -130,7 +130,7 @@ public class ReceiptService {
     }
 
     /**
-     * 저장 완료 처리 : 인식성공·부분인식에서만
+     * 저장완료 반영, 인식성공/부분인식에서만 허용
      */
     @Transactional
     public void markSaved(Long mbrSn, Long recptSn, ReceiptStatus before, String idmptDmndId) {
@@ -142,8 +142,8 @@ public class ReceiptService {
     }
 
     /**
-     * 가계부 지출 저장의 영수증 저장 완료 처리
-     * - 인식 실패 뒤 직접 입력(FN-MYP-031-05)도 연결 : 미인식·일시오류도 저장완료로
+     * 가계부 지출 저장의 영수증 저장완료 반영
+     * - 인식 실패 뒤 직접 입력도 연결, 미인식/일시오류도 저장완료로
      */
     @Transactional
     public void markSavedByExpense(Long mbrSn, Long recptSn, String idmptDmndId) {
@@ -201,3 +201,4 @@ public class ReceiptService {
         receiptMapper.insertStatusHistory(history);
     }
 }
+

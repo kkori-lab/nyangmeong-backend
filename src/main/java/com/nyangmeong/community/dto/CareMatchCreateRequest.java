@@ -6,7 +6,7 @@ import jakarta.validation.constraints.Size;
 
 /**
  * [매칭 요청]
- * - 조건은 받지 않고 요청 시점의 모집글 조건을 복사한다
+ * - 조건은 안 받고 요청 시점의 모집글 조건을 복사
  */
 public record CareMatchCreateRequest(
         @NotNull Long otoChatRoomSn,

@@ -17,12 +17,12 @@ import com.nyangmeong.seed.domain.CommunitySeeder.C;
 import com.nyangmeong.seed.domain.CommunitySeeder.P;
 
 /**
- * [새 엑스트라와 글·댓글 데이터]
- * - DB 없이 데이터 자체가 맞는지 본다 : 사람 같은 값, 활동량·가입일·정지·휴면·탈퇴와 글·댓글 시각, 신고 대상
+ * [새 엑스트라와 글/댓글 데이터]
+ * - DB 없이 데이터 자체가 맞는지 본다 : 사람 같은 값, 활동량/가입일/정지/휴면/탈퇴와 글/댓글 시각, 신고 대상
  */
 class ExtraPeopleTest {
 
-    /** 티 나는 값 : 회원23·시드용·테스트 같은 말 */
+    /** 티 나는 값 : 회원23/시드용/테스트 같은 말 */
     private static final Pattern FAKE = Pattern.compile("회원\\d+|시드|테스트|test|더미|샘플|dummy", Pattern.CASE_INSENSITIVE);
 
     private static final Map<String, People.PersonPlan> NEW = new HashMap<>();
@@ -101,7 +101,7 @@ class ExtraPeopleTest {
                 assertThat(meta.daysAgo()).as(p.key()).isLessThan(p.joinedDays());
             }
             if (meta != null && meta.status() == ExtraPeople.Status.SUSPENDED) {
-                // 7일 정지가 아직 풀리지 않아야 한다
+                /** 7일 정지가 아직 안 풀린 상태 */
                 assertThat(meta.daysAgo()).isLessThanOrEqualTo(6);
             }
         }
@@ -169,7 +169,7 @@ class ExtraPeopleTest {
                     .anyMatch(c -> c.key().equals(t.authorKey()) && c.text().startsWith(t.match()));
             assertThat(found).as(t.match()).isTrue();
         }
-        // 자동 처리 대상은 글 2·댓글 1
+        /** 자동 삭제 대상은 글 2/댓글 1 */
         assertThat(ReportSeeder.PLANS.stream().filter(p -> p.outcome() == ReportSeeder.Outcome.AUTO_BLIND).count()).isEqualTo(2);
         assertThat(ReportSeeder.PLANS.stream().filter(p -> p.outcome() == ReportSeeder.Outcome.AUTO_DELETE).count()).isEqualTo(1);
     }

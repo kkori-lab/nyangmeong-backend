@@ -21,7 +21,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [월 지출 한도 컨트롤러]
- * - 회원당 하나라 /members/me 아래 (FN-MYP-030-13)
+ * - 회원당 하나라 /members/me 아래
  */
 @RestController
 @RequiredArgsConstructor

@@ -3,8 +3,8 @@ package com.nyangmeong.expense.dto;
 import java.time.LocalDate;
 
 /**
- * [지출 등록·수정 결과]
- * - petSn 이 null 이면 공용
+ * [지출 등록/수정 결과]
+ * - petSn이 null이면 공용
  */
 public record ExpenseResponse(Long expndSn, Long petSn, String petNm, String expndClsfCd, Long expndAmt,
         String dtlMttr, String expndPlcusNm, LocalDate expndYmd, Long recptSn) {

@@ -24,7 +24,7 @@ public interface PetShortcutMapper {
     List<PetMainShrtc> selectList(Long mbrSn);
 
     /**
-     * 바로가기 한 종류의 표시 여부·순서 저장
+     * 바로가기 한 종류의 표시 여부/순서 저장
      */
     int upsert(@Param("mbrSn") Long mbrSn, @Param("petSn") Long petSn, @Param("shrtcCd") String shrtcCd,
             @Param("indctYn") String indctYn, @Param("sortSeq") int sortSeq);

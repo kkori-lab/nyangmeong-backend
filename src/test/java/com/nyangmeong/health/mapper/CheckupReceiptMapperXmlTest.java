@@ -12,8 +12,7 @@ import org.w3c.dom.NodeList;
 
 /**
  * [검사 - 영수증 검진기록 매퍼 XML 조건]
- * - DB에 붙지 않고 SQL 문장만 확인 (docs/convention/test.md)
- * - 가까운 미연결 병원 일정(FN-HLT-002-46), 영수증으로 만든 검진기록 조회(FN-HLT-002-45)
+ * - DB에 붙지 않고 SQL 문장만 확인
  */
 class CheckupReceiptMapperXmlTest {
 

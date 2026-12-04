@@ -32,8 +32,8 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [관리자 대시보드 이용 통계 서비스]
- * - SCR-ADM-001 (FN-ADM-001-04·05) : 각 도메인 service의 건수를 합침
- * - 운영 현황·처리 대기(AdminDashboardService)와 의존성이 달라 나눔
+ * - 각 도메인 service의 건수를 합침
+ * - 운영 현황/처리 대기(AdminDashboardService)와 의존성이 달라 나눔
  */
 @Service
 @RequiredArgsConstructor
@@ -84,7 +84,7 @@ public class AdminDashboardStatsService {
     }
 
     /**
-     * 기간 검사 : 둘 다 필수, 시작 ≤ 종료 ≤ 오늘, 양끝 포함 최대 90일
+     * 기간 검사, 둘 다 필수, 시작 ≤ 종료 ≤ 오늘, 양끝 포함 최대 90일
      */
     void validate(AdminDashboardStatsSearchCond cond, LocalDate today) {
         LocalDate fromYmd = cond.getFromYmd();

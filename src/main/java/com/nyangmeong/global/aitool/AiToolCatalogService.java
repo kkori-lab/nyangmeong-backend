@@ -63,14 +63,8 @@ import tools.jackson.databind.json.JsonMapper;
 
 /**
  * [AI 매니저 도구 목록]
- * - @AiTool 컨트롤러 메서드의 매핑·인자·요청 DTO 검증 어노테이션 -> 도구 목록
- * - 쿼리 칸 : @RequestParam, @ModelAttribute 검색 조건 필드, PageQuery(page·size)
- * - 본문 칸 : @RequestBody record, multipart @ModelAttribute record(MultipartFile -> file)
- * - List<record> 칸 -> array + items(같은 칸 모양), List<Long>·List<Integer> 칸 -> array + itemType
- * - @RequestParam List<Long>·List<Integer> -> 쿼리 array + itemType(같은 이름을 되풀이해 보냄)
- * - Java enum 칸 -> string + values, List<enum> 칸 -> array + itemType string + values
- * - 지원하지 않는 칸(List<String> 등 값 목록·중첩 객체 등)이 있는 도구는 빼고 WARN 로그
- * - @AiExclude 칸은 싣지 않음(도구는 그대로)
+ * - @AiTool 컨트롤러 메서드의 매핑/인자/요청 DTO 검증 어노테이션으로 만듦
+ * - 지원하지 않는 칸(List<String> 등 값 목록/중첩 객체 등)이 있는 도구는 빼고 WARN 로그
  */
 @Slf4j
 @Service
@@ -82,7 +76,7 @@ public class AiToolCatalogService {
     private static final String CODE = "code";
     private static final String ARRAY = "array";
     private static final String FILE = "file";
-    /** YearMonth 칸은 string + yyyy-MM 형식으로 싣는다 */
+    /** YearMonth 칸은 string + yyyy-MM 형식 */
     private static final String YEAR_MONTH_PATTERN = "^\\d{4}-(0[1-9]|1[0-2])$";
 
     /** 해시용 : 키 순서 고정 */
@@ -232,7 +226,7 @@ public class AiToolCatalogService {
     }
 
     /**
-     * 검색 조건 필드 -> 쿼리 칸
+     * 검색 조건 필드를 쿼리 칸으로 변환
      * - 경로 변수와 이름이 같은 필드는 서비스가 경로 값으로 덮어쓰므로 뺌
      */
     private String addModelAttribute(Class<?> condType, Map<String, Param> params, Set<String> pathNames) {
@@ -272,7 +266,7 @@ public class AiToolCatalogService {
     }
 
     /**
-     * 페이지 조건 -> page·size 쿼리 칸 (sort는 싣지 않음)
+     * 페이지 조건을 page/size 쿼리 칸으로 (sort는 싣지 않음)
      */
     private String addPageQuery(Map<String, Param> params) {
         String skipReason = put(params, "page", new ParamDraft(new Param(QUERY, "int", null, null, null, null,
@@ -285,7 +279,7 @@ public class AiToolCatalogService {
     }
 
     /**
-     * 요청 본문 record -> 본문 칸
+     * 요청 본문 record를 본문 칸으로 변환
      * - 경로 변수와 이름이 같은 칸은 뺌(예: 일정 수정의 옮길 반려동물 petSn)
      */
     private String addBody(Class<?> bodyType, Map<String, Param> params, List<Rule> rules, Set<String> pathNames) {
@@ -338,7 +332,7 @@ public class AiToolCatalogService {
     }
 
     /**
-     * 본문 필드 -> 칸 : List<record>는 array + items, 그 밖은 toParam
+     * 본문 필드를 칸으로, List<record>는 array + items
      */
     private ParamDraft toFieldParam(String location, Field field) {
         if (field.getType() != List.class) {
@@ -371,8 +365,8 @@ public class AiToolCatalogService {
     }
 
     /**
-     * 쿼리 번호 목록 -> array + itemType : 실행하는 쪽이 같은 이름을 되풀이해 보냄(?expndSn=1&expndSn=2)
-     * - List<Long>·List<Integer>만, 필수면 1개 이상
+     * 쿼리 번호 목록, 실행하는 쪽이 같은 이름을 되풀이해 보냄(?expndSn=1&expndSn=2)
+     * - List<Long>/List<Integer>만, 필수면 1개 이상
      */
     private ParamDraft toQueryListParam(MethodParameter parameter, boolean isRequired) {
         Class<?> itemType = listItemTypeOf(parameter.getGenericParameterType());
@@ -385,7 +379,7 @@ public class AiToolCatalogService {
     }
 
     /**
-     * 값 하나짜리 줄 타입 : 번호 목록(Long·Integer)과 enum 목록(string + values)만, List<String>은 고를 값을 모르니 뺀다
+     * 값 하나짜리 줄 타입 : 번호 목록(Long/Integer)과 enum 목록(string + values)만, List<String>은 고를 값을 모르니 뺌
      */
     private static String scalarItemTypeOf(Class<?> itemType) {
         if (itemType == null) {
@@ -412,7 +406,7 @@ public class AiToolCatalogService {
     }
 
     /**
-     * 칸 타입·검증 어노테이션 -> 칸
+     * 칸 타입/검증 어노테이션을 칸으로 변환
      */
     private ParamDraft toParam(String location, Class<?> type, AnnotatedElement element, boolean isPathOrRequired) {
         AiCode aiCode = element.getAnnotation(AiCode.class);
@@ -566,3 +560,4 @@ public class AiToolCatalogService {
         }
     }
 }
+

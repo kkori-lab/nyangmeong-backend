@@ -2,7 +2,7 @@ package com.nyangmeong.community.domain;
 
 /**
  * [펫돌봄 매칭 거래 상태 코드]
- * - PCAG05 (PET_PRTC_MTCH.MTCH_DLNG_STTS_CD), 「매칭 전」은 매칭 행이 없는 상태
+ * - PCAG05 (PET_PRTC_MTCH.MTCH_DLNG_STTS_CD), 「매칭 전」은 매칭 행 없음
  */
 public enum CareMatchStatus {
     REQUESTED("PCAC0012"),
@@ -28,7 +28,7 @@ public enum CareMatchStatus {
     }
 
     /**
-     * 모집글이 매칭완료로 묶여 있는 상태(매칭 완료 ~ 수령 대기)
+     * 모집글이 매칭완료로 유지되는 상태 (매칭 완료부터 수령 대기까지)
      */
     public static boolean isConfirmed(String code) {
         return MATCHED.is(code) || AWAITING_CONFIRM.is(code) || AWAITING_RECEIPT.is(code);

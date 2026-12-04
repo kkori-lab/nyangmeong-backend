@@ -20,7 +20,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [약관 컨트롤러]
- * - GET /api/terms, GET /api/terms/{trmsSn}, 로그인 없이 열려 있다
+ * - 로그인 없이 열림
  */
 @RestController
 @RequiredArgsConstructor

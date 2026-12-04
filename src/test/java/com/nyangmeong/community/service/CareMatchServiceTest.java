@@ -48,8 +48,8 @@ import com.nyangmeong.global.notification.NotificationEvent;
 import com.nyangmeong.global.notification.NotificationType;
 
 /**
- * [검사 - 펫돌봄 매칭·거래 상태 전이]
- * - 허용(역할·단계가 맞을 때)과 거부(역할이 틀림 403, 순서를 건너뜀 409)를 단계마다 확인
+ * [검사 - 펫돌봄 매칭/거래 상태 전이]
+ * - 허용(역할/단계 일치)과 거부(역할 틀림, 순서 건너뜀)를 단계마다 확인
  */
 class CareMatchServiceTest {
 
@@ -137,7 +137,7 @@ class CareMatchServiceTest {
         return condition;
     }
 
-    /** 매칭을 지정한 상태로 둔다 */
+    /** 매칭을 지정한 상태로 만듦 */
     private CareMatch stubMatch(String sttsCd) {
         CareMatch match = new CareMatch();
         match.setPetPrtcMtchSn(MATCH);
@@ -165,7 +165,7 @@ class CareMatchServiceTest {
         when(careRecruitmentMapper.selectDetailByPstSn(PST, NORMAL, JOINED)).thenReturn(post);
     }
 
-    // 매칭 요청
+    /** 매칭 요청 */
 
     @Test
     void 보호자의_매칭_요청은_모집글_조건을_복사해_수락_대기로_만든다() {
@@ -255,7 +255,7 @@ class CareMatchServiceTest {
         verify(chatMessageService, never()).createSystemMessage(anyLong(), anyString());
     }
 
-    // 요청 취소
+    /** 요청 취소 */
 
     @Test
     void 보호자는_수락_대기에서_사유와_함께_취소한다() {
@@ -286,7 +286,7 @@ class CareMatchServiceTest {
                 ErrorCode.CARE_MATCH_ROLE_DENIED);
     }
 
-    // 매칭 수락
+    /** 매칭 수락 */
 
     @Test
     void 제공자가_수락하면_매칭_완료이고_모집글이_매칭완료로_바뀐다() {
@@ -305,7 +305,7 @@ class CareMatchServiceTest {
                 .forClass(CareRecruitmentStatusHistory.class);
         verify(careRecruitmentMapper).insertStatusHistory(history.capture());
         assertThat(history.getValue().getAftrSttsCd()).isEqualTo(MATCHED_CD);
-        /** 같은 글의 다른 방은 요청이 취소되고 모집 종료 안내를 받는다 */
+        /** 같은 글의 다른 방은 요청 취소, 모집 종료 안내 받음 */
         verify(careMatchMapper).updateStatus(22L, REQUESTED, CANCELED);
         verify(chatMessageService).createSystemMessage(eq(12L), anyString());
     }
@@ -341,7 +341,7 @@ class CareMatchServiceTest {
         assertError(() -> service.accept(SITTER, MATCH), ErrorCode.CARE_MATCH_INVALID_STATE);
     }
 
-    // 돌봄 완료 요청
+    /** 돌봄 완료 요청 */
 
     @Test
     void 제공자는_매칭_완료에서_완료를_요청해_확인_대기로_바꾼다() {
@@ -375,7 +375,7 @@ class CareMatchServiceTest {
                 ErrorCode.CARE_MATCH_ROLE_DENIED);
     }
 
-    // 돌봄 완료 확인
+    /** 돌봄 완료 확인 */
 
     @Test
     void 보호자가_완료를_확인하면_수령_대기로_바뀌고_최근_회차에_확인이_기록된다() {
@@ -404,7 +404,7 @@ class CareMatchServiceTest {
         assertError(() -> service.confirmCompletion(SITTER, MATCH), ErrorCode.CARE_MATCH_ROLE_DENIED);
     }
 
-    // 비용 수령 확인
+    /** 비용 수령 확인 */
 
     @Test
     void 수령을_확인하면_거래_완료이고_모집글도_거래완료로_바뀐다() {
@@ -445,7 +445,7 @@ class CareMatchServiceTest {
                 ErrorCode.CARE_MATCH_ROLE_DENIED);
     }
 
-    // 알림 억제
+    /** 알림 억제 */
 
     @Test
     void 상대가_그_방을_보는_중이면_알림을_만들지_않는다() {
@@ -469,7 +469,7 @@ class CareMatchServiceTest {
         verify(eventPublisher).publish(any(NotificationEvent.class));
     }
 
-    // 나가기
+    /** 나가기 */
 
     @Test
     void 매칭_완료_이후에는_나갈_수_없다() {
@@ -515,7 +515,7 @@ class CareMatchServiceTest {
         assertError(() -> service.getMatch(GUARDIAN, 999L), ErrorCode.CARE_MATCH_NOT_FOUND);
     }
 
-    // 무응답 자동 종료 (배치)
+    /** 무응답 자동 종료 (배치) */
 
     private static final String NO_RESPONSE = "PCAC0018";
 
@@ -584,7 +584,7 @@ class CareMatchServiceTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
-    // 종료 방 읽기 전용
+    /** 종료 방 읽기 전용 */
 
     @Test
     void 수락하면_같은_글의_다른_방은_읽기_전용이_되고_이력이_남는다() {
@@ -624,7 +624,7 @@ class CareMatchServiceTest {
         verify(chatRoomMapper, never()).selectOtherRoomSnsByStatus(anyLong(), anyLong(), anyString());
     }
 
-    // 거래 취소 요청
+    /** 거래 취소 요청 */
 
     private static final String DEMANDING = "PCAC0021";
 
@@ -804,7 +804,7 @@ class CareMatchServiceTest {
         CareCancelDemandItem asReceiver = service.findCancelDemand(GUARDIAN, room(MATCH, MATCHED));
         assertThat(asReceiver.mineYn()).isFalse();
         assertThat(service.findCancelDemand(SITTER, room(MATCH, MATCHED)).mineYn()).isTrue();
-        // 요청 취소된 매칭에는 동의된 요청만, 수락 대기 등에는 아무것도 보이지 않는다
+        /** 요청 취소된 매칭은 동의된 요청만 보이고 나머지는 안 보임 */
         assertThat(service.findCancelDemand(GUARDIAN, room(MATCH, CANCELED))).isNull();
         latest.setDmndSttsCd("PCAC0022");
         assertThat(service.findCancelDemand(GUARDIAN, room(MATCH, CANCELED))).isNotNull();

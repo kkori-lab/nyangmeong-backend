@@ -34,7 +34,7 @@ public interface BreedMapper {
     Breed selectAdminBreed(@Param("vrtySn") Long vrtySn);
 
     /**
-     * 같은 구분에 공백을 지운 이름이 같은 품종 수 (excludeVrtySn 은 빼고 셈)
+     * 같은 구분에 공백을 지운 이름이 같은 품종 수 (excludeVrtySn은 제외)
      */
     int countSameName(@Param("petSeCd") String petSeCd, @Param("nameKey") String nameKey,
             @Param("excludeVrtySn") Long excludeVrtySn);

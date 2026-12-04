@@ -17,7 +17,7 @@ import jakarta.validation.ValidatorFactory;
 
 /**
  * [검사 - 주기 직접입력 일수 1~365]
- * - 케어 항목 등록·수정, 반복 예방 등록 요청
+ * - 케어 항목 등록/수정, 반복 예방 등록 요청
  */
 class CycleDrctInptDayCntValidationTest {
 

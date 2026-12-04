@@ -16,7 +16,7 @@ import com.nyangmeong.member.dto.SnsSignupClaims;
 
 /**
  * [검사 - SNS 가입 확인 토큰]
- * - 발급한 값이 그대로 돌아온다 / 만료·변조·엉뚱한 문자열은 SNS_SIGNUP_TOKEN_INVALID
+ * - 발급한 값이 그대로 돌아옴, 만료/변조/엉뚱한 문자열은 SNS_SIGNUP_TOKEN_INVALID
  */
 class SnsSignupTokenManagerTest {
 

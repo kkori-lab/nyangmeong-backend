@@ -20,7 +20,7 @@ public class CustomException extends BaseException {
     }
 
     /**
-     * 문구를 따로 정한 예외 : 응답 message 가 이 문구로 나간다
+     * 문구를 따로 정한 예외, 응답 message가 이 문구로 나감
      * - 사용 예: throw CustomException.withMessage(ErrorCode.PET_LIMIT_EXCEEDED, ErrorCode.PET_LIMIT_EXCEEDED.message().formatted(max));
      */
     public static CustomException withMessage(ErrorCode errorCode, String message) {

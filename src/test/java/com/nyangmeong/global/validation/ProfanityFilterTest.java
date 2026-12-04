@@ -13,7 +13,7 @@ import com.nyangmeong.global.error.CustomException;
 import com.nyangmeong.global.error.ErrorCode;
 
 /**
- * [검사 - 금칙어 검사기 정규화·예외·칸 오류]
+ * [검사 - 금칙어 검사기 정규화/예외/칸 오류]
  */
 class ProfanityFilterTest {
 

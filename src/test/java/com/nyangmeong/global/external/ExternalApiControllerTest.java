@@ -32,7 +32,7 @@ import com.nyangmeong.global.security.jwt.JwtTokenProvider;
 import com.nyangmeong.global.security.jwt.TokenCookies;
 
 /**
- * [검사 - 외부 API 사용량·호출 통지·검사결과지 분석 현황 API]
+ * [검사 - 외부 API 사용량/호출 통지/검사결과지 분석 현황 API]
  */
 @WebMvcTest(controllers = {AdminExternalApiUsageController.class, ExternalApiCallInternalController.class,
         AdminPdfAnalysisController.class})

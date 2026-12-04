@@ -26,9 +26,8 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [관리자 FAQ 서비스]
- * - SCR-ADM-041 (FN-ADM-041-01~04)
- * - 삭제 없음 : USE_YN='N' 비노출
- * - 정렬 순서는 중복 허용, 다른 FAQ 를 자동으로 밀지 않음 (같으면 번호순)
+ * - 삭제 없음, USE_YN='N'으로 비노출
+ * - 정렬 순서는 중복 허용, 다른 FAQ를 자동으로 안 밂 (같으면 번호순)
  */
 @Service
 @RequiredArgsConstructor
@@ -48,7 +47,7 @@ public class AdminFaqService {
     }
 
     /**
-     * 관리자 FAQ 목록 조회 (비노출 포함, 카테고리·키워드는 AND)
+     * 관리자 FAQ 목록 (비노출 포함, 카테고리/키워드는 AND)
      */
     @Transactional(readOnly = true)
     public PageResponse<AdminFaqSummary> search(AdminFaqSearchCond cond, PageQuery pq) {
@@ -63,7 +62,7 @@ public class AdminFaqService {
     }
 
     /**
-     * 관리자 FAQ 상세 조회 (사용 여부 무관)
+     * 관리자 FAQ 상세 (사용 여부 가리지 않음)
      */
     @Transactional(readOnly = true)
     public AdminFaqResponse get(Long faqSn) {
@@ -94,7 +93,7 @@ public class AdminFaqService {
     }
 
     /**
-     * FAQ 수정·비노출 (보낸 값만 바꾼다)
+     * FAQ 수정/비노출 (보낸 값만 바꿈)
      */
     @Transactional
     public AdminFaqResponse update(Long actorSn, Long faqSn, AdminFaqUpdateRequest req) {

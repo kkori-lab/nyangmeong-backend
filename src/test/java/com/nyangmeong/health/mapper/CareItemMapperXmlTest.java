@@ -13,8 +13,8 @@ import org.w3c.dom.NodeList;
 
 /**
  * [검사 - 케어 항목 매퍼 XML 조건]
- * - DB에 붙지 않고 SQL 문장만 확인 (docs/convention/test.md)
- * - 삭제 제외·정렬·되살림·잠금 읽기 (FN-HLT-003-12·13)
+ * - DB 없이 SQL 문장만 확인
+ * - 삭제 제외/정렬/되살림/잠금 읽기
  */
 class CareItemMapperXmlTest {
 

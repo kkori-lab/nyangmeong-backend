@@ -33,9 +33,9 @@ import com.nyangmeong.global.notification.EventPublisher;
 import com.nyangmeong.global.notification.NotificationEvent;
 
 /**
- * [검사 - 거래 취소 요청 무응답 자동 동의와 하루 전 알림 (배치)]
- * - 7일 무응답이면 매칭 완료만 직접 동의와 같은 결과로 취소(확인 대기·수령 대기 제외), 잠근 뒤 그사이 처리된 건은 건너뜀
- * - 하루 전에는 요청을 받은 쪽에만 알림
+ * [검사 - 거래 취소 요청 자동 동의와 하루 전 알림 (배치)]
+ * - 7일 무응답이면 매칭 완료 건만 직접 동의와 같게 취소, 그사이 끝난 건은 건너뜀
+ * - 하루 전 알림은 요청 받은 쪽에만 보냄
  */
 class CareMatchDealCancelAutoApproveTest {
 
@@ -253,3 +253,4 @@ class CareMatchDealCancelAutoApproveTest {
         verify(eventPublisher, never()).publish(any(NotificationEvent.class));
     }
 }
+

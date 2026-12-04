@@ -57,7 +57,7 @@ import com.nyangmeong.member.mapper.MemberMapper;
 
 /**
  * [검사 - 회원 서비스]
- * - 이메일·번호·닉네임 중복 판단, 회원 저장 값, 닉네임 설정, 회원정보 수정(번호·프로필 사진)
+ * - 이메일/번호/닉네임 중복 판단, 회원 저장 값, 닉네임 설정, 회원정보 수정
  */
 class MemberServiceTest {
 

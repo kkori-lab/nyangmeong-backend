@@ -6,8 +6,8 @@ import lombok.Data;
 
 /**
  * [댓글 목록 항목]
- * - 삭제된 댓글은 delYn=true, 내용·작성자 없음 (답글은 유지)
- * - 대댓글에 단 답글은 rplyTrgtCmntSn·rplyTrgtMbrNcnm으로 「@닉네임」 표시
+ * - 삭제된 댓글은 delYn=true, 내용/작성자 없음, 답글은 유지
+ * - 대댓글에 단 답글은 rplyTrgtCmntSn/rplyTrgtMbrNcnm으로 「@닉네임」 표시
  */
 @Data
 public class CommentSummary {

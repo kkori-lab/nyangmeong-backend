@@ -13,9 +13,9 @@ import jakarta.validation.constraints.Size;
 
 /**
  * [영수증 확인 후 저장 요청]
- * - 병원명 50자·검진일은 모든 탭에 공통 (FN-AIM-009-02·026)
- * - idmptDmndId : 중복 클릭·재전송 방지 (FN-AIM-009-24)
- * - expndPlcusNm : 가계부 사용처. 선택, 비면 사용처 없이 기록 (FN-AIM-009-10)
+ * - 병원명 50자와 검진일은 모든 탭 공통
+ * - idmptDmndId는 중복 클릭/재전송 방지
+ * - expndPlcusNm은 가계부 사용처, 선택(비면 사용처 없이 기록)
  */
 public record ReceiptSaveRequest(
         @NotBlank @Size(max = 100) @AiGenerated String idmptDmndId,

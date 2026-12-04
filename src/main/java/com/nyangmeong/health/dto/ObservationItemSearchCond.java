@@ -6,7 +6,7 @@ import lombok.Data;
 
 /**
  * [관찰 항목 목록 검색 조건]
- * - 상태를 주면 그 상태의 항목만 (FN-HLT-002-15)
+ * - 상태를 주면 그 상태의 항목만 조회
  */
 @Data
 public class ObservationItemSearchCond {
@@ -17,3 +17,4 @@ public class ObservationItemSearchCond {
     @AiCode("HLTG18")
     private String obsrvSttsCd;
 }
+

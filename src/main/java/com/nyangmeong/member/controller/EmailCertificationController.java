@@ -23,8 +23,8 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [이메일 인증 컨트롤러]
- * - POST /api/email-certifications, POST /api/email-certifications/{emlCertSn}/verify·invalidate·password-reset, 로그인 없이 열려 있다
- * - 재전송 제한은 4xx 이고 data 에 재시도 가능 시각이 실린다
+ * - 로그인 없이 열림
+ * - 재전송 제한은 4xx, data에 재시도 가능 시각
  */
 @RestController
 @RequiredArgsConstructor

@@ -18,7 +18,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [AI 등록 카드 컨텍스트 내부 API 컨트롤러]
- * - /internal/ai/register-context : Python AI 서버가 사용자 쿠키를 그대로 넘겨 호출 (docs/api/ai.md)
+ * - /internal/ai/register-context, Python AI 서버가 사용자 쿠키를 그대로 넘겨 호출
  */
 @RestController
 @RequestMapping("/internal/ai/register-context")

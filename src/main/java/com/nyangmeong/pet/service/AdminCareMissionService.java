@@ -20,9 +20,8 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [관리자 케어미션 서비스]
- * - SCR-ADM-071 (FN-ADM-071-01·02·03)
- * - 추가·삭제 없음 : 미션은 CareMission enum의 활동과 짝지어져 있음
- * - 바꾼 값은 다음 출제부터 반영 : 이미 출제된 미션은 DAY_MSN에 복사한 배점·달성 기준을 씀
+ * - 추가/삭제 없음, 미션은 CareMission enum의 활동과 짝
+ * - 바꾼 값은 다음 출제부터 반영 (이미 출제된 미션은 DAY_MSN에 복사한 값 사용)
  */
 @Service
 @RequiredArgsConstructor
@@ -34,7 +33,7 @@ public class AdminCareMissionService {
     private final AdminTaskLogService adminTaskLogService;
 
     /**
-     * 관리자 케어미션 목록 조회 (사용 안 함 포함, 번호순)
+     * 관리자 케어미션 목록, 사용 안 함 포함
      */
     @Transactional(readOnly = true)
     public List<AdminCareMissionSummary> search(String msnPoolCd) {
@@ -47,7 +46,7 @@ public class AdminCareMissionService {
     }
 
     /**
-     * 케어미션 수정 (보상 포인트·달성 기준 횟수·사용 여부 중 보낸 칸만)
+     * 케어미션 수정, 보낸 칸만 반영
      */
     @Transactional
     public AdminCareMissionSummary update(Long actorSn, Long careMsnSn, AdminCareMissionUpdateRequest req) {
@@ -78,3 +77,4 @@ public class AdminCareMissionService {
         return careMsn;
     }
 }
+

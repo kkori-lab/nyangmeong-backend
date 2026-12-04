@@ -30,7 +30,6 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [장소 즐겨찾기 컨트롤러]
- * - SCR-HOS-001 목록·저장·해제
  */
 @RestController
 @RequiredArgsConstructor

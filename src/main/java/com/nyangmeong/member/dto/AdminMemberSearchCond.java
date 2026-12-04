@@ -10,7 +10,7 @@ import lombok.Data;
  */
 @Data
 public class AdminMemberSearchCond {
-    /** 검색어 : @가 있으면 이메일 완전 일치, 없으면 닉네임 부분 일치 */
+    /** 검색어 (@가 있으면 이메일 완전 일치, 없으면 닉네임 부분 일치) */
     private String q;
     /** 회원상태공통코드 */
     private String status;

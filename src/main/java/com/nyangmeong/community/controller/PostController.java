@@ -35,7 +35,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [펫이야기 게시글 컨트롤러]
- * - SCR-CMU-001 목록·상세·작성·수정·삭제·좋아요·인기 포토·건강팁, 작성·수정은 multipart/form-data
+ * - 작성/수정은 multipart/form-data
  */
 @RestController
 @RequiredArgsConstructor

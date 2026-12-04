@@ -26,7 +26,7 @@ public interface EmailCertificationMapper {
             @Param("emlCertPrpsCd") String emlCertPrpsCd, @Param("since") LocalDateTime since);
 
     /**
-     * 가장 최근 발송 인증이 틀린 횟수 제한으로 무효가 됐는지 (1 이면 그렇다, 0 이면 아니거나 발송 이력 없음)
+     * 가장 최근 발송 인증이 틀린 횟수 제한으로 무효가 됐는지, 1이면 그렇고 0이면 아니거나 발송 이력 없음
      */
     int countLatestFailLocked(@Param("certTrgtEmlHmac") String certTrgtEmlHmac,
             @Param("emlCertPrpsCd") String emlCertPrpsCd, @Param("failLimit") int failLimit);
@@ -37,7 +37,7 @@ public interface EmailCertificationMapper {
     int insert(EmailCertification cert);
 
     /**
-     * 같은 이메일·목적의 쓰지 않은 이전 인증 무효화
+     * 같은 이메일/목적의 쓰지 않은 이전 인증 무효화
      */
     int updateInvalidatePrevious(@Param("certTrgtEmlHmac") String certTrgtEmlHmac,
             @Param("emlCertPrpsCd") String emlCertPrpsCd, @Param("now") LocalDateTime now);
@@ -69,7 +69,7 @@ public interface EmailCertificationMapper {
             @Param("initAuthrtExpryDt") LocalDateTime initAuthrtExpryDt);
 
     /**
-     * 비밀번호 재설정 권한 사용 처리 (토큰 일치·미사용·미무효화·미만료일 때만 1행, 아니면 0)
+     * 비밀번호 재설정 권한 사용 기록, 토큰 일치/미사용/미무효화/미만료일 때만 1행, 아니면 0
      */
     int updatePasswordResetUsed(@Param("emlCertSn") Long emlCertSn, @Param("emlCertPrpsCd") String emlCertPrpsCd,
             @Param("pswdInitTknHash") String pswdInitTknHash, @Param("now") LocalDateTime now);

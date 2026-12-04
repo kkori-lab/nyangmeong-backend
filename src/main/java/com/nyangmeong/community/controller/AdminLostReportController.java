@@ -19,7 +19,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [관리자 실종제보 컨트롤러]
- * - SCR-ADM-021 (FN-ADM-021-01·02), 강제 만료·기간 조정 API 없음 (FN-ADM-021-03)
+ * - 강제 만료/기간 조정 API 없음
  */
 @RestController
 @RequiredArgsConstructor

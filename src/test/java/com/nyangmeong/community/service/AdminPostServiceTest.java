@@ -31,7 +31,7 @@ import com.nyangmeong.global.log.AdminTaskType;
 import com.nyangmeong.global.response.PageQuery;
 
 /**
- * [검사 - 관리자 게시글 검색·상세·블라인드·복구]
+ * [검사 - 관리자 게시글 검색/상세/블라인드/복구]
  */
 class AdminPostServiceTest {
 

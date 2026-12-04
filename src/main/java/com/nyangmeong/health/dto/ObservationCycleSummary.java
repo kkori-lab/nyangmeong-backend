@@ -7,7 +7,7 @@ import lombok.Data;
 
 /**
  * [관찰 회차 목록 행]
- * - 필름스트립·크기 그래프·선택 회차 상세, 항목 요약의 첫·최근 회차 (FN-HLT-002-15·17~19)
+ * - 필름스트립, 크기 그래프, 선택 회차 상세, 항목 요약의 첫/최근 회차
  */
 @Data
 public class ObservationCycleSummary {

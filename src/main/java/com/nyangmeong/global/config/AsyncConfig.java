@@ -11,8 +11,8 @@ import com.nyangmeong.global.batch.BatchType;
 
 /**
  * [비동기 실행 설정]
- * - characterTaskExecutor : 픽셀 캐릭터 백그라운드 생성 (FN-MYP-010-09)
- * - batchTaskExecutor : 관리자 배치 수동 실행 (FN-ADM-111-03)
+ * - characterTaskExecutor : 픽셀 캐릭터 백그라운드 생성
+ * - batchTaskExecutor, 관리자 배치 수동 실행
  */
 @EnableAsync
 @Configuration

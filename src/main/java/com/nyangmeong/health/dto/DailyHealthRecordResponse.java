@@ -5,7 +5,7 @@ import java.time.LocalDateTime;
 
 /**
  * [일상 건강기록 응답]
- * - 등록·수정 (목록 항목과 같은 모양)
+ * - 등록/수정 응답, 목록 항목과 같은 모양
  */
 public record DailyHealthRecordResponse(
         Long dailyHlthRcdSn,

@@ -6,8 +6,7 @@ import lombok.Data;
 
 /**
  * [뉴스 상세 응답]
- * - GET /api/news/{newsSn} (FN-CMU-003-04)
- * - 외부 기사의 newsCn 은 요약만, 전문은 orgtxtPath 로 안내
+ * - 외부 기사의 newsCn은 요약만, 전문은 orgtxtPath
  */
 @Data
 public class NewsResponse {

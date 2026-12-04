@@ -39,7 +39,7 @@ import com.nyangmeong.health.service.InspectionValueService;
 
 /**
  * [검사 - 검사 수치 수정 API]
- * - 참고범위는 refRange 묶음 : 안 보내면 유지, {null, null}이면 비움, 한쪽만·하한 > 상한이면 400 (FN-HLT-007-02·03)
+ * - refRange 안 보내면 유지, {null, null}이면 비움, 한쪽만/하한 > 상한이면 400 (FN-HLT-007-02/03)
  */
 @WebMvcTest(controllers = InspectionValueController.class)
 @Import({SecurityConfig.class, JwtTokenProvider.class, JwtProperties.class, TokenCookies.class,

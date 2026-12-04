@@ -23,8 +23,8 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [반려동물 메인 바로가기 컨트롤러]
- * - 로그인 회원 단위 조회·전체 저장 (FN-MAN-008)
- * - 저장 본문이 배열이라 형식 검사는 서비스 : @Valid 없음
+ * - 로그인 회원 단위 조회/전체 저장
+ * - 저장 본문이 배열이라 @Valid 없이 서비스에서 검사
  */
 @RestController
 @RequiredArgsConstructor

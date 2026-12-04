@@ -6,8 +6,8 @@ import com.nyangmeong.support.domain.Notice;
 
 /**
  * [관리자 공지 상세 응답]
- * - GET·PATCH /api/admin/notices/{ntcMttrSn}, POST /api/admin/notices (FN-ADM-040-02~04)
- * - notiSndngDt : null 이면 미발송
+ * - GET/PATCH /api/admin/notices/{ntcMttrSn}, POST /api/admin/notices
+ * - notiSndngDt가 null이면 미발송
  */
 public record AdminNoticeResponse(
         Long ntcMttrSn,

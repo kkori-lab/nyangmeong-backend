@@ -24,7 +24,6 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [회원 권한 서비스]
- * - SCR-ADM-113 (FN-ADM-113-01~03)
  * - 권한은 요청마다 DB 값으로 읽어 세션을 폐기하지 않음
  */
 @Service
@@ -42,7 +41,7 @@ public class MemberAuthorityService {
 
     /**
      * 관리자 목록 조회
-     * - 페이지 정보를 잃지 않도록 목록을 새로 만들지 않고 행에 마스킹 값만 채움
+     * - 페이지 정보를 안 잃게 행에 마스킹 값만 채움
      */
     @Transactional(readOnly = true)
     public PageResponse<AdminAccountSummary> searchAdmins(PageQuery pq) {

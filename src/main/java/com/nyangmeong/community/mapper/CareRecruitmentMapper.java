@@ -24,7 +24,7 @@ public interface CareRecruitmentMapper {
 
     /**
      * 목록 조회 (정상 게시글, 최신순. bgngDt~endDt 는 일정이 겹치는 글, endDt 는 미포함 상한)
-     * - mineYn 이 아니면 거래완료(completedCd)가 된 지 hideDays 일이 지난 글은 뺀다
+     * - mineYn 이 아니면 거래완료(completedCd)가 된 지 hideDays 일이 지난 글은 뺌
      */
     List<CareRecruitmentSummary> selectList(@Param("mbrSn") Long mbrSn, @Param("pstSttsCd") String pstSttsCd,
             @Param("rcrtSttsCd") String rcrtSttsCd, @Param("mineYn") boolean mineYn, @Param("rgnSn") Long rgnSn,
@@ -100,13 +100,13 @@ public interface CareRecruitmentMapper {
     int insertStatusHistory(CareRecruitmentStatusHistory history);
 
     /**
-     * 모집중 상태 모집 수정 (상태·동의 여부는 바꾸지 않음)
+     * 모집중 상태 모집 수정 (상태/동의 여부는 안 바꿈)
      */
     int updateRecruitment(@Param("recruitment") CareRecruitment recruitment,
             @Param("recruitingCd") String recruitingCd);
 
     /**
-     * 모집 행 잠금 읽기 (매칭 확정·되돌림을 모집 단위로 직렬화, 스냅샷이 아닌 최신 커밋 값)
+     * 모집 행 잠금 읽기 (매칭 확정/되돌림 동시 실행 방지, 최신 커밋 값)
      */
     CareRecruitment selectForUpdate(Long petPrtcRcrtSn);
 

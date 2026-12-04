@@ -39,7 +39,6 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [토탈 케어리스트 컨트롤러]
- * - SCR-HLT-003 케어 항목·완료 기록 (docs/api/health.md)
  */
 @RestController
 @RequiredArgsConstructor

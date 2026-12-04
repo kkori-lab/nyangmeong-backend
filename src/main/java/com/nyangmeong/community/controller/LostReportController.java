@@ -32,8 +32,8 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [실종센터 컨트롤러]
- * - SCR-CMU-002 목록·상세·등록·수정·삭제·찾았어요·게시 기간 연장, 등록·수정은 multipart/form-data
- * - 좋아요·댓글·신고는 /api/posts, /api/reports 를 같이 쓴다
+ * - 등록/수정은 multipart/form-data
+ * - 좋아요/댓글/신고는 /api/posts, /api/reports 사용
  */
 @RestController
 @RequiredArgsConstructor

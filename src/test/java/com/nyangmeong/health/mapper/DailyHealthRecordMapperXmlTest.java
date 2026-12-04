@@ -11,9 +11,8 @@ import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
 
 /**
- * [검사 - 일상 건강기록 매퍼 XML 조건]
- * - DB에 붙지 않고 SQL 문장만 확인 (docs/convention/test.md)
- * - 삭제 제외·기간 경계·최신 N건 오름차순 (FN-HLT-002-09·10·12·13)
+ * [일상 건강기록 매퍼 XML 조건]
+ * - DB 없이 SQL 문장만 확인, 삭제 제외/기간 경계/최신 N건 오름차순
  */
 class DailyHealthRecordMapperXmlTest {
 

@@ -7,8 +7,8 @@ import com.nyangmeong.community.domain.LostReportDetail;
 
 /**
  * [관리자 실종제보 상세 응답]
- * - 찾았어요 글은 제목·상태·전환 시각만 주고 나머지는 null (결정 13)
- * - 연락처·반려동물 정보는 주지 않는다
+ * - 찾았어요 글은 제목/상태/전환 시각만 주고 나머지는 null
+ * - 연락처/반려동물 정보는 안 줌
  */
 public record AdminLostReportResponse(
         Long lostTpofSn,
@@ -24,7 +24,7 @@ public record AdminLostReportResponse(
         List<PostImageSummary> imgs) {
 
     /**
-     * 실종·만료 응답
+     * 실종/만료 응답
      */
     public static AdminLostReportResponse of(LostReportDetail detail, List<PostImageSummary> imgs) {
         return new AdminLostReportResponse(detail.getLostTpofSn(), detail.getPstSn(), detail.getPstTtl(),
@@ -33,10 +33,11 @@ public record AdminLostReportResponse(
     }
 
     /**
-     * 찾았어요 응답 (제목·상태·전환 시각만)
+     * 찾았어요 응답, 제목/상태/전환 시각만 담음
      */
     public static AdminLostReportResponse closed(LostReportDetail detail) {
         return new AdminLostReportResponse(detail.getLostTpofSn(), detail.getPstSn(), detail.getPstTtl(),
                 detail.getLostTpofSttsCd(), detail.getDscvSwtcDt(), null, null, null, null, null, null);
     }
 }
+

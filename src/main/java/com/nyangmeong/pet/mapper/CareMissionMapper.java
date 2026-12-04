@@ -14,7 +14,7 @@ import com.nyangmeong.pet.dto.TodayMissionSummary;
 
 /**
  * [케어미션 Mapper]
- * - CARE_MSN·DAY_MSN 조회·저장 (FN-MYP-020-03~06)
+ * - CARE_MSN/DAY_MSN 조회/저장
  */
 @Mapper
 public interface CareMissionMapper {
@@ -98,7 +98,7 @@ public interface CareMissionMapper {
     List<DayMsn> selectUnsettledDayMissions(@Param("msnCrtrYmd") LocalDate msnCrtrYmd);
 
     /**
-     * 반려동물 삭제 시 일별미션 삭제 처리 (없으면 0)
+     * 반려동물 삭제 시 일별미션 삭제 (없으면 0)
      */
     int updateDayMissionDeleteByPetSn(Long petSn);
 

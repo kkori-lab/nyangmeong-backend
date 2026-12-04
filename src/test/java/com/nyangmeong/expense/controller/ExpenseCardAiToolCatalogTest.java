@@ -37,8 +37,7 @@ import com.nyangmeong.expense.service.ExpenseService;
 import com.nyangmeong.expense.service.ReceiptSaveService;
 
 /**
- * [검사 - 가계부 도메인 AI 쓰기 도구]
- * - 지출 등록·수정·월 한도·영수증 저장이 CARD로 줄 목록·자동 키와 함께 실리는지
+ * [검사 - 가계부 AI 쓰기 도구]
  */
 @WebMvcTest(controllers = {AiToolCatalogController.class, ExpenseController.class, ExpenseLimitController.class,
         ReceiptSaveController.class})

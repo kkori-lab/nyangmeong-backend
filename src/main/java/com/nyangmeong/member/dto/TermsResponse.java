@@ -4,7 +4,7 @@ import com.nyangmeong.member.domain.Terms;
 
 /**
  * [약관 전문 응답]
- * - GET /api/terms/{trmsSn}, 전문은 길이 때문에 자르지 않는다
+ * - 전문은 길어도 자르지 않음
  */
 public record TermsResponse(Long trmsSn, String trmsFixIdntfKey, String trmsVerId, String trmsTtl, String trmsCn,
         boolean esntlAgreYn) {

@@ -47,7 +47,7 @@ import com.nyangmeong.pet.domain.CareMission;
 import com.nyangmeong.pet.service.CareMissionService;
 
 /**
- * [검사 - 토탈 케어리스트]
+ * [토탈 케어리스트]
  */
 class CareItemServiceTest {
 
@@ -591,7 +591,7 @@ class CareItemServiceTest {
         verify(mapper, never()).selectNamesByPets(any());
     }
 
-    /** 기본 항목 생성·이름 조회를 메모리 목록으로 흉내 */
+    /** 기본 항목 생성/이름 조회를 메모리 목록으로 흉내 */
     private List<CareItem> storeBasicItems(Long petSn) {
         List<CareItem> stored = new ArrayList<>();
         when(mapper.countBasicItems(petSn)).thenAnswer(call -> (long) stored.size());
@@ -692,7 +692,7 @@ class CareItemServiceTest {
 
         Map<Long, Set<CareMission>> candidates = service.searchMissionCandidates(today);
 
-        /** 추천 항목(빗질·귀 청소)은 NULL이어도 보임, 발 상태 확인·잇몸·치석 확인은 추천이 아니라 숨김 */
+        /** 추천 항목은 NULL이어도 보임, 나머지는 숨김 */
         assertThat(candidates.get(PET)).containsExactlyInAnyOrder(CareMission.BRUSHING, CareMission.EAR_CLEANING,
                 CareMission.BATH);
     }

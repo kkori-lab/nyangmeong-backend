@@ -51,9 +51,8 @@ import com.nyangmeong.pet.mapper.PetMapper;
 
 /**
  * [공동양육 초대 서비스]
- * - 이메일 초대 발송·보낸 초대·받은 초대 상세·수락·거절 (SCR-MYP-005)
- * - 초대는 반려동물 단위가 아니라 PetAuthorizer 대신 반려동물마다 주양육자·5명 상한 검사 (docs/api/issues.md API 5번)
- * - 링크는 초대 번호 기준, 수락 권한은 로그인 계정 이메일 일치로 판단
+ * - 초대가 반려동물 단위가 아니라서 PetAuthorizer 대신 마리마다 주양육자/5명 상한 검사
+ * - 링크는 초대 번호 기준, 수락 권한은 로그인 계정 이메일 일치 기준
  */
 @Service
 public class CaregiverInvitationService {
@@ -103,7 +102,7 @@ public class CaregiverInvitationService {
 
         Member receiver = memberService.findForLogin(targetHmac);
         LocalDateTime now = LocalDateTime.now();
-        /** 고른 동물을 모두 검사해 충돌을 모은다. 하나라도 있으면 초대를 만들지 않는다 */
+        /** 한 마리라도 충돌이면 초대 안 만듦 */
         List<CaregiverInvitationLinkedPet> linkedPets = new ArrayList<>();
         List<CaregiverInvitationPendingPet> pendingPets = new ArrayList<>();
         for (Pet pet : pets) {
@@ -135,7 +134,7 @@ public class CaregiverInvitationService {
         invitation.setInvtnTrgtEmlEnc(fieldCryptoService.encrypt(targetEmail));
         invitation.setInvtnTrgtEmlHmac(targetHmac);
         invitation.setRegDt(now);
-        /** 초대 유효 기간 : 운영 설정 (FN-MYP-005-04). 이미 보낸 초대의 만료일은 바뀌지 않는다 */
+        /** 만료일은 보낼 때 설정값으로 고정 (FN-MYP-005-04) */
         invitation.setInvtnExpryDt(now.plusDays(setting.getInvtnVldDayCnt()));
         invitation.setInvtnTknHash(tokenHashUtil.hash(createToken()));
         invitation.setMdfrId(String.valueOf(mbrSn));
@@ -170,8 +169,8 @@ public class CaregiverInvitationService {
     }
 
     /**
-     * 내가 받은 초대 목록 조회
-     * - 로그인 계정 이메일 HMAC과 초대 이메일 HMAC이 같은 만료 전 대기중 초대만 (수락·거절할 수 있는 초대)
+     * 내가 받은 초대 목록
+     * - 만료 전 대기중 초대만, 로그인 계정 이메일 HMAC 일치 기준
      */
     @Transactional(readOnly = true)
     public List<ReceivedCaregiverInvitationSummary> searchReceivedInvitations(Long mbrSn) {
@@ -192,7 +191,7 @@ public class CaregiverInvitationService {
         boolean emailMatched = isInvitedMember(mbrSn, invitation);
         String emailMask = maskEmail(fieldCryptoService.decrypt(invitation.getInvtnTrgtEmlEnc()));
 
-        /** 만료·처리 여부를 이메일 일치보다 먼저 (FN-MYP-005-10) */
+        /** 만료/처리 여부를 이메일 일치보다 먼저 (FN-MYP-005-10) */
         if (status != InvitationStatus.PENDING || !emailMatched) {
             return new CaregiverInvitationResponse(jntBrupInvtnSn, null, status.getCode(),
                     invitation.getInvtnExpryDt(), emailMask, emailMatched, null);
@@ -205,7 +204,7 @@ public class CaregiverInvitationService {
     }
 
     /**
-     * 대기 중이고 만료 전인 초대의 받는 사람인지 (초대 대상 반려동물 기준, getInvitation과 같은 판정)
+     * 만료 전 대기 초대의 받는 사람인지, getInvitation과 같은 판정
      */
     @Transactional(readOnly = true)
     public boolean isPendingInvitationRecipient(Long mbrSn, Long petSn) {
@@ -228,7 +227,7 @@ public class CaregiverInvitationService {
         if (!invitationMapper.selectTargetPetSns(jntBrupInvtnSn).containsAll(acceptedPetSns)) {
             throw new CustomException(ErrorCode.INVALID_INPUT_VALUE, "petSns");
         }
-        /** 한도는 응답 기록·연동보다 먼저 : 넘으면 아무것도 바꾸지 않는다. 같은 회원의 동시 등록·수락은 회원 행 잠금으로 줄 세운다 */
+        /** 한도 검사는 응답 기록/연동보다 먼저, 동시 수락은 회원 행 잠금으로 직렬화 */
         petMapper.lockMemberForPetLimit(mbrSn);
         SystemSetting setting = systemSettingService.get();
         int maxPetCount = setting.getPetMaxCnt().intValue();
@@ -269,8 +268,7 @@ public class CaregiverInvitationService {
 
     /**
      * 보낸 공동양육 초대 취소 (대기 중인 초대만)
-     * - 새 알림은 보내지 않고, 회원에게 보낸 초대면 받은 사람의 초대 알림을 숨긴다 (읽음 여부 무관, 메일은 회수하지 않는다)
-     * - 알림 도메인이 위층이라 서비스를 부르지 않고 숨김 이벤트를 발행한다
+     * - 회원에게 보낸 초대면 받은 사람의 초대 알림 숨김 (이벤트 발행)
      */
     @Transactional
     public void cancelInvitation(Long mbrSn, Long jntBrupInvtnSn) {
@@ -285,7 +283,7 @@ public class CaregiverInvitationService {
         if (status != InvitationStatus.PENDING) {
             throw new CustomException(ErrorCode.CAREGIVER_INVITATION_ALREADY_PROCESSED);
         }
-        /** 동시에 응답했거나 만료된 경우 먼저 바꾼 쪽만 */
+        /** 동시 응답/만료면 먼저 바꾼 쪽만 성공 */
         if (invitationMapper.updateCancel(jntBrupInvtnSn, mbrSn, InvitationStatus.PENDING.getCode(),
                 InvitationStatus.CANCELED.getCode(), LocalDateTime.now(), String.valueOf(mbrSn)) == 0) {
             throw new CustomException(ErrorCode.CAREGIVER_INVITATION_ALREADY_PROCESSED);
@@ -297,7 +295,7 @@ public class CaregiverInvitationService {
     }
 
     /**
-     * 취소한 공동양육 초대 삭제 (보낸 목록에서 숨김, 이력은 남긴다)
+     * 취소한 초대 삭제, 보낸 목록에서만 숨김
      */
     @Transactional
     public void deleteInvitation(Long mbrSn, Long jntBrupInvtnSn) {
@@ -312,7 +310,7 @@ public class CaregiverInvitationService {
     }
 
     /**
-     * 내가 보낸 초대 조회 (삭제된 초대는 없는 초대)
+     * 삭제된 초대는 없는 초대로 취급
      */
     private JntBrupInvtn loadSentInvitation(Long mbrSn, Long jntBrupInvtnSn) {
         JntBrupInvtn invitation = loadInvitation(jntBrupInvtnSn);
@@ -322,9 +320,6 @@ public class CaregiverInvitationService {
         return invitation;
     }
 
-    /**
-     * 초대 조회
-     */
     private JntBrupInvtn loadInvitation(Long jntBrupInvtnSn) {
         JntBrupInvtn invitation = invitationMapper.selectInvitation(jntBrupInvtnSn);
         if (invitation == null) {
@@ -333,9 +328,6 @@ public class CaregiverInvitationService {
         return invitation;
     }
 
-    /**
-     * 삭제되지 않은 반려동물 조회
-     */
     private Pet loadPet(Long petSn) {
         Pet pet = petMapper.selectPet(petSn);
         if (pet == null) {
@@ -344,9 +336,6 @@ public class CaregiverInvitationService {
         return pet;
     }
 
-    /**
-     * 내가 주양육자인 반려동물 조회
-     */
     private Pet loadPrimaryPet(Long mbrSn, Long petSn) {
         Pet pet = loadPet(petSn);
         BrupRel rel = petMapper.selectBrupRel(mbrSn, petSn);
@@ -356,9 +345,6 @@ public class CaregiverInvitationService {
         return pet;
     }
 
-    /**
-     * 공동양육자 상한 검사
-     */
     private void checkCaregiverLimit(Long petSn, SystemSetting setting) {
         int max = setting.getJntBrupMaxNope().intValue();
         if (petMapper.countLinkedCaregivers(petSn, BrupRole.CO_PARENT.getCode()) >= max) {
@@ -367,9 +353,6 @@ public class CaregiverInvitationService {
         }
     }
 
-    /**
-     * 수락·거절 가능 여부 검사
-     */
     private void checkRespondable(Long mbrSn, JntBrupInvtn invitation) {
         InvitationStatus status = effectiveStatus(invitation, LocalDateTime.now());
         if (status == InvitationStatus.CANCELED) {
@@ -386,11 +369,8 @@ public class CaregiverInvitationService {
         }
     }
 
-    /**
-     * 초대 응답 저장
-     */
     private void respond(Long mbrSn, Long jntBrupInvtnSn, InvitationStatus status, List<Long> acceptedPetSns) {
-        /** 동시에 응답한 경우 먼저 바꾼 쪽만 */
+        /** 동시 응답이면 먼저 바꾼 쪽만 성공 */
         if (invitationMapper.updateResponse(jntBrupInvtnSn, mbrSn, InvitationStatus.PENDING.getCode(),
                 status.getCode(), String.valueOf(mbrSn)) == 0) {
             throw new CustomException(ErrorCode.CAREGIVER_INVITATION_ALREADY_PROCESSED);
@@ -400,8 +380,7 @@ public class CaregiverInvitationService {
     }
 
     /**
-     * 공동양육 연동
-     * - BRUP_REL (PET_SN, MBR_SN) 유일 : 해제했던 행은 되살림
+     * 해제했던 행은 되살림 (BRUP_REL은 PET_SN, MBR_SN 유일)
      */
     private Long link(Long mbrSn, Long petSn, String actorId) {
         BrupRel unlinked = petMapper.selectBrupRelIncludingUnlinked(mbrSn, petSn);
@@ -419,9 +398,6 @@ public class CaregiverInvitationService {
         return rel.getBrupRelSn();
     }
 
-    /**
-     * 초대 상태 이력 등록
-     */
     private void insertHistory(Long jntBrupInvtnSn, Long mbrSn, InvitationStatus before, InvitationStatus after) {
         JntBrupInvtnSttsHstry history = new JntBrupInvtnSttsHstry();
         history.setJntBrupInvtnSn(jntBrupInvtnSn);
@@ -432,8 +408,7 @@ public class CaregiverInvitationService {
     }
 
     /**
-     * 초대 알림·메일 발행
-     * - 주소로 보내는 메일 이벤트 : CertificationMailEvent 뿐이라 함께 씀
+     * 주소로 보내는 메일 이벤트가 CertificationMailEvent뿐이라 함께 씀
      */
     private void publishInvitation(JntBrupInvtn invitation, Member receiver, String sndrMbrNcnm,
             String targetEmail, List<Pet> pets) {
@@ -452,18 +427,12 @@ public class CaregiverInvitationService {
         eventPublisher.publish(new CertificationMailEvent(targetEmail, "[냥멍케어] " + title, content));
     }
 
-    /**
-     * 초대 대상 반려동물 조회
-     */
     private List<CaregiverInvitationPetSummary> loadPets(Long jntBrupInvtnSn, LocalDateTime now) {
         return invitationMapper.selectInvitationPets(jntBrupInvtnSn, InvitationStatus.PENDING.getCode(),
                 InvitationStatus.ACCEPTED.getCode(), InvitationStatus.REJECTED.getCode(),
                 InvitationStatus.EXPIRED.getCode(), now);
     }
 
-    /**
-     * 만료 반영 상태
-     */
     private InvitationStatus effectiveStatus(JntBrupInvtn invitation, LocalDateTime now) {
         for (InvitationStatus status : InvitationStatus.values()) {
             if (status.is(invitation.getInvtnSttsCd())) {
@@ -476,16 +445,13 @@ public class CaregiverInvitationService {
         throw new CustomException(ErrorCode.INTERNAL_SERVER_ERROR);
     }
 
-    /**
-     * 로그인 계정 이메일과 초대 이메일 일치 여부
-     */
     private boolean isInvitedMember(Long mbrSn, JntBrupInvtn invitation) {
         String myHmac = fieldCryptoService.emailHmac(memberService.getMember(mbrSn).acntEml());
         return invitation.getInvtnTrgtEmlHmac().equals(myHmac);
     }
 
     /**
-     * 아이디 첫 글자와 도메인만 남긴 이메일 (FN-MYP-005-09)
+     * 아이디 첫 글자와 도메인만 남긴 이메일
      */
     private String maskEmail(String email) {
         int at = email.indexOf('@');
@@ -495,12 +461,10 @@ public class CaregiverInvitationService {
         return email.charAt(0) + "***" + email.substring(at);
     }
 
-    /**
-     * 초대 토큰 원문
-     */
     private String createToken() {
         byte[] bytes = new byte[TOKEN_BYTES];
         RANDOM.nextBytes(bytes);
         return HexFormat.of().formatHex(bytes);
     }
 }
+

@@ -12,9 +12,9 @@ import com.nyangmeong.global.batch.BatchType;
 import lombok.RequiredArgsConstructor;
 
 /**
- * [뉴스 수집 배치 (FN-CMU-003-06)]
- * - 매일 06시·18시에 어제~오늘 기사 수집, 이미 저장한 기사는 건너뜀
- * - app.news.batch-enabled=true 일 때만 등록 : 배포(prod)는 켬, 로컬은 확인할 때만 켬(팀원 PC마다 공용 DB에 쓰지 않게)
+ * [뉴스 수집 배치]
+ * - 매일 06시/18시에 어제~오늘 기사 수집, 이미 저장한 기사는 건너뜀
+ * - app.news.batch-enabled=true 일 때만 등록, 배포는 켜고 로컬은 확인할 때만 켬 (팀원 PC마다 공용 DB에 쓰지 않게)
  */
 @Component
 @ConditionalOnProperty(name = "app.news.batch-enabled", havingValue = "true")

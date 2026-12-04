@@ -26,8 +26,8 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [영수증 내부 API 컨트롤러]
- * - /internal/ai/receipts : Python AI 서버가 사용자 쿠키를 그대로 넘겨 호출 (docs/api/receipt.md)
- * - 분석은 Python, Java 는 원본 저장과 결과·상태 반영만 (FN-AIM-008-09·010-01·013-04·08)
+ * - /internal/ai/receipts, Python AI 서버가 사용자 쿠키를 그대로 넘겨 호출
+ * - Java는 원본 저장과 결과/상태 반영만, 분석은 Python
  */
 @RestController
 @RequiredArgsConstructor

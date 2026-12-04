@@ -6,7 +6,7 @@ import lombok.Data;
 
 /**
  * [관리자 회원 상세 포인트 원장 한 줄]
- * - SCR-ADM-011, 최신순
+ * - 최신순
  */
 @Data
 public class AdminPointLedgerSummary {

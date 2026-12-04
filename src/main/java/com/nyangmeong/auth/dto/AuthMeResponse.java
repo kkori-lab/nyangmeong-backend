@@ -5,7 +5,7 @@ import com.nyangmeong.global.security.domain.AuthMember;
 
 /**
  * [내 정보 응답]
- * - atchFileSn 없으면 JSON 에서 제외
+ * - atchFileSn이 없으면 JSON에서 제외
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public record AuthMeResponse(Long mbrSn, String mbrAuthrtCd, String mbrNcnm, Long atchFileSn,

@@ -31,8 +31,8 @@ import com.nyangmeong.notification.mapper.NotificationMapper;
 import com.nyangmeong.notification.mapper.NotificationSendingLogMapper;
 
 /**
- * [검사 - 케어 일정 사전 알림 중복 발송 방지 (FN-AIM-006-15·17)]
- * - insert 를 UK_NOTI_SNDNG_LOG_1 (회원 + 유형 + 채널 + 시점 + 일정 + 일정일) 집합으로 흉내
+ * [검사 - 케어 일정 사전 알림 중복 발송 방지 (FN-AIM-006-15, 006-17)]
+ * - insert를 UK_NOTI_SNDNG_LOG_1 (회원+유형+채널+시점+일정+일정일) 집합으로 흉내
  */
 class CareScheduleAlarmDedupTest {
 

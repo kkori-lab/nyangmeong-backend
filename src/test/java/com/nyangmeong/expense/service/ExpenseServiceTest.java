@@ -53,8 +53,8 @@ import com.nyangmeong.pet.service.CareMissionService;
 import com.nyangmeong.pet.service.PetService;
 
 /**
- * [검사 - 가계부 지출 등록·중복 확인·한도 알림·수정·삭제]
- * - 영수증 상태 변경은 실제 ReceiptService 로 확인
+ * [검사 - 가계부 지출 등록/중복 확인/한도 알림/수정/삭제]
+ * - 영수증 상태 변경은 실제 ReceiptService로 확인
  */
 class ExpenseServiceTest {
 

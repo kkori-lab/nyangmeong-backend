@@ -42,7 +42,7 @@ import jakarta.validation.constraints.NotNull;
 
 /**
  * [검사 - 도구 목록 enum 칸]
- * - enum 칸 -> string + values, List<enum> -> array + itemType string + values, List<String> 도구는 뺌
+ * - enum 칸은 string + values, List<enum>은 array + itemType string + values, List<String> 도구는 뺌
  */
 @WebMvcTest(controllers = AiToolCatalogController.class)
 @Import({SecurityConfig.class, JwtTokenProvider.class, JwtProperties.class, TokenCookies.class,

@@ -16,7 +16,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [공통코드 컨트롤러]
- * - 예: 아이템 부위 탭 ?prntComCd=MYPG01 (FN-MYP-010-14)
+ * - 예: 아이템 부위 탭 ?prntComCd=MYPG01
  */
 @RestController
 @RequiredArgsConstructor

@@ -26,7 +26,7 @@ import tools.jackson.databind.json.JsonMapper;
  * [카카오 로컬 좌표 → 행정구역코드 변환]
  * - GET /v2/local/geo/coord2regioncode.json, Authorization: KakaoAK {REST API 키}
  * - 지역 표(RGN)가 행정동 코드라서 행정동(H)을 먼저 쓰고, 없으면 법정동(B), 결과가 비면 null
- * - 호출 실패(키 없음·HTTP 오류·시간 초과·응답 형식 오류)는 null 이 아니라 502 : 전북 밖 오류로 잘못 보이지 않게 함
+ * - 호출 실패(키 없음/HTTP 오류/시간 초과/응답 형식 오류)는 null 이 아니라 502 : 전북 밖 오류로 잘못 보이지 않게 함
  * - 호출마다 외부 API 호출 로그(KAKAO_LOCAL)에 남김 : 로그 저장 실패는 변환을 막지 않음
  */
 @Slf4j

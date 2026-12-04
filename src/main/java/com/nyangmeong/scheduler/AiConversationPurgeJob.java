@@ -15,8 +15,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
 /**
- * [탈퇴 회원 AI 대화 파기 배치 (FN-AIM-011-19)]
- * - 매일 03:00 KST : 탈퇴 보관일수(SYS_STNG.WHDWL_MBR_KPNG_DAY_CNT)가 지난 회원의 대화 물리 삭제
+ * [탈퇴 회원 AI 대화 파기 배치]
+ * - 매일 03:00 KST, 탈퇴 보관일수(SYS_STNG.WHDWL_MBR_KPNG_DAY_CNT)가 지난 회원의 대화 물리 삭제
  */
 @Slf4j
 @Component

@@ -13,7 +13,7 @@ import jakarta.validation.constraints.Size;
 
 /**
  * [처방약 일괄 저장 요청]
- * - 한 검진기록의 처방약 여러 개를 추가·수정 : 하나라도 실패하면 전부 저장하지 않음 (FN-HLT-005-03)
+ * - 한 검진기록의 처방약 여러 개를 추가/수정, 하나라도 실패하면 전부 저장 안 함
  */
 public record PrescriptionBulkSaveRequest(
         @NotNull Long ckupRcdSn,
@@ -21,7 +21,7 @@ public record PrescriptionBulkSaveRequest(
 
     /**
      * [처방약 1개]
-     * - prscSn이 있으면 전체 값을 덮어써 수정, 없으면 추가 : 값·검증은 PrescriptionCreateRequest와 같음
+     * - prscSn이 있으면 전체 값을 덮어써 수정, 없으면 추가
      * - careRfltYn 미전송은 주기 체크 OFF
      */
     public record PrescriptionItemRequest(

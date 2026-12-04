@@ -32,7 +32,7 @@ import com.nyangmeong.health.mapper.InspectionValueMapper;
 
 /**
  * [검사 - 메인 건강 지표]
- * - 비교 대상 없음·오늘 기록 없음·기록 전부 없음 계산 (FN-MAN-005·006)
+ * - 비교 대상 없음/오늘 기록 없음/기록 전부 없음 계산
  */
 class HealthIndicatorServiceTest {
 

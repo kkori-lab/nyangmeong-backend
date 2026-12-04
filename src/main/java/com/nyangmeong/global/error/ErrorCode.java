@@ -6,9 +6,9 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [공통 API 에러 코드]
- * - HTTP 상태 코드 + 사용자 메시지를 한 곳에서 관리
- * - 도메인 담당은 자기 구획 안에만 추가 (맨 끝 추가 시 병합 충돌, docs/convention/shared-files.md)
- * - 응답 JSON 의 code 는 상수 이름(name())
+ * - HTTP 상태 코드 + 사용자 메시지 모음
+ * - 도메인별로 자기 구획 안에만 추가 (맨 끝에 추가하면 병합 충돌)
+ * - 응답 JSON의 code는 상수 이름(name())
  */
 @RequiredArgsConstructor
 public enum ErrorCode {
@@ -21,7 +21,7 @@ public enum ErrorCode {
     FILE_TOO_LARGE(HttpStatus.BAD_REQUEST, "파일 크기는 10MB 이하여야 합니다."),
     FILE_TYPE_NOT_ALLOWED(HttpStatus.BAD_REQUEST, "허용하지 않는 파일 형식입니다."),
     FILE_NOT_FOUND(HttpStatus.NOT_FOUND, "파일을 찾을 수 없습니다."),
-    /** 401은 토큰이 없거나 틀리거나 만료된 경우만. 권한 부족과 정지·탈퇴 회원은 403 */
+    /** 401은 토큰이 없거나 틀리거나 만료됐을 때만, 권한 부족과 정지/탈퇴 회원은 403 */
     UNAUTHORIZED(HttpStatus.UNAUTHORIZED, "로그인이 필요합니다."),
     TOKEN_EXPIRED(HttpStatus.UNAUTHORIZED, "로그인이 만료되었습니다. 다시 로그인해 주세요."),
     FORBIDDEN(HttpStatus.FORBIDDEN, "접근 권한이 없습니다."),
@@ -32,25 +32,25 @@ public enum ErrorCode {
     METHOD_NOT_ALLOWED(HttpStatus.METHOD_NOT_ALLOWED, "허용하지 않는 요청 방식입니다."),
     UNSUPPORTED_MEDIA_TYPE(HttpStatus.UNSUPPORTED_MEDIA_TYPE, "지원하지 않는 요청 형식입니다."),
     IDEMPOTENCY_KEY_REQUIRED(HttpStatus.BAD_REQUEST, "요청 식별값(Idempotency-Key)이 필요합니다."),
-    /** 멱등 요청 ID(idmptDmndId)가 같은 요청이 처리 중이거나 끝난 경우 */
+    /** 멱등 요청 ID(idmptDmndId)가 같은 요청이 진행 중이거나 끝난 경우 */
     ALREADY_PROCESSED(HttpStatus.CONFLICT, "이미 처리된 요청입니다."),
     INTERNAL_SERVER_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "서버 오류가 발생했습니다. 잠시 후 다시 시도해 주세요."),
     EXTERNAL_API_ERROR(HttpStatus.BAD_GATEWAY, "외부 서비스 호출에 실패했습니다. 잠시 후 다시 시도해 주세요."),
-    /** 인증번호 메일 발송 실패 : 화면이 메일 재시도를 안내하도록 EXTERNAL_API_ERROR 와 따로 둠 */
+    /** 인증번호 메일 발송 실패, 화면이 메일 재시도를 안내하도록 EXTERNAL_API_ERROR와 따로 둠 */
     MAIL_SEND_FAILED(HttpStatus.BAD_GATEWAY, "메일을 보내지 못했습니다. 잠시 후 다시 시도해 주세요."),
     BATCH_ALREADY_RUNNING(HttpStatus.CONFLICT, "이미 실행 중인 배치입니다."),
     BATCH_NOT_AVAILABLE(HttpStatus.CONFLICT, "이 서버에서 실행할 수 없는 배치입니다."),
 
     /** member */
     MEMBER_NOT_FOUND(HttpStatus.NOT_FOUND, "일치하는 회원정보를 찾을 수 없습니다."),
-    /** 이메일·비밀번호 불일치는 토큰 문제가 아니라 400 */
+    /** 이메일/비밀번호 불일치는 토큰 문제가 아니라 400 */
     LOGIN_FAILED(HttpStatus.BAD_REQUEST, "일치하는 회원정보를 찾을 수 없습니다."),
     LOGIN_CAPTCHA_REQUIRED(HttpStatus.TOO_MANY_REQUESTS,
             "로그인 5회 실패로 보안코드 확인이 필요합니다. 보안코드를 입력해 다시 로그인해 주세요."),
     CAPTCHA_MISMATCH(HttpStatus.BAD_REQUEST, "보안코드가 일치하지 않습니다. 다시 입력해 주세요."),
     CAPTCHA_NOT_REQUIRED(HttpStatus.BAD_REQUEST, "보안코드 확인이 필요하지 않습니다."),
     MEMBER_INACTIVE(HttpStatus.FORBIDDEN, "이용할 수 없는 계정입니다. 고객센터에 문의해 주세요."),
-    /** 비밀번호가 맞은 탈퇴 회원 : 프론트가 재가입·복구를 안내 (MEMBER_INACTIVE 는 랜딩 이동이라 따로 둠) */
+    /** 비밀번호가 맞은 탈퇴 회원 : 프론트가 재가입/복구를 안내 (MEMBER_INACTIVE 는 랜딩 이동이라 따로 둠) */
     MEMBER_WITHDRAWN(HttpStatus.FORBIDDEN, "탈퇴한 계정입니다. 재가입 또는 계정 복구를 진행해 주세요."),
     MEMBER_NOT_SUSPENDABLE(HttpStatus.CONFLICT, "정지할 수 없는 회원이에요."),
     MEMBER_NOT_APPOINTABLE(HttpStatus.CONFLICT, "관리자로 지정할 수 없는 회원이에요."),
@@ -58,19 +58,19 @@ public enum ErrorCode {
     SNS_ONLY_MEMBER(HttpStatus.BAD_REQUEST, "SNS로 가입한 계정입니다. SNS 로그인을 이용해 주세요."),
     /** SNS 인가 코드가 틀리거나 제공자 호출이 실패함 */
     SNS_AUTH_FAILED(HttpStatus.BAD_REQUEST, "SNS 로그인에 실패했습니다. 다시 시도해 주세요."),
-    /** 제공자가 이메일을 주지 않음 : MBR.ACNT_EML 이 필수라 가입할 수 없다 */
+    /** 제공자가 이메일을 주지 않음, MBR.ACNT_EML이 필수라 가입 불가 */
     SNS_EMAIL_NOT_PROVIDED(HttpStatus.BAD_REQUEST, "SNS 계정에서 이메일을 받지 못했습니다. 이메일 제공에 동의해 주세요."),
-    /** 가입 확인 토큰이 만료·변조됐거나 가입 경로와 맞지 않음 : 로그인 방법 선택에서 SNS로 다시 시작 */
+    /** 가입 확인 토큰이 만료/변조됐거나 가입 경로와 맞지 않음 : 로그인 방법 선택에서 SNS로 다시 시작 */
     SNS_SIGNUP_TOKEN_INVALID(HttpStatus.BAD_REQUEST, "SNS 가입 확인 시간이 지났습니다. SNS 로그인을 다시 진행해 주세요."),
     SNS_ACCOUNT_ALREADY_LINKED(HttpStatus.CONFLICT, "이미 가입된 SNS 계정입니다. SNS 로그인을 이용해 주세요."),
     /** 연동하려는 SNS 계정이 다른 회원에게 연결돼 있음 */
     SNS_ACCOUNT_LINKED_TO_OTHER(HttpStatus.CONFLICT, "다른 회원에게 연동된 SNS 계정입니다."),
-    /** 같은 제공자의 다른 계정이 이미 연동돼 있음 : 제공자 하나에 계정 하나만 연결한다 */
+    /** 같은 제공자의 다른 계정이 이미 연동됨, 제공자 하나에 계정 하나만 연결 */
     SNS_PROVIDER_ALREADY_LINKED(HttpStatus.CONFLICT, "이미 연동된 SNS 제공자입니다."),
-    /** 연동 중 인가 코드가 틀리거나 제공자 호출이 실패함 : 로그인용 SNS_AUTH_FAILED 와 문구만 다르다 */
+    /** 연동 중 인가 코드가 틀리거나 제공자 호출이 실패함, 로그인용 SNS_AUTH_FAILED와 문구만 다름 */
     SNS_LINK_FAILED(HttpStatus.BAD_REQUEST, "SNS 계정 연동에 실패했습니다. 다시 시도해 주세요."),
     PASSWORD_MISMATCH(HttpStatus.BAD_REQUEST, "비밀번호가 일치하지 않습니다."),
-    /** 로그인한 회원이 입력한 현재 비밀번호가 틀림 : 새 비밀번호·확인값 불일치(PASSWORD_MISMATCH)와 화면의 오류 위치가 달라 따로 둠 */
+    /** 로그인한 회원이 입력한 현재 비밀번호가 틀림 : 새 비밀번호/확인값 불일치(PASSWORD_MISMATCH)와 화면의 오류 위치가 달라 따로 둠 */
     CURRENT_PASSWORD_MISMATCH(HttpStatus.BAD_REQUEST, "현재 비밀번호가 일치하지 않습니다."),
     PASSWORD_SAME_AS_CURRENT(HttpStatus.BAD_REQUEST, "현재 비밀번호와 다른 비밀번호를 입력해 주세요."),
     EMAIL_ALREADY_REGISTERED(HttpStatus.CONFLICT, "이미 가입된 이메일입니다. 기존에 가입한 방법으로 로그인해 주세요."),
@@ -168,7 +168,7 @@ public enum ErrorCode {
     EXPENSE_PET_REQUIRED(HttpStatus.BAD_REQUEST, "병원 카테고리는 반려동물을 선택해야 합니다."),
     EXPENSE_BULK_DELETE_CHANGED(HttpStatus.CONFLICT, "그 사이 지출 내역이 바뀌었어요. 목록을 다시 불러온 뒤 삭제해 주세요."),
     EXPENSE_LIMIT_NOT_FOUND(HttpStatus.NOT_FOUND, "월 지출 한도가 설정되지 않았습니다."),
-    /** 영수증 인식(docs/api/receipt.md). 도메인 확정 뒤 그 구획으로 이동 */
+    /** 영수증 인식, 도메인 확정 뒤 그 구획으로 이동 */
     RECEIPT_NOT_FOUND(HttpStatus.NOT_FOUND, "영수증을 찾을 수 없습니다."),
     RECEIPT_RECOGNITION_FAILED(HttpStatus.BAD_REQUEST, "영수증을 인식하지 못했습니다. 다시 촬영해 주세요."),
     RECEIPT_ALREADY_CANCELED(HttpStatus.CONFLICT, "이미 취소한 영수증입니다."),
@@ -255,7 +255,7 @@ public enum ErrorCode {
         return status;
     }
 
-    /** http 상태 코드 숫자 (응답 JSON 의 code 와 다름) */
+    /** http 상태 코드 숫자 (응답 JSON의 code와 다름) */
     public int code() {
         return status.value();
     }

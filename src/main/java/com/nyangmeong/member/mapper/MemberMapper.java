@@ -25,7 +25,7 @@ import com.nyangmeong.member.dto.AdminWithdrawnMemberSummary;
 public interface MemberMapper {
 
     /**
-     * 로그인 아이디 HMAC로 회원 조회 (탈퇴·정지 포함)
+     * 로그인 아이디 HMAC로 회원 조회 (탈퇴/정지 포함)
      */
     Member selectByEmailHmac(String acntEmlHmac);
 
@@ -60,7 +60,7 @@ public interface MemberMapper {
     List<String> selectSnsOffrCds(Long mbrSn);
 
     /**
-     * SNS 제공자 계정에 연결된 회원 조회 (연동 중인 연결만, 탈퇴·정지 포함), 없으면 null
+     * SNS 제공자 계정에 연결된 회원 조회 (연동 중인 연결만, 탈퇴/정지 포함), 없으면 null
      */
     Member selectBySnsAccount(@Param("snsOffrCd") String snsOffrCd, @Param("offrAcntId") String offrAcntId);
 
@@ -105,19 +105,19 @@ public interface MemberMapper {
             @Param("actorId") String actorId);
 
     /**
-     * 비밀번호 해시 변경, 탈퇴 회원은 바꾸지 않는다
+     * 비밀번호 해시 변경, 탈퇴 회원 제외
      */
     int updatePassword(@Param("mbrSn") Long mbrSn, @Param("pswdHash") String pswdHash,
             @Param("withdrawnSttsCd") String withdrawnSttsCd, @Param("actorId") String actorId);
 
     /**
-     * 정상 → 탈퇴, 정상 회원만 바뀐다 (0이면 이미 탈퇴·정지). 탈퇴 시각을 30일 보관 기준으로 남긴다
+     * 정상에서 탈퇴로, 정상 회원만 바뀜 (0이면 이미 탈퇴/정지), 탈퇴 시각을 남겨 30일 보관 계산에 씀
      */
     int updateWithdraw(@Param("mbrSn") Long mbrSn, @Param("normalSttsCd") String normalSttsCd,
             @Param("withdrawnSttsCd") String withdrawnSttsCd, @Param("actorId") String actorId);
 
     /**
-     * 탈퇴 → 정상 복구, 보관 기간 안의 탈퇴 회원만 바뀐다 (0이면 기간 경과나 이미 복구)
+     * 탈퇴에서 정상으로 복구, 보관 기간 안의 탈퇴 회원만 바뀜 (0이면 기간 경과나 이미 복구)
      */
     int updateRecover(@Param("mbrSn") Long mbrSn, @Param("normalSttsCd") String normalSttsCd,
             @Param("withdrawnSttsCd") String withdrawnSttsCd, @Param("keepDayCnt") int keepDayCnt,
@@ -130,7 +130,7 @@ public interface MemberMapper {
             @Param("mblTelnoHmac") String mblTelnoHmac, @Param("actorId") String actorId);
 
     /**
-     * 회원정보 수정 : null 인 값은 바꾸지 않고, photoReset 이면 프로필 사진을 비운다
+     * 회원정보 수정, null인 값은 안 바꾸고 photoReset이면 프로필 사진을 비움
      */
     int updateProfile(@Param("mbrSn") Long mbrSn, @Param("mblTelnoEnc") String mblTelnoEnc,
             @Param("mblTelnoHmac") String mblTelnoHmac, @Param("atchFileSn") Long atchFileSn,
@@ -158,13 +158,13 @@ public interface MemberMapper {
             @Param("keepDayCnt") int keepDayCnt);
 
     /**
-     * 파기 대상 회원 번호 목록 조회 : 보관일수가 지났고 아직 파기하지 않은 탈퇴 회원
+     * 파기 대상 회원 번호 목록 조회, 보관일수가 지났고 아직 파기하지 않은 탈퇴 회원
      */
     List<Long> selectPurgeTargetMbrSns(@Param("mbrSttsCd") String mbrSttsCd, @Param("keepDayCnt") int keepDayCnt,
             @Param("purgedHmacPattern") String purgedHmacPattern);
 
     /**
-     * 회원 식별값 파기, 보관일수가 지난 탈퇴 회원만 바뀐다
+     * 회원 식별값 파기, 보관일수가 지난 탈퇴 회원만 바뀜
      */
     int updatePurge(@Param("mbrSn") Long mbrSn, @Param("mbrSttsCd") String mbrSttsCd,
             @Param("keepDayCnt") int keepDayCnt, @Param("acntEmlEnc") String acntEmlEnc,
@@ -183,14 +183,14 @@ public interface MemberMapper {
             @Param("acntEmlHmac") String acntEmlHmac, @Param("mbrNcnm") String mbrNcnm);
 
     /**
-     * 정상 → 정지 변경, 정상 회원만 바뀐다 (영구 정지는 suspnEndDt 가 null)
+     * 정상에서 정지로, 정상 회원만 바뀜 (영구 정지는 suspnEndDt가 null)
      */
     int updateSuspend(@Param("mbrSn") Long mbrSn, @Param("suspendedSttsCd") String suspendedSttsCd,
             @Param("normalSttsCd") String normalSttsCd, @Param("suspnEndDt") LocalDateTime suspnEndDt,
             @Param("actorId") String actorId);
 
     /**
-     * 정지 → 정상 변경, 정지 회원만 바뀐다 (expiredAt 이 있으면 그 시각까지 끝난 정지만)
+     * 정지에서 정상으로, 정지 회원만 바뀜 (expiredAt이 있으면 그 시각까지 끝난 정지만)
      */
     int updateRelease(@Param("mbrSn") Long mbrSn, @Param("normalSttsCd") String normalSttsCd,
             @Param("suspendedSttsCd") String suspendedSttsCd, @Param("expiredAt") LocalDateTime expiredAt,
@@ -252,7 +252,7 @@ public interface MemberMapper {
             @Param("mbrSttsCds") List<String> mbrSttsCds, @Param("limit") int limit);
 
     /**
-     * 관리자 대시보드 일별 가입·탈퇴 수 조회 (fromDt 이상 toDt 미만)
+     * 관리자 대시보드 일별 가입/탈퇴 수 조회 (fromDt 이상 toDt 미만)
      */
     List<AdminDailyMemberSummary> selectDailyJoinWithdrawCounts(@Param("mbrAuthrtCd") String mbrAuthrtCd,
             @Param("fromDt") LocalDateTime fromDt, @Param("toDt") LocalDateTime toDt);

@@ -28,7 +28,6 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [관리자 FAQ 컨트롤러]
- * - SCR-ADM-041 (FN-ADM-041-01~04)
  * - 카테고리 목록은 GET /api/common-codes?prntComCd=CSCG01
  */
 @RestController

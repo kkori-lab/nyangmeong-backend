@@ -68,7 +68,7 @@
            AND C.CTPT_MBR_SN = #{ctptMbrSn}
     </select>
 
-    <!-- REPEATABLE READ 의 스냅샷은 다른 트랜잭션이 막 커밋한 행을 못 보므로 잠금 읽기로 최신 값을 읽음 -->
+    <!-- REPEATABLE READ 스냅샷은 막 커밋된 행을 못 봐서 잠금 읽기로 최신 값을 읽음 -->
     <select id="selectByPstSnAndCtptMbrSnForShare" resultMap="chatRoomResultMap">
         SELECT C.OTO_CHAT_ROOM_SN
              , C.PST_SN
@@ -126,7 +126,7 @@
         <include refid="chatRoomDetailSelect" />
     </select>
 
-    <!-- 중복 키 뒤 경로 : 스냅샷에 없는 방이라 잠금 읽기로 최신 값을 읽음 -->
+    <!-- 중복 키 뒤라 스냅샷에 없는 방, 잠금 읽기로 최신 값을 읽음 -->
     <select id="selectDetailForShare" parameterType="long" resultMap="chatRoomDetailResultMap">
         <include refid="chatRoomDetailSelect" />
            FOR SHARE
@@ -198,7 +198,7 @@
              , NOW() )
     </insert>
 
-    <!-- 방 단위 직렬화 : 메시지 순서와 거래 상태 변경이 이 잠금을 먼저 잡음 -->
+    <!-- 방 단위 잠금, 메시지 순서와 거래 상태 변경이 먼저 잡음 -->
     <select id="selectRoomForUpdate" parameterType="long" resultMap="chatRoomResultMap">
         SELECT C.OTO_CHAT_ROOM_SN
              , C.PST_SN
@@ -233,7 +233,7 @@
            AND MBR_SN = #{mbrSn}
     </update>
 
-    <!-- 나간 사람 화면 리셋 : 지금 방의 마지막 메시지까지 이 회원에게 숨기고 읽음으로 둔다 -->
+    <!-- 나간 회원에게 마지막 메시지까지 숨기고 읽음으로 둠 -->
     <update id="updateVisibleStart">
         UPDATE CHAT_PRTPNT
            SET VSBL_BGNG_MSG_SEQ = ( SELECT COALESCE(MAX(M.MSG_SEQ), 0)

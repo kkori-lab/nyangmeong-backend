@@ -8,7 +8,7 @@ import java.lang.annotation.Target;
 
 /**
  * [AI 매니저 도구 택일 칸]
- * - 예: 품종 번호·품종 직접 입력 중 하나만
+ * - 예: 품종 번호/품종 직접 입력 중 하나만 허용
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)
@@ -27,3 +27,4 @@ public @interface AiOneOf {
         AiOneOf[] value();
     }
 }
+

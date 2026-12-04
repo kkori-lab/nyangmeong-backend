@@ -86,7 +86,7 @@
              WHERE H.CARE_ARTCL_SN = A.CARE_ARTCL_SN
                AND H.CMPTN_YMD = #{today}
                AND H.DEL_YN = 'N' ) AS TODAY_CMPTN_CNT
-        /* 케어리스트 표시여부 (※신규 정책) : 연동 항목은 항상 보임, 고른 적 없는 기본 항목은 NULL(서비스가 추천 항목으로 판단) */
+        /* 케어리스트 표시여부, 연동 항목은 항상 보임, 고른 적 없는 기본 항목은 NULL */
         , CASE WHEN A.PRSC_SN IS NOT NULL OR A.REPT_PRVNT_MNG_SN IS NOT NULL THEN TRUE
                WHEN A.INDCT_YN = 'Y' THEN TRUE
                WHEN A.INDCT_YN = 'N' THEN FALSE
@@ -272,7 +272,7 @@
     </update>
 
     <update id="updateIndications">
-        /* 케어리스트 표시 항목 저장 (※신규 정책) : 반려동물의 삭제되지 않은 항목 전부를 Y/N으로 */
+        /* 케어리스트 표시 항목 저장, 삭제되지 않은 항목 전부 Y/N으로 */
         UPDATE CARE_ARTCL
            SET INDCT_YN = CASE WHEN CARE_ARTCL_SN IN
         <foreach collection="indctSns" item="careArtclSn" open="(" separator="," close=")">

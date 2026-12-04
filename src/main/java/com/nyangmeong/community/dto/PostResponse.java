@@ -7,7 +7,7 @@ import com.nyangmeong.community.domain.Post;
 
 /**
  * [게시글 응답]
- * - 상세·작성·수정·인기 포토 공통
+ * - 상세/작성/수정/인기 포토 공용
  */
 public record PostResponse(
         Long pstSn,

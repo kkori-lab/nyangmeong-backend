@@ -16,8 +16,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [SNS 로그인 서비스]
- * - 제공자 호출(최대 두 번, 각 제한 시간까지)은 DB 연결을 잡지 않도록 트랜잭션 밖에서 한다
- * - 받은 회원 정보로 하는 로그인·가입 분기는 SnsLoginProcessor 의 트랜잭션에서 한다
+ * - 제공자 호출(최대 두 번, 각 제한 시간까지)은 DB 연결을 안 잡게 트랜잭션 밖에서, 로그인/가입 분기는 SnsLoginProcessor 트랜잭션에서 실행
  */
 @Service
 @RequiredArgsConstructor
@@ -32,7 +31,7 @@ public class SnsLoginService {
     }
 
     /**
-     * requestOrigin : 브라우저 요청의 Origin 헤더. 토큰 교환의 redirect_uri 를 프론트가 쓴 주소에 맞춘다
+     * requestOrigin은 브라우저 요청의 Origin 헤더, 토큰 교환의 redirect_uri를 프론트가 쓴 주소에 맞춤
      */
     @Transactional(propagation = Propagation.NOT_SUPPORTED)
     public SnsLoginResult login(SnsLoginRequest req, String requestOrigin) {
@@ -44,3 +43,4 @@ public class SnsLoginService {
         return snsLoginProcessor.process(profile);
     }
 }
+

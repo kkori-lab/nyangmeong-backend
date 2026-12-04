@@ -34,7 +34,6 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [관리자 아이템 컨트롤러]
- * - SCR-ADM-070 (FN-ADM-070-01~04)
  */
 @RestController
 @RequiredArgsConstructor

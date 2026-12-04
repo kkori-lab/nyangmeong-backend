@@ -33,8 +33,8 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [AI 대화 내부 API 컨트롤러]
- * - /internal/ai/conversations : Python AI 서버가 사용자 쿠키를 그대로 넘겨 호출
- * - 회원은 쿠키로 판정, 회원 번호를 요청으로 받지 않음 (docs/api/ai.md)
+ * - /internal/ai/conversations, Python AI 서버가 사용자 쿠키를 그대로 넘겨 호출
+ * - 회원은 쿠키로 판정, 회원 번호를 요청으로 안 받음
  */
 @RestController
 @RequestMapping("/internal/ai/conversations")

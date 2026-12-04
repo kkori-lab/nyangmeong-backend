@@ -27,7 +27,7 @@ import jakarta.validation.constraints.NotBlank;
 
 /**
  * [검사 - 전역 예외 처리]
- * - 보안 필터 제외, 예외 변환만
+ * - 보안 필터 제외, 예외 변환만 검사
  */
 @WebMvcTest(controllers = GlobalExceptionHandlerTest.ThrowingController.class)
 @AutoConfigureMockMvc(addFilters = false)
@@ -212,3 +212,4 @@ class GlobalExceptionHandlerTest {
                 .andExpect(jsonPath("$.message").value(ErrorCode.INTERNAL_SERVER_ERROR.message()));
     }
 }
+

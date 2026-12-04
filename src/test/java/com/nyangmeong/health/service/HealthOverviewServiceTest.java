@@ -43,7 +43,7 @@ import com.nyangmeong.pet.service.PetService;
 
 /**
  * [검사 - 종합 건강기록 반려동물 전체 조회]
- * - ckupRcdSn 을 생략하면 완료 검진기록 전체로 첨부·검사 수치·처방약·반복 예방을 읽음 (FN-HLT-011-03·06~09)
+ * - ckupRcdSn을 생략하면 완료 검진기록 전체로 첨부/검사 수치/처방약/반복 예방을 읽음
  */
 class HealthOverviewServiceTest {
 
@@ -79,7 +79,7 @@ class HealthOverviewServiceTest {
         return summary;
     }
 
-    /** 검진일 최신순으로 오는 전체 검진기록 : 501(9월) → 500(5월) */
+    /** 검진일 최신순 전체 검진기록, 501(9월), 500(5월) */
     private void givenCheckups() {
         when(checkupService.searchAllCompleted(MBR, PET)).thenReturn(List.of(
                 checkup(CKUP_NEW, LocalDate.of(2026, 9, 9), "늘봄동물병원"),
@@ -101,7 +101,7 @@ class HealthOverviewServiceTest {
     @Test
     void 검사_수치는_검진일_오름차순으로_주고_행마다_검진일을_채운다() {
         givenCheckups();
-        // 매퍼는 검진기록 번호순(500 → 501)
+        /** 매퍼는 검진기록 번호순 (500, 501) */
         when(inspectionMapper.selectListByCheckups(any(), any())).thenReturn(List.of(value(1L, CKUP_OLD),
                 value(2L, CKUP_OLD), value(3L, CKUP_NEW)));
 

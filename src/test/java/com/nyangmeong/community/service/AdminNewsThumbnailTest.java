@@ -22,7 +22,7 @@ import com.nyangmeong.global.file.FileStore;
 import com.nyangmeong.global.log.AdminTaskLogService;
 
 /**
- * [검사 - 관리자 펫뉴스 썸네일 번호 검사 (SCR-ADM-050, FN-ADM-050-02)]
+ * [검사 - 관리자 펫뉴스 썸네일 번호 검사]
  */
 class AdminNewsThumbnailTest {
 

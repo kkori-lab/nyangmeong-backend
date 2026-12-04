@@ -7,7 +7,7 @@ import com.nyangmeong.global.error.ErrorCode;
 
 /**
  * [장소 검색 정렬]
- * - RECOMMEND : 추천순(기본, 카카오 정확도순), DISTANCE : 거리순, NAME : 이름순 (FN-HOS-001-06)
+ * - RECOMMEND 추천순(기본, 카카오 정확도순), DISTANCE 거리순, NAME 이름순
  */
 public enum PlaceSort {
     RECOMMEND("RECOMMEND"),
@@ -29,7 +29,7 @@ public enum PlaceSort {
     }
 
     /**
-     * 요청값으로 정렬 찾기 : 비우면 추천순, 없는 값이면 400
+     * 요청값으로 정렬 찾기, 비우면 추천순
      */
     public static PlaceSort from(String code) {
         if (code == null || code.isBlank()) {

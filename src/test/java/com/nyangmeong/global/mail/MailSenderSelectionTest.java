@@ -9,7 +9,7 @@ import org.springframework.mail.javamail.JavaMailSender;
 
 /**
  * [검사 - 메일 발송기 고르기]
- * - app.mail.client 가 없거나 log 면 LoggingMailSender 만, smtp 면 SmtpMailSender 만 뜬다
+ * - app.mail.client 가 없거나 log 면 LoggingMailSender 만, smtp 면 SmtpMailSender만 뜸
  * - 설정을 받지 않은 로컬에서 실제 사람에게 메일이 나가지 않게 기본은 log
  */
 class MailSenderSelectionTest {

@@ -32,10 +32,9 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [영수증 확인 후 저장]
- * - 반려동물별 검진기록·가계부를 한 트랜잭션으로 저장 (FN-AIM-009-24)
- * - 검진기록·일정·처방약은 health(JAJ) service, 지출은 expense 지출(SJM) service 로 저장
- * - 영수증 인식 실패 뒤 [직접 입력] 저장은 검진기록만 만들고 가계부에는 기록하지 않는다 (FN-HLT-002-31)
- * - 저장 내용은 요청 본문 값만 쓴다. OCR 결과를 회원 확인 없이 저장하지 않는다 (FN-AIM-009-08)
+ * - 반려동물별 검진기록/가계부를 한 트랜잭션으로 저장
+ * - 영수증 인식 실패 뒤 [직접 입력] 저장은 검진기록만 만들고 가계부엔 안 기록
+ * - 저장 내용은 요청 본문 값만 씀, OCR 결과를 회원 확인 없이 저장 안 함
  */
 @Service
 @RequiredArgsConstructor
@@ -52,13 +51,13 @@ public class ReceiptSaveService {
     private final ExpenseService expenseService;
 
     /**
-     * 저장 결과 : created 가 false 면 같은 멱등 요청의 재전송
+     * 저장 결과, created가 false면 같은 멱등 요청의 재전송
      */
     public record Saved(ReceiptSaveResponse response, boolean created) {
     }
 
     /**
-     * 저장 전 확인 : 가계부 중복, 가까운 예정 일정. 저장하지 않는다
+     * 저장 전 확인, 가계부 중복/가까운 예정 일정 (저장 안 함)
      */
     @Transactional(readOnly = true)
     public ReceiptSaveCheckResponse check(Long mbrSn, Long recptSn, ReceiptSaveCheckRequest req) {
@@ -102,7 +101,7 @@ public class ReceiptSaveService {
         checkSavable(before);
         validate(mbrSn, req);
 
-        // 상태를 먼저 바꿔 같은 영수증의 동시 저장을 막는다. 아래에서 실패하면 함께 되돌아간다
+        /** 상태를 먼저 바꿔 같은 영수증의 동시 저장 방지, 아래에서 실패하면 함께 롤백 */
         receiptService.markSaved(mbrSn, recptSn, before, req.idmptDmndId());
 
         List<ReceiptSaveResponse.CheckupRecord> records = new ArrayList<>();
@@ -125,8 +124,8 @@ public class ReceiptSaveService {
     }
 
     /**
-     * 영수증 인식 실패·일시 오류 뒤 [직접 입력] 저장 (FN-HLT-002-31)
-     * - 영수증을 저장완료로 바꾸고 검진기록에 이 영수증을 연결한다. 가계부에는 기록하지 않는다
+     * 영수증 인식 실패/일시 오류 뒤 [직접 입력] 저장
+     * - 영수증을 저장완료로 바꾸고 검진기록에 연결, 가계부엔 기록 안 함
      */
     @Transactional
     public CheckupResponse createDirectCheckup(Long mbrSn, Long recptSn, Long petSn,
@@ -160,7 +159,7 @@ public class ReceiptSaveService {
     }
 
     /**
-     * 저장할 수 있는 상태 확인 : 인식성공·부분인식만
+     * 저장할 수 있는 상태 확인, 인식성공/부분인식만 허용
      */
     private void checkSavable(ReceiptStatus status) {
         switch (status) {
@@ -173,7 +172,7 @@ public class ReceiptSaveService {
     }
 
     /**
-     * 탭 검증 : 반려동물 중복·권한, 약품 복용 기간 (FN-AIM-009-07·018)
+     * 탭 검증, 반려동물 중복/권한, 약품 복용 기간
      */
     private void validate(Long mbrSn, ReceiptSaveRequest req) {
         checkPets(mbrSn, req.pets().stream().map(ReceiptSavePetRequest::petSn).toList());
@@ -194,7 +193,7 @@ public class ReceiptSaveService {
     }
 
     /**
-     * 같은 반려동물이 두 탭에 있으면 안 되고, 탭마다 양육자여야 한다
+     * 탭 안 반려동물 중복 금지, 탭마다 양육자 확인
      */
     private void checkPets(Long mbrSn, List<Long> petSns) {
         Set<Long> seen = new HashSet<>();
@@ -207,9 +206,10 @@ public class ReceiptSaveService {
     }
 
     /**
-     * 가계부에 기록할 탭인지 : 체크했고 금액이 1원 이상 (FN-AIM-009-22)
+     * 가계부에 기록할 탭 (체크했고 금액 1원 이상)
      */
     private boolean wantsExpense(Boolean expenseYn, Long amt) {
         return Boolean.TRUE.equals(expenseYn) && amt != null && amt >= 1;
     }
 }
+

@@ -39,7 +39,6 @@ import com.nyangmeong.expense.service.ReceiptService;
 
 /**
  * [검사 - 가계부 AI 삭제 도구]
- * - 지출 한 건 삭제가 DELETE에 경로 칸만으로 실리고, 여러 건 삭제는 쿼리 번호 목록으로 실리는지
  */
 @WebMvcTest(controllers = {AiToolCatalogController.class, ExpenseController.class, ReceiptController.class})
 @Import({SecurityConfig.class, JwtTokenProvider.class, JwtProperties.class, TokenCookies.class,

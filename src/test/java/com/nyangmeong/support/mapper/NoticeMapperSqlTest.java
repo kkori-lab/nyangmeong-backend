@@ -12,7 +12,7 @@ import org.junit.jupiter.api.Test;
 
 /**
  * [검사 - 공지사항 목록 SQL]
- * - DB 없이 Mapper XML 에서 만들어지는 SQL 의 조건·정렬만 확인
+ * - DB 없이 SQL 조건/정렬만 확인
  */
 class NoticeMapperSqlTest {
 

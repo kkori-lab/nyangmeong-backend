@@ -6,7 +6,7 @@ import com.nyangmeong.pet.domain.PixelCharacter;
 
 /**
  * [합성용 시트 정보]
- * - 시트 파일은 번호로 따로 내려받음 (FN-MYP-010-13, FN-MYP-011-01)
+ * - 시트 파일은 번호로 따로 내려받음
  */
 public record CharacterSheetsResponse(String petSeCd, Long sheetFileSn, Double scale, Double originX, Double originY,
         List<CharacterSheetItem> items) {

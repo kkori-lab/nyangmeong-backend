@@ -5,8 +5,8 @@ import java.time.LocalDateTime;
 import lombok.Data;
 
 /**
- * [관리자 약관 목록·이력 항목]
- * - SCR-ADM-051 (FN-ADM-051-01·03), 내용(TRMS_CN)은 빼고 상세에서 준다
+ * [관리자 약관 목록/이력 항목]
+ * - 내용(TRMS_CN)은 빼고 상세에서 줌
  */
 @Data
 public class AdminTermsSummary {

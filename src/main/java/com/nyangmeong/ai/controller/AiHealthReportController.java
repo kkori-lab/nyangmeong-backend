@@ -24,7 +24,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [AI 건강분석 리포트 내부 API 컨트롤러]
- * - /internal/ai/pets/{petSn} : Python AI 서버가 사용자 쿠키를 그대로 넘겨 호출 (docs/api/ai.md)
+ * - /internal/ai/pets/{petSn}, Python AI 서버가 사용자 쿠키를 그대로 넘겨 호출
  */
 @RestController
 @RequestMapping("/internal/ai/pets/{petSn}")

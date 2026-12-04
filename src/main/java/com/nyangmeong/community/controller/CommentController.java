@@ -28,7 +28,6 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [댓글 컨트롤러]
- * - SCR-CMU-001 댓글·대댓글 목록·등록·삭제
  */
 @RestController
 @RequiredArgsConstructor

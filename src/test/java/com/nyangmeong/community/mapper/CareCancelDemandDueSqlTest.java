@@ -15,7 +15,7 @@ import org.junit.jupiter.api.Test;
 
 /**
  * [검사 - 거래 취소 요청 무응답 기한 SQL]
- * - 자동 동의·하루 전 알림 대상이 요청중·매칭 상태·등록 경과일로 걸리는지, 무응답 종료가 취소 요청과 상관없이 걸리는지, 거절 이력 조건
+ * - 자동 동의/하루 전 알림 대상 조건, 무응답 종료 조건, 거절 이력 조건
  */
 class CareCancelDemandDueSqlTest {
 

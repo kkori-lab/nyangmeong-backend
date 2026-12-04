@@ -39,7 +39,6 @@ import com.nyangmeong.expense.service.ReceiptService;
 
 /**
  * [검사 - 가계부 도메인 AI 도구 목록]
- * - 실제 가계부 컨트롤러의 @AiTool이 빠짐없이 실리는지 (READ 8 + CARD 5)
  */
 @WebMvcTest(controllers = {AiToolCatalogController.class, ExpenseController.class, ReceiptController.class})
 @Import({SecurityConfig.class, JwtTokenProvider.class, JwtProperties.class, TokenCookies.class,

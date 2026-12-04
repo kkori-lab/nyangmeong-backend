@@ -31,7 +31,7 @@ import com.sun.net.httpserver.HttpServer;
 
 /**
  * [검사 - 카카오 로컬 키워드 검색 클라이언트]
- * - JDK 내장 HTTP 서버를 카카오 대신 띄워 요청 주소·헤더, 응답 변환, 호출 로그를 확인
+ * - JDK 내장 HTTP 서버를 카카오 대신 띄워 요청 주소/헤더, 응답 변환, 호출 로그를 확인
  */
 class KakaoPlaceSearchClientTest {
 

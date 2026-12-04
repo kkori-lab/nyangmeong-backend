@@ -30,8 +30,8 @@
         <result column="REG_DT"            property="regDt" />
     </resultMap>
 
-    <!-- 삭제된 댓글도 읽음 : 대체 문구 표시와 답글 유지용, 내용·작성자는 비움 -->
-    <!-- 답글 대상 닉네임은 대상 댓글이 삭제돼도 준다 (답글 본문의 일부) -->
+    <!-- 삭제된 댓글도 읽음, 대체 문구 표시와 답글 유지용이라 내용/작성자는 비움 -->
+    <!-- 답글 대상 닉네임은 대상 댓글이 삭제돼도 내려줌 -->
     <select id="selectList" resultMap="commentSummaryResultMap">
         SELECT C.CMNT_SN
              , C.PRNT_CMNT_SN
@@ -102,7 +102,7 @@
              , NOW() )
     </insert>
 
-    <!-- 찾았어요 완료 안내 : 시스템 자동 댓글, 작성자는 게시글 작성자 -->
+    <!-- 찾았어요 완료 안내, 시스템 자동 댓글이며 작성자는 게시글 작성자 -->
     <insert id="insertAutoComment" parameterType="com.nyangmeong.community.domain.Comment"
             useGeneratedKeys="true" keyProperty="cmntSn" keyColumn="CMNT_SN">
         INSERT INTO CMNT

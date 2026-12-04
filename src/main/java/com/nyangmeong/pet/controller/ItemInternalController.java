@@ -20,9 +20,8 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [아이템 내부 API 컨트롤러]
- * - /internal/ai/items : Python AI 서버가 관리자 쿠키를 그대로 넘겨 호출 (docs/api/pet.md)
- * - FN-ADM-070-02 전체 굽기 대상 캐릭터
- * - 굽기 참고 그림은 파일 자체 응답, 회원·관리자 쿠키 모두 (FN-MYP-011-01)
+ * - Python AI 서버가 관리자 쿠키를 그대로 넘겨 호출
+ * - 굽기 참고 그림은 회원/관리자 쿠키 모두 받음
  */
 @RestController
 @RequiredArgsConstructor

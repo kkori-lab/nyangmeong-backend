@@ -16,7 +16,7 @@ import com.nyangmeong.place.dto.PlaceSummary;
 public interface PlaceMapper {
 
     /**
-     * 카카오 검색 결과 저장 : 카카오장소ID가 있으면 이름·주소·전화·좌표·URL만 갱신
+     * 카카오 검색 결과 저장, 카카오장소ID가 있으면 이름/주소/전화/좌표/URL만 갱신
      */
     int upsertKakaoPlaces(@Param("places") List<Place> places);
 

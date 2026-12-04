@@ -14,9 +14,9 @@ public class ExternalApiUsageSummary {
     private String extlApiSeCd;
     /** 호출 수 */
     private long callCnt;
-    /** 실패·시간초과 수 */
+    /** 실패/시간초과 수 */
     private long failCnt;
-    /** 평균 응답 밀리초, 응답 시간이 있는 호출만 */
+    /** 평균 응답 밀리초, 응답 시간이 있는 호출만 집계 */
     private Long avgRspnsMs;
 
     /**
@@ -46,3 +46,4 @@ public class ExternalApiUsageSummary {
         return BigDecimal.valueOf(failCnt * 100).divide(BigDecimal.valueOf(callCnt), 1, RoundingMode.HALF_UP);
     }
 }
+

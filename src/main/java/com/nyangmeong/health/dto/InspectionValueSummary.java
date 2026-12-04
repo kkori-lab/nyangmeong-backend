@@ -7,7 +7,7 @@ import lombok.Data;
 
 /**
  * [검사 수치 목록 행]
- * - 검진상세 혈액검사 결과 (FN-HLT-005-02)
+ * - 검진상세 혈액검사 결과
  */
 @Data
 public class InspectionValueSummary {

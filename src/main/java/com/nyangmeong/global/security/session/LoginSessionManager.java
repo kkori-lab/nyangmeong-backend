@@ -21,7 +21,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 
 /**
- * [로그인 세션 발급·회전·폐기]
+ * [로그인 세션 발급/회전/폐기]
  * - 로그인 성공 issue / 재발급 rotate / 로그아웃 revoke
  * - RFRSH_TKN 행 하나 = 세션 하나, 행 번호가 토큰의 sid
  */
@@ -90,14 +90,14 @@ public class LoginSessionManager {
     public void revoke(HttpServletRequest request, HttpServletResponse response) {
         String refreshToken = tokenCookies.read(request, TokenCookies.REFRESH_TOKEN);
         if (refreshToken != null && !refreshToken.isBlank()) {
-            /** 만료·위조 토큰도 해시 일치 행만 폐기 */
+            /** 만료/위조 토큰도 해시 일치 행만 폐기 */
             refreshTokenMapper.updateDiscardByHash(tokenHashUtil.hash(refreshToken));
         }
         clearCookies(response);
     }
 
     /**
-     * 회원의 모든 세션 폐기 (비밀번호 재설정 등), 요청자 쿠키는 건드리지 않는다
+     * 회원의 모든 세션 폐기 (비밀번호 재설정 등), 요청자 쿠키는 건드리지 않음
      */
     @Transactional
     public void revokeAll(Long mbrSn) {

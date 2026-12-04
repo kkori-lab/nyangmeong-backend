@@ -8,7 +8,7 @@ import lombok.Data;
 
 /**
  * [검진기록 목록 검색 조건]
- * - year 가 없으면 연도 조건 없이 전체 (FN-HLT-002-14)
+ * - year 없으면 전체 연도 조회
  */
 @Data
 public class CheckupSearchCond {
@@ -21,3 +21,4 @@ public class CheckupSearchCond {
     @AiCode("HLTG01")
     private String ckupTypeCd;
 }
+

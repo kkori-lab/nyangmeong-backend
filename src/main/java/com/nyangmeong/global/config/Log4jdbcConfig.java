@@ -10,9 +10,9 @@ import net.sf.log4jdbc.sql.jdbcapi.DataSourceSpy;
 
 /**
  * [설정 - SQL 로그(log4jdbc)]
- * - DataSource 를 DataSourceSpy 로 감싼다 : JDBC URL·드라이버를 바꾸지 않아 각자
- * application.properties 는 그대로 둔다
- * - prod 프로필은 감싸지 않는다
+ * - DataSource를 DataSourceSpy로 감쌈, JDBC URL/드라이버를 바꾸지 않아 각자
+ * application.properties는 그대로
+ * - prod 프로필은 감싸지 않음
  * - 로거 레벨 : logback-spring.xml, log4jdbc 설정 : log4jdbc.log4j2.properties
  */
 // @Component

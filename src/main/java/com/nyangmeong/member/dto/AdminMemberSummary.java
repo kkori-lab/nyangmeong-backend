@@ -8,7 +8,7 @@ import lombok.Data;
 
 /**
  * [관리자 회원 목록 한 줄]
- * - SCR-ADM-010, 이메일 암호문은 응답에서 제외
+ * - 이메일 암호문은 응답에서 제외
  */
 @Data
 public class AdminMemberSummary {

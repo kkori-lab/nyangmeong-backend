@@ -10,8 +10,8 @@ import jakarta.validation.constraints.Size;
 
 /**
  * [관리자 아이템 등록 요청]
- * - multipart/form-data (FN-ADM-070-02)
- * - bakeImgRefYn 선택(없으면 false), true 면 굽기 대상이고 아이템 그림을 참고로 굽는다
+ * - multipart/form-data
+ * - bakeImgRefYn은 선택(없으면 false), true면 굽기 대상이고 아이템 그림을 참고로 굽음
  */
 public record AdminItemCreateRequest(
         @NotBlank String itemRegnCd,

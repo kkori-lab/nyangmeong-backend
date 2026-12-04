@@ -12,9 +12,9 @@ import org.w3c.dom.NodeList;
 
 /**
  * [검사 - 알림 매퍼 XML 조건]
- * - DB에 붙지 않고 SQL 문장만 확인 (docs/convention/test.md)
- * - 안 읽음 우선·최신순 정렬, 건수는 PageHelper (FN-COM-004-05)
- * - 모두 읽음은 본인·미읽음·숨김 기준 안만 (FN-COM-004-17)
+ * - DB 없이 SQL 문장만 확인
+ * - 안 읽음 우선/최신순 정렬, 건수는 PageHelper (FN-COM-004-05)
+ * - 모두 읽음은 본인/미읽음/숨김 범위 안만 (FN-COM-004-17)
  */
 class NotificationMapperXmlTest {
 

@@ -39,8 +39,8 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [1:1 문의 서비스]
- * - SCR-CSC-003 목록·작성·상세·수정, 관리자 답변 등록은 answer() 로 연결
- * - 캐릭터 오류 문의 : 저장 뒤 pet 의 receiveErrorInquiry 호출, 실패하면 문의도 롤백, 돌려받은 캐릭터 이미지를 첨부
+ * - 관리자 답변 등록은 answer()로 연결
+ * - 캐릭터 오류 문의는 저장 뒤 pet의 receiveErrorInquiry 호출, 실패하면 문의도 롤백, 돌려받은 캐릭터 이미지를 첨부
  */
 @Service
 @RequiredArgsConstructor
@@ -81,7 +81,7 @@ public class InquiryService {
     }
 
     /**
-     * 본인 문의의 첨부 이미지 조회 : 그 문의의 삭제되지 않은 첨부가 아니면 FILE_NOT_FOUND
+     * 본인 문의의 첨부 이미지, 그 문의의 삭제되지 않은 첨부가 아니면 FILE_NOT_FOUND
      */
     @Transactional(readOnly = true)
     public StoredFile getImage(Long mbrSn, Long otoInqrySn, Long atchFileSn) {
@@ -270,7 +270,7 @@ public class InquiryService {
     }
 
     /**
-     * 응답 변환 (유형·상태 이름과 첨부 포함)
+     * 응답 변환 (유형/상태 이름과 첨부 포함)
      */
     private InquiryResponse toResponse(Inquiry inquiry) {
         List<InquiryImageSummary> imgs = inquiryMapper.selectImageSummaries(inquiry.getOtoInqrySn());

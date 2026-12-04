@@ -12,8 +12,8 @@ import org.w3c.dom.NodeList;
 
 /**
  * [검사 - 관찰 매퍼 XML 조건]
- * - DB에 붙지 않고 SQL 문장만 확인 (docs/convention/test.md)
- * - 삭제 제외·회차 번호 매김·삭제는 DEL_YN 변경 (FN-HLT-002-15~19)
+ * - DB 없이 SQL 문장만 확인
+ * - 삭제 제외/회차 번호 매김/삭제는 DEL_YN 변경
  */
 class ObservationMapperXmlTest {
 

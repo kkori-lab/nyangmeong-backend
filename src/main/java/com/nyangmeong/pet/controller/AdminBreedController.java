@@ -27,7 +27,6 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [관리자 품종 컨트롤러]
- * - SCR-ADM-101 (FN-ADM-101-01)
  */
 @RestController
 @RequiredArgsConstructor

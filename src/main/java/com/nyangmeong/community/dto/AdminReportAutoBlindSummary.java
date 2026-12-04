@@ -6,7 +6,7 @@ import lombok.Data;
 
 /**
  * [자동 블라인드 대상 항목]
- * - 대상별 1행, dclrSn : 복구 호출에 쓰는 대상의 최신 신고
+ * - 대상별 1행, dclrSn은 복구 호출에 쓰는 최신 신고
  */
 @Data
 public class AdminReportAutoBlindSummary {

@@ -21,7 +21,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [공지사항 서비스]
- * - SCR-CSC-001 목록·상세, 작성은 관리자 기능이라 없음, 조회수는 쓰지 않음
+ * - 작성은 관리자 기능이라 없음, 조회수는 안 씀
  */
 @Service
 @RequiredArgsConstructor

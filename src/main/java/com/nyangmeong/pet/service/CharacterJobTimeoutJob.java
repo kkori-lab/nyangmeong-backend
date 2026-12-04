@@ -11,9 +11,9 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
 /**
- * [캐릭터 생성 시간 초과 배치 (FN-MYP-010-12)]
- * - 5분마다 : 결과 보고가 끊긴 작업을 실패로 정리 -> 기본 캐릭터 표시, 다시 요청 가능
- * - pet 안에서 끝나는 배치라 scheduler 가 아닌 이 도메인에 둠 (docs/convention/architecture.md)
+ * [캐릭터 생성 시간 초과 배치]
+ * - 5분마다 결과 보고가 끊긴 작업을 실패로 바꿈, 기본 캐릭터 표시와 다시 요청 가능
+ * - pet 안에서 끝나는 배치라 scheduler가 아닌 이 도메인에 둠
  */
 @Slf4j
 @Component

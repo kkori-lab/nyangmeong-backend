@@ -33,8 +33,8 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [우리동네 펫돌봄 컨트롤러]
- * - SCR-CMU-004 목록·상세·등록·수정·삭제, 등록·수정은 multipart/form-data
- * - 채팅하기는 /api/chat-rooms, 좋아요·신고는 /api/posts, /api/reports 를 같이 쓴다
+ * - 등록/수정은 multipart/form-data
+ * - 채팅하기는 /api/chat-rooms, 좋아요/신고는 /api/posts, /api/reports 사용
  */
 @RestController
 @RequiredArgsConstructor

@@ -30,7 +30,7 @@ import com.nyangmeong.pet.domain.PetDeletedEvent;
 
 /**
  * [검사 - 반려동물 삭제 시 건강기록 삭제]
- * - 모든 건강기록 Mapper 삭제를 반려동물 번호로 호출, 실패하면 예외를 밖으로 (FN-MYP-002-07)
+ * - 모든 건강기록 Mapper 삭제를 반려동물 번호로 호출, 실패하면 예외를 밖으로 던짐
  * - 대시보드 고른 항목(MBR_DSHBD_WDGT)도 반려동물 번호로 삭제
  */
 class HealthPetDeleteListenerTest {
@@ -108,3 +108,4 @@ class HealthPetDeleteListenerTest {
         assertThat(annotation.phase()).isEqualTo(TransactionPhase.BEFORE_COMMIT);
     }
 }
+

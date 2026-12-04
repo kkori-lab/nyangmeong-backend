@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 
 /**
  * [반려동물 메인 바로가기 항목]
- * - GET·PUT /api/pets/main-shortcuts (FN-MAN-008), 바로가기 코드(MANG02)는 보일 순서대로
+ * - GET/PUT /api/pets/main-shortcuts, 바로가기 코드(MANG02)는 보일 순서대로
  */
 @Data
 @NoArgsConstructor

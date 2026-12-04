@@ -33,7 +33,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [관리자 게시글 서비스]
- * - SCR-ADM-020 목록·검색·상세·블라인드·복구
+ * - 목록/검색/상세/블라인드/복구
  */
 @Service
 @RequiredArgsConstructor
@@ -136,9 +136,6 @@ public class AdminPostService {
         return value != null && !value.isBlank();
     }
 
-    /**
-     * LIKE 와일드카드 문자 이스케이프
-     */
     private String escapeLike(String keyword) {
         return keyword.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
     }

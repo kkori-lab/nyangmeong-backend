@@ -37,7 +37,7 @@ import com.nyangmeong.health.service.HealthDashboardWidgetService;
 
 /**
  * [검사 - 건강기록 대시보드 고른 항목 API]
- * - GET·PUT /api/pets/{petSn}/dashboard-widgets, 튜토리얼 PUT /api/members/me/dashboard-widgets 응답 모양과 빈 배열·빈 코드 400
+ * - GET/PUT /api/pets/{petSn}/dashboard-widgets, 튜토리얼 PUT /api/members/me/dashboard-widgets 응답 모양과 빈 배열/빈 코드 400
  * - 옛 GET /api/members/me/dashboard-widgets 는 없음
  */
 @WebMvcTest(controllers = HealthDashboardWidgetController.class)

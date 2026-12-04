@@ -48,7 +48,7 @@ import com.nyangmeong.global.validation.ProfanityFilter;
 import com.nyangmeong.pet.domain.CareMission;
 
 /**
- * [검사 - 펫이야기 게시글 목록·상세·작성·수정·삭제·좋아요]
+ * [검사 - 펫이야기 게시글 목록/상세/작성/수정/삭제/좋아요]
  */
 class PostServiceTest {
 

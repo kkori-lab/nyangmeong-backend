@@ -35,7 +35,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [관리자 노출 콘텐츠 컨트롤러]
- * - SCR-ADM-023 (FN-ADM-023-01~06), 오늘의 한마디 선택(05)은 배치 SYSC0030
+ * - 오늘의 한마디 선택은 배치 SYSC0030
  */
 @RestController
 @RequiredArgsConstructor

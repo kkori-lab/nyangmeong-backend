@@ -34,10 +34,10 @@ import com.nyangmeong.pet.mapper.PixelCharacterMapper;
 import lombok.RequiredArgsConstructor;
 
 /**
- * [캐릭터 생성 작업 상태 처리]
- * - 생성은 Python, Java 는 보고(reportSuccess·reportFailure)로 상태와 결과만 저장
- * - 무료 재생성은 관리자 쿠키로 Python 이 시작(regenStart)·원본 사진(getRegenPhoto)·보고 (FN-MYP-010-23)
- * - 완료 시 결과 저장 + 오류 확인 중 해제 + 캐릭터 알림 (FN-MYP-010-09·23)
+ * [캐릭터 생성 작업 상태]
+ * - 생성은 Python, Java는 보고(reportSuccess/reportFailure)로 상태와 결과만 저장
+ * - 무료 재생성은 관리자 쿠키로 Python이 시작, 원본 사진 조회, 보고
+ * - 완료 시 결과 저장, 오류 확인 중 해제, 캐릭터 알림
  */
 @Service
 @RequiredArgsConstructor
@@ -56,9 +56,8 @@ public class CharacterCreationService {
 
     /**
      * 생성 성공 보고
-     * - 이미 완료 -> 같은 번호, 시간 초과 등으로 실패한 뒤의 보고는 거절
-     * - 관리자는 무료 재생성 작업만 보고한다. 결과는 작업의 캐릭터 주인 것으로 저장
-     * - photo 가 있으면 원본 사진으로 남긴다 (무료 재생성 작업은 이미 원본이 있어 무시)
+     * - 이미 완료면 같은 번호, 시간 초과 등 실패 뒤의 보고는 거절
+     * - 관리자 보고도 결과는 캐릭터 주인 것으로 저장
      */
     @Transactional
     public CharacterSuccessResponse reportSuccess(Long mbrSn, boolean admin, Long charCrtJobSn,
@@ -102,8 +101,8 @@ public class CharacterCreationService {
     }
 
     /**
-     * 무료 재생성 시작 (관리자 쿠키로 Python 이 호출)
-     * - 요청 상태인 재생성 작업만 생성 중으로 바꾸고 생성 입력을 준다
+     * 무료 재생성 시작 (관리자 쿠키로 Python이 호출)
+     * - 요청 상태인 재생성 작업만 생성 중으로 바꿈
      */
     @Transactional
     public CharacterJobResponse regenStart(boolean admin, Long charCrtJobSn) {
@@ -144,7 +143,7 @@ public class CharacterCreationService {
 
     /**
      * 시간 초과 작업 조회
-     * - 시작 뒤 제한 시간을 넘긴 생성 중 작업 + 등록 뒤 제한 시간 동안 시작하지 않은 요청 작업(무료 재생성)
+     * - 시작 뒤 제한 시간을 넘긴 생성 중 작업과 등록 뒤 제한 시간 동안 시작 안 한 요청 작업
      */
     @Transactional(readOnly = true)
     public List<Long> searchTimedOutJobs() {
@@ -175,7 +174,7 @@ public class CharacterCreationService {
     }
 
     /**
-     * 결과 저장·완료 처리·알림
+     * 결과 저장, 완료 표시, 알림
      */
     private void saveResult(Long charCrtJobSn, PixelCharacter character, PetProfileSummary pet, byte[] image) {
         Long atchFileSn = fileStore.store(image, FileExtension.PNG,
@@ -200,9 +199,6 @@ public class CharacterCreationService {
                 pet.getPetNm() + "의 캐릭터가 완성됐어요", null, MVMN_PATH));
     }
 
-    /**
-     * 생성 실패
-     */
     @Transactional
     public void fail(Long charCrtJobSn, String reason) {
         CharacterCreationJob job = pixelCharacterMapper.selectJob(charCrtJobSn);
@@ -222,7 +218,7 @@ public class CharacterCreationService {
     }
 
     /**
-     * 보고할 수 있는 작업 조회 : 작업을 만든 회원 본인, 또는 관리자이면서 무료 재생성 작업
+     * 보고할 수 있는 작업, 만든 회원 본인이나 무료 재생성 작업의 관리자
      */
     private CharacterCreationJob getReportableJob(Long mbrSn, boolean admin, Long charCrtJobSn) {
         CharacterCreationJob job = pixelCharacterMapper.selectJob(charCrtJobSn);
@@ -235,27 +231,18 @@ public class CharacterCreationService {
         return job;
     }
 
-    /**
-     * 관리자 검사
-     */
     private void checkAdmin(boolean admin) {
         if (!admin) {
             throw new CustomException(ErrorCode.FORBIDDEN);
         }
     }
 
-    /**
-     * 상태 이력 등록
-     */
     private void insertHistory(Long charCrtJobSn, CharacterJobStatus before, CharacterJobStatus after, String reason) {
         CharacterJobStatusHistory history = CharacterJobStatusHistory.of(charCrtJobSn, null, before, after);
         history.setChgRsn(reason);
         pixelCharacterMapper.insertJobStatusHistory(history);
     }
 
-    /**
-     * 실패 사유 길이 제한
-     */
     private String truncate(String reason) {
         String value = reason == null || reason.isBlank() ? "알 수 없는 오류" : reason;
         return value.length() > FAIL_RSN_MAX ? value.substring(0, FAIL_RSN_MAX) : value;

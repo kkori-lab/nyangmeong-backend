@@ -13,7 +13,6 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [관리자 검사결과지 분석 현황 컨트롤러]
- * - SCR-ADM-082 (FN-ADM-082-03)
  * - Python 이 통지한 PDF 분석 호출(SYSC0025) 기준 건수와 실패 목록
  */
 @RestController

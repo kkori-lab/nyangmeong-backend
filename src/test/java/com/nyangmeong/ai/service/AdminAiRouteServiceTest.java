@@ -31,7 +31,7 @@ import com.nyangmeong.global.log.AdminTaskLogService;
 import com.nyangmeong.global.log.AdminTaskType;
 
 /**
- * [검사 - 관리자 라우팅 매핑표 조회·등록·수정·삭제·우선순위]
+ * [검사 - 관리자 라우팅 매핑표 조회/등록/수정/삭제/우선순위]
  */
 class AdminAiRouteServiceTest {
 

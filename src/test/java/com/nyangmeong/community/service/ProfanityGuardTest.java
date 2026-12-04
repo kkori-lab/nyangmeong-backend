@@ -31,7 +31,7 @@ import com.nyangmeong.global.validation.ProfanityFilter;
 import com.nyangmeong.global.validation.ProfanityMapper;
 
 /**
- * [검사 - 댓글·채팅 텍스트에 금칙어가 있으면 저장하지 않는다]
+ * [검사 - 댓글/채팅 텍스트에 금칙어가 있으면 저장 안 함]
  */
 class ProfanityGuardTest {
 

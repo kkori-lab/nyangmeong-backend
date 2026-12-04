@@ -9,7 +9,7 @@ import com.nyangmeong.global.error.ErrorCode;
 /**
  * [외부 API 구분]
  * - SYSG05 (EXTL_API_CALL_LOG.EXTL_API_SE_CD)
- * - 기능명세서 FN-ADM-112-01 의 7종. 장소 공공데이터(SYSC0019)는 화면 대상이 아니라 제외
+ * - 화면에 나오는 7종, 장소 공공데이터(SYSC0019)는 제외
  */
 public enum ExternalApiType {
     AI_CHAT("SYSC0015", "AI 대화", true),

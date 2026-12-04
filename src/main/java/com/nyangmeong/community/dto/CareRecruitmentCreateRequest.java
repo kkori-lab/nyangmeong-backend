@@ -19,9 +19,9 @@ import jakarta.validation.constraints.Size;
 
 /**
  * [펫돌봄 모집 등록 요청]
- * - multipart/form-data, 이미지 최대 10장 (FN-CMU-004-06~11·13)
- * - 돌봄 지역은 받지 않고 장소 좌표로 서버가 계산한다
- * - 일정 협의 가능이 아니면 prtcBgngDt·prtcEndDt 필수
+ * - multipart/form-data, 이미지 최대 10장
+ * - 돌봄 지역은 안 받고 장소 좌표로 계산
+ * - 일정 협의 가능이 아니면 prtcBgngDt/prtcEndDt 필수
  */
 public record CareRecruitmentCreateRequest(
         @NotEmpty @Size(max = 2) List<@Valid CareRecruitmentPetRequestItem> pets,

@@ -31,8 +31,8 @@ public class TokenCookies {
     private boolean secure;
 
     /**
-     * Access 쿠키는 Refresh 수명만큼 남긴다
-     * - 토큰보다 먼저 사라지면 401 UNAUTHORIZED 가 되어 재발급 신호(TOKEN_EXPIRED)를 못 보낸다
+     * Access 쿠키는 Refresh 수명만큼 남김
+     * - 토큰보다 먼저 사라지면 401 UNAUTHORIZED가 되어 재발급 신호(TOKEN_EXPIRED)를 못 보냄
      * - 토큰 자체 만료는 access-token-expiry-ms 그대로
      */
     public ResponseCookie accessToken(String token) {

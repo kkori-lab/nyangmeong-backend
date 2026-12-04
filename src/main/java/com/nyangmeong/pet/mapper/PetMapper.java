@@ -16,7 +16,7 @@ import com.nyangmeong.pet.dto.PetSummary;
 
 /**
  * [반려동물 Mapper]
- * - PET·BRUP_REL 조회·저장·삭제 (반려동물 관리), BRUP_LINK_STTS_HSTRY 저장 (연동 해제·초대 수락)
+ * - PET/BRUP_REL 조회/저장/삭제, BRUP_LINK_STTS_HSTRY 저장
  */
 @Mapper
 public interface PetMapper {
@@ -93,12 +93,12 @@ public interface PetMapper {
     int countPrimaryPets(@Param("mbrSn") Long mbrSn, @Param("primaryRoleCd") String primaryRoleCd);
 
     /**
-     * 회원이 함께하는 반려동물 수 (주양육 + 공동양육, 삭제된 반려동물·해제된 연동 제외)
+     * 회원이 함께하는 반려동물 수 (주양육 + 공동양육, 삭제된 반려동물/해제된 연동 제외)
      */
     int countLinkedPets(@Param("mbrSn") Long mbrSn);
 
     /**
-     * 반려동물 한도 검사 전 회원 행 잠금 : 같은 회원의 동시 등록·수락을 줄 세운다
+     * 반려동물 한도 검사 전 회원 행 잠금, 동시 등록/수락 한도 초과 방지
      */
     Long lockMemberForPetLimit(@Param("mbrSn") Long mbrSn);
 
@@ -161,7 +161,7 @@ public interface PetMapper {
     int insertLinkHistory(BrupLinkSttsHstry history);
 
     /**
-     * 관리자 대시보드 종·품종 분포 조회 (많은 순 상위 limit)
+     * 관리자 대시보드 종/품종 분포 조회 (많은 순 상위 limit)
      */
     List<AdminPetDistributionSummary> selectDistribution(@Param("drctInptVrtyNm") String drctInptVrtyNm,
             @Param("limit") int limit);

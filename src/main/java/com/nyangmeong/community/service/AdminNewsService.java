@@ -37,8 +37,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [관리자 펫뉴스 서비스]
- * - SCR-ADM-050 뉴스 목록, 관리자 뉴스 등록·수정, 수집 기사 숨김·카테고리 변경, 분류 키워드 등록·삭제
- * - 뉴스 수집 실행(FN-ADM-050-07)은 배치 SYSC0028 수동 실행
+ * - 뉴스 수집 실행은 배치 SYSC0028 수동 실행
  */
 @Service
 @RequiredArgsConstructor
@@ -66,7 +65,7 @@ public class AdminNewsService {
     }
 
     /**
-     * 관리자 뉴스 목록 (FN-ADM-050-01, 숨긴 기사 포함 등록 최신순)
+     * 관리자 뉴스 목록 (숨긴 기사 포함, 등록 최신순)
      */
     @Transactional(readOnly = true)
     public PageResponse<AdminNewsSummary> search(AdminNewsSearchCond cond, PageQuery pq) {
@@ -84,7 +83,7 @@ public class AdminNewsService {
     }
 
     /**
-     * 관리자 뉴스 등록 (FN-ADM-050-02) : 출처 관리자 등록, 발행일시 지금, 원문 경로 없음
+     * 관리자 뉴스 등록 (출처 관리자 등록, 발행일시 지금, 원문 경로 없음)
      */
     @Transactional
     public AdminNewsCreateResponse create(Long actorSn, AdminNewsCreateRequest req) {
@@ -104,8 +103,8 @@ public class AdminNewsService {
     }
 
     /**
-     * 뉴스 수정 : 보낸 칸만 (FN-ADM-050-02·03)
-     * - 제목·요약·썸네일은 관리자 등록 기사만, 카테고리·사용 여부는 모든 기사
+     * 뉴스 수정 (보낸 칸만)
+     * - 제목/요약/썸네일은 관리자 등록 기사만, 카테고리/사용 여부는 모든 기사
      */
     @Transactional
     public void update(Long actorSn, Long newsSn, AdminNewsUpdateRequest req) {
@@ -142,7 +141,7 @@ public class AdminNewsService {
     }
 
     /**
-     * 관리자 뉴스 썸네일 업로드 (FN-ADM-050-02, 공개 파일)
+     * 관리자 뉴스 썸네일 업로드 (공개 파일)
      */
     @Transactional
     public AdminNewsImageResponse uploadImage(Long actorSn, MultipartFile image) {
@@ -153,7 +152,7 @@ public class AdminNewsService {
     }
 
     /**
-     * 분류 키워드 목록 (FN-ADM-050-05, 정렬순)
+     * 분류 키워드 목록 (정렬순)
      */
     @Transactional(readOnly = true)
     public List<AdminNewsKeywordResponse> getKeywords() {
@@ -161,8 +160,8 @@ public class AdminNewsService {
     }
 
     /**
-     * 분류 키워드 등록 (FN-ADM-050-05)
-     * - 정렬 순서는 그 카테고리 기존 행과 같게 해 카테고리 우선순위를 유지한다
+     * 분류 키워드 등록
+     * - 정렬 순서는 그 카테고리 기존 행과 같게 해 카테고리 우선순위 유지
      */
     @Transactional
     public AdminNewsKeywordCreateResponse createKeyword(Long actorSn, AdminNewsKeywordCreateRequest req) {
@@ -187,7 +186,7 @@ public class AdminNewsService {
     }
 
     /**
-     * 분류 키워드 삭제 (FN-ADM-050-05, DEL_YN = 'Y')
+     * 분류 키워드 삭제
      */
     @Transactional
     public void deleteKeyword(Long actorSn, Long kwrdDictSn) {

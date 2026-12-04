@@ -64,7 +64,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         AuthMember member = authMemberMapper.selectForSession(claims.mbrSn(), claims.sid());
         if (member == null) {
-            /** 회원 행 없음 또는 폐기·만료된 세션 */
+            /** 회원 행 없음 또는 폐기/만료된 세션 */
             request.setAttribute(AUTH_ERROR_CODE, ErrorCode.UNAUTHORIZED);
             chain.doFilter(request, response);
             return;

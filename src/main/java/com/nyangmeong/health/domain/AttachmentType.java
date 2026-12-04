@@ -5,7 +5,7 @@ import java.util.Optional;
 
 /**
  * [첨부 유형 코드]
- * - HLTG20 (CKUP_RCD_ATCH.ATCH_TYPE_CD) : 영상 사진은 영상 종류·촬영 부위 필수
+ * - HLTG20, 영상 사진은 영상 종류/촬영 부위 필수
  */
 public enum AttachmentType {
     INSPECTION_RESULT("HLTC0061"),

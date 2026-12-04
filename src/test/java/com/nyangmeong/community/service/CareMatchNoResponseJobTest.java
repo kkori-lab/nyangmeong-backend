@@ -16,7 +16,7 @@ import com.nyangmeong.global.setting.SystemSettingService;
 
 /**
  * [검사 - 펫돌봄 매칭 무응답 종료 배치]
- * - 수락 대기·확인 대기를 차례로 처리하고 처리 건수를 돌려주는지, 한 건 실패가 나머지를 막지 않는지
+ * - 수락 대기, 확인 대기를 차례로 종료하고 건수 반환, 한 건 실패해도 나머지 진행
  */
 class CareMatchNoResponseJobTest {
 

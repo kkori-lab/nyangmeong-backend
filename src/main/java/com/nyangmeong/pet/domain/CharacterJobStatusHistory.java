@@ -6,7 +6,7 @@ import lombok.Data;
 
 /**
  * [캐릭터 생성 작업 상태 이력 VO]
- * - CHAR_CRT_JOB_STTS_HSTRY 1:1, 백그라운드 처리는 MBR_SN 없음
+ * - CHAR_CRT_JOB_STTS_HSTRY 1:1, 백그라운드 작업은 MBR_SN 없음
  */
 @Data
 public class CharacterJobStatusHistory {
@@ -19,7 +19,7 @@ public class CharacterJobStatusHistory {
     private LocalDateTime regDt;
 
     /**
-     * 상태 이력 생성 : 처음 등록이면 before 는 null
+     * 상태 이력 생성, 처음 등록이면 before는 null
      */
     public static CharacterJobStatusHistory of(Long charCrtJobSn, Long mbrSn, CharacterJobStatus before,
             CharacterJobStatus after) {

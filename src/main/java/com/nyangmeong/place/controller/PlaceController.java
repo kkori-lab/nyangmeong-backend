@@ -23,7 +23,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [장소 컨트롤러]
- * - SCR-HOS-001·PLC-001~004 장소 검색, 커뮤니티 지도 선택도 같은 API
+ * - 커뮤니티 지도 선택도 같은 API
  */
 @RestController
 @RequiredArgsConstructor

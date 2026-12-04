@@ -16,8 +16,8 @@ import jakarta.validation.constraints.Size;
 
 /**
  * [관찰 회차 수정 요청]
- * - multipart/form-data : 보낸 항목만 수정, 사진을 보내면 교체 (FN-HLT-002-19)
- * - 크기·변화·메모를 비우려면 그 필드 이름을 clearFields로 보냄(빈 칸은 "안 보냄"과 구분되지 않음)
+ * - multipart/form-data, 보낸 항목만 수정, 사진을 보내면 교체
+ * - 크기/변화/메모를 비우려면 그 필드 이름을 clearFields로 보냄(빈 칸은 "안 보냄"과 구분되지 않음)
  */
 public record ObservationCycleUpdateRequest(
         MultipartFile file,

@@ -49,7 +49,7 @@ public enum FileExtension {
 
     /**
      * 파일 내용의 형식 일치 여부
-     * - 첫 바이트(파일 시그니처) 기준 : 확장자만 바꾼 파일 차단 (REQ-NFR-003)
+     * - 첫 바이트(파일 시그니처)로 확장자만 바꾼 파일 차단
      */
     public boolean matchesContent(byte[] content) {
         return switch (this) {

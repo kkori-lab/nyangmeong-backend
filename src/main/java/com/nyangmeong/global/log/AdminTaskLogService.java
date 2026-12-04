@@ -21,10 +21,10 @@ import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 
 /**
- * [관리자 작업 로그 기록·조회]
- * - 관리자 작업과 같은 트랜잭션에서 남김 -> 작업이 롤백되면 로그도 없음
+ * [관리자 작업 로그 기록/조회]
+ * - 관리자 작업과 같은 트랜잭션에서 남겨서 작업이 롤백되면 로그도 없음
  * - 전후 값을 아는 service가 직접 호출 (AOP 대신 명시 호출)
- * - 관리자는 고치거나 지울 수 없고, 보관 일수가 지난 로그는 감사 로그 정리 배치(AuditLogPurgeJob)가 지운다 (FN-ADM-114-04)
+ * - 관리자는 수정/삭제 불가, 보관 일수가 지난 로그는 AuditLogPurgeJob이 지움
  */
 @Service
 @RequiredArgsConstructor
@@ -32,7 +32,7 @@ public class AdminTaskLogService {
 
     private static final int SUMMARY_MAX_LENGTH = 500;
     private static final int IP_MAX_LENGTH = 45;
-    /** 감사 로그 보관 일수 (FN-ADM-114-04, 사람 2026-11-26 : 영구 보관에서 30일로). 운영 설정 아닌 코드 상수 */
+    /** 감사 로그 보관 일수, 운영 설정이 아니라 코드 상수 (FN-ADM-114-04) */
     static final int KEEP_DAYS = 30;
     private static final ZoneId ZONE = ZoneId.of("Asia/Seoul");
 
@@ -106,7 +106,7 @@ public class AdminTaskLogService {
     }
 
     /**
-     * 삭제 기준 시각 : 오늘(KST)에서 보관 일수를 뺀 날의 00:00. 이 시각보다 앞선 로그를 지운다
+     * 삭제 기준 시각 : 오늘(KST)에서 보관 일수를 뺀 날의 00:00. 이 시각보다 앞선 로그를 지움
      */
     static LocalDateTime cutoff(LocalDate today) {
         return today.minusDays(KEEP_DAYS).atStartOfDay();

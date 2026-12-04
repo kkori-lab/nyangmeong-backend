@@ -38,7 +38,7 @@ import com.nyangmeong.health.service.ObservationService;
 
 /**
  * [검사 - 건강 도메인 AI 쓰기 도구]
- * - 일정 수정·케어 항목 수정·케어 완료·건강 일지·관찰 회차가 CARD로 칸·규칙과 함께 실리는지
+ * - 일정 수정/케어 항목 수정/케어 완료/건강 일지/관찰 회차가 CARD로 칸/규칙과 함께 실리는지
  */
 @WebMvcTest(controllers = {AiToolCatalogController.class, CareScheduleController.class, CareItemController.class,
         DailyHealthRecordController.class, ObservationController.class})

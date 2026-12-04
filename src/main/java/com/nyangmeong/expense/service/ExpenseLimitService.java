@@ -12,9 +12,9 @@ import com.nyangmeong.global.error.ErrorCode;
 import lombok.RequiredArgsConstructor;
 
 /**
- * [월 지출 한도 (FN-MYP-030-13)]
+ * [월 지출 한도]
  * - 계정 전체 한도 하나
- * - 처음 저장하면 한도 알림 수신을 켜고, 이후 저장은 수신 설정을 그대로 둠(끄기는 SCR-COM-008)
+ * - 처음 저장하면 한도 알림 수신을 켜고, 이후 저장은 수신 설정을 그대로 둠
  */
 @Service
 @RequiredArgsConstructor

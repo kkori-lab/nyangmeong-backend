@@ -10,7 +10,7 @@ import lombok.Setter;
  * [메일 발송 설정]
  * - app.mail.client : log(보내지 않고 로그만, 기본), smtp(실제 발송, spring.mail.* 계정 필요)
  * - app.mail.from : 보낸 사람 주소(smtp 일 때 필수), app.mail.from-name : 표시 이름
- * - 서버·계정·시간 제한은 Spring 표준 spring.mail.* 을 쓴다
+ * - 서버/계정/시간 제한은 Spring 표준 spring.mail.*을 씀
  */
 @Getter
 @Setter

@@ -6,7 +6,7 @@ import com.nyangmeong.support.domain.Faq;
 
 /**
  * [관리자 FAQ 상세 응답]
- * - GET·PATCH /api/admin/faqs/{faqSn}, POST /api/admin/faqs (FN-ADM-041-02·03)
+ * - GET/PATCH /api/admin/faqs/{faqSn}, POST /api/admin/faqs
  */
 public record AdminFaqResponse(
         Long faqSn,

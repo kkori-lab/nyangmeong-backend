@@ -25,7 +25,7 @@
          ORDER BY R.BRUP_REL_SN
     </select>
 
-    <!-- 연동 해제·삭제된 반려동물 행 포함 : 양육 중 반려동물 선별은 서비스 -->
+    <!-- 연동 해제/삭제된 반려동물 행도 포함, 양육 중인지는 서비스에서 거름 -->
     <select id="selectList" resultMap="petMainShrtcResultMap">
         /* 메인 바로가기 행 조회 */
         SELECT PET_MAIN_SHRTC_SN
@@ -49,3 +49,4 @@
     </insert>
 
 </mapper>
+

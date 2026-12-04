@@ -55,14 +55,9 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [회원 컨트롤러]
- * - 가입(POST /api/members)·휴대전화번호/닉네임 중복확인·닉네임 설정(PATCH /api/members/me/nickname)
- * - 탈퇴 회원 기존 정보 복구 안내·실행(POST /api/members/recovery-info·recovery), 복구 확인 권한 토큰이 본인확인이다
- * - 위는 모두 로그인 없이 열려 있고, 닉네임 설정과 닉네임 중복확인의 본인은 로그인 회원 또는 가입 직후 쿠키(ncnm_setup)로 가린다
- * - 회원정보 수정 조회·저장(GET·PATCH /api/members/me, SCR-MYP-040)은 로그인 회원만
- * - 현재 비밀번호 확인·변경(POST /api/members/me/password-verification, PATCH /api/members/me/password)도 로그인 회원만
- * - 회원탈퇴(POST /api/members/me/withdraw)도 로그인 회원만, 성공하면 요청한 기기의 쿠키도 지운다
- * - SNS 계정 연동(POST /api/members/me/sns-links)도 로그인 회원만
- * - 서비스 튜토리얼 봤음 조회·저장(GET·PUT /api/members/me/tutorial, SCR-MAN-001)도 로그인 회원만
+ * - 가입, 중복확인, 닉네임 설정, 복구는 로그인 없이 열림 (복구는 확인 권한 토큰이 본인확인)
+ * - 닉네임 설정/중복확인의 본인은 로그인 회원 또는 가입 직후 쿠키(ncnm_setup)
+ * - 나머지는 로그인 회원만, 탈퇴 성공 시 요청한 기기의 쿠키도 삭제
  */
 @RestController
 @RequiredArgsConstructor
@@ -140,7 +135,7 @@ public class MemberController {
     }
 
     /**
-     * 변경하면 모든 기기의 세션이 끊기므로, 요청한 기기에만 새 세션을 다시 준다
+     * 모든 기기 세션이 끊기므로 요청한 기기에만 새 세션 발급
      */
     @Operation(summary = "비밀번호 변경(로그인 상태)")
     @PatchMapping("/me/password")
@@ -194,14 +189,14 @@ public class MemberController {
             throw new CustomException(ErrorCode.UNAUTHORIZED);
         }
         MemberResponse response = memberService.updateNickname(mbrSn, req);
-        /** 다 쓴 가입 쿠키는 지운다 : 남겨 두면 30분 안에 마이페이지 닉네임 수정이 이 회원에게 적용된다 */
+        /** 다 쓴 가입 쿠키는 삭제, 남기면 30분간 닉네임 수정이 이 회원에게 적용됨 */
         return ResponseEntity.ok().header(HttpHeaders.SET_COOKIE, nicknameSetupTokenManager.delete().toString())
                 .body(ApiResponse.success(response));
     }
 
     /**
-     * 닉네임을 바꿀 회원 : 가입 직후 쿠키가 먼저, 없으면 로그인 회원
-     * - 다른 계정으로 로그인한 브라우저에서 가입해도 새 회원의 닉네임이 저장되어야 한다
+     * 닉네임을 바꿀 회원, 가입 직후 쿠키가 우선
+     * - 다른 계정으로 로그인한 브라우저에서 가입해도 새 회원 닉네임이 저장돼야 함
      */
     private Long nicknameTargetMbrSn(LoginMember me, HttpServletRequest request) {
         Long setupMbrSn = nicknameSetupTokenManager.resolve(request);

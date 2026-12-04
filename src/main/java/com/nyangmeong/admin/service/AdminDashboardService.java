@@ -19,7 +19,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [관리자 대시보드 서비스]
- * - SCR-ADM-001 (FN-ADM-001-02·03) : 각 도메인 service의 건수를 합침
+ * - 각 도메인 service의 건수를 합침
  * - 처리 대기 건수는 각 목록 화면과 같은 조건
  */
 @Service
@@ -39,7 +39,7 @@ public class AdminDashboardService {
     private final AdminBatchService adminBatchService;
 
     /**
-     * 운영 현황·처리 대기 조회
+     * 운영 현황/처리 대기 조회
      */
     @Transactional(readOnly = true)
     public AdminDashboardResponse get() {

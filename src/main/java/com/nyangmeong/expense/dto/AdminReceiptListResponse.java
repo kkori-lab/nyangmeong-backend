@@ -6,7 +6,7 @@ import com.nyangmeong.global.response.PageResponse;
 
 /**
  * [관리자 영수증 OCR 현황 응답]
- * - 건수 묶음과 목록 쪽 : { summary, content, page, size, totalElements, totalPages, hasNext }
+ * - { summary, content, page, size, totalElements, totalPages, hasNext }
  */
 public record AdminReceiptListResponse(
         AdminReceiptSummary summary,

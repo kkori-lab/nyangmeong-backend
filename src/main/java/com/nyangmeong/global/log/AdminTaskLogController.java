@@ -17,8 +17,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [관리자 감사 로그 컨트롤러]
- * - SCR-ADM-114 (FN-ADM-114-01·02·04)
- * - 조회만 제공 : 수정·삭제 API 없음
+ * - 조회만 제공 : 수정/삭제 API 없음
  */
 @RestController
 @RequiredArgsConstructor

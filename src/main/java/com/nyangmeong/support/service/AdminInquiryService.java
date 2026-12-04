@@ -36,9 +36,9 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [관리자 1:1 문의 서비스]
- * - SCR-ADM-042 (FN-ADM-042-01~08), 답변 등록은 InquiryService.answer() 재사용
- * - 회원이 삭제한 문의 : 조회만, 첨부는 함께 삭제되어 빈 목록
- * - 캐릭터 오류 처리 : 결과 기록 뒤 pet 의 finishErrorCheck, 회원 알림은 pet 이 발행
+ * - 답변 등록은 InquiryService.answer() 재사용
+ * - 회원이 삭제한 문의는 조회만, 첨부도 같이 삭제되어 빈 목록
+ * - 캐릭터 오류는 결과 기록 뒤 pet의 finishErrorCheck 호출, 회원 알림은 pet이 발행
  */
 @Service
 @RequiredArgsConstructor
@@ -63,7 +63,7 @@ public class AdminInquiryService {
     }
 
     /**
-     * 관리자 문의 목록 조회
+     * 관리자 문의 목록
      */
     @Transactional(readOnly = true)
     public PageResponse<AdminInquirySummary> search(AdminInquirySearchCond cond, PageQuery pq) {
@@ -94,7 +94,7 @@ public class AdminInquiryService {
     }
 
     /**
-     * 관리자 문의 상세 조회
+     * 관리자 문의 상세
      */
     @Transactional(readOnly = true)
     public AdminInquiryResponse get(Long otoInqrySn) {
@@ -102,7 +102,7 @@ public class AdminInquiryService {
     }
 
     /**
-     * 관리자 문의 첨부 이미지 조회
+     * 관리자 문의 첨부 이미지
      */
     @Transactional(readOnly = true)
     public StoredFile getImage(Long otoInqrySn, Long atchFileSn) {
@@ -181,7 +181,7 @@ public class AdminInquiryService {
     }
 
     /**
-     * 다시 처리 가능 검사 : 무료 재생성으로 처리했고 그 재생성이 실패로 끝났을 때만
+     * 다시 처리 가능 검사, 무료 재생성으로 처리했고 그 재생성이 실패로 끝났을 때만 허용
      */
     private void checkRetryable(Inquiry before) {
         CharacterRegenJobSummary regen = CharacterErrorResult.REGENERATE.is(before.getCharErrPrcsRsltCd())
@@ -219,7 +219,7 @@ public class AdminInquiryService {
     }
 
     /**
-     * 응답 변환 (코드 이름·닉네임·첨부·이력 포함)
+     * 응답 변환 (코드 이름/닉네임/첨부/이력 포함)
      */
     private AdminInquiryResponse toResponse(Inquiry inquiry) {
         Long otoInqrySn = inquiry.getOtoInqrySn();
@@ -245,7 +245,7 @@ public class AdminInquiryService {
     }
 
     /**
-     * 접수 시점 캐릭터 이미지 : 문의의 캐릭터 사진(CHAR_PHOTO_SN), 없으면 정렬 순서 0 첨부 (InquiryService.create)
+     * 접수 시점 캐릭터 이미지, 문의의 캐릭터 사진(CHAR_PHOTO_SN) 없으면 정렬 순서 0 첨부 (InquiryService.create)
      */
     private Long characterImage(Inquiry inquiry) {
         if (inquiry.getPixelCharSn() == null) {
@@ -279,3 +279,4 @@ public class AdminInquiryService {
                 inquiryMapper.countByStatus(sttsCd, InquiryType.PIXEL_CHARACTER.getCode()));
     }
 }
+

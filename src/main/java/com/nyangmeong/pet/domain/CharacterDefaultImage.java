@@ -4,8 +4,8 @@ import java.util.Arrays;
 
 /**
  * [종별 기본 캐릭터 이미지]
- * - PETG01 (PET.PET_SE_CD) -> classpath 이미지, 알 수 없는 종은 고양이
- * - 미생성·생성 실패·오류 확인 중일 때 표시 (FN-MYP-010-03·12·23)
+ * - PETG01 (PET.PET_SE_CD), classpath 이미지, 알 수 없는 종은 고양이
+ * - 미생성/생성 실패/오류 확인 중일 때 표시
  */
 public enum CharacterDefaultImage {
     DOG("PETC0001", "character/default-dog.png"),

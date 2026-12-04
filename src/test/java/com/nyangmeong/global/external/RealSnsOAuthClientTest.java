@@ -11,8 +11,8 @@ import tools.jackson.databind.json.JsonMapper;
 
 /**
  * [검사 - 실제 SNS 제공자 응답 해석]
- * - 제공자가 인증하지 않은 이메일은 받지 않은 것으로 본다
- * - 실패 로그 요약에는 오류 코드·설명만 들어가고 토큰은 들어가지 않는다
+ * - 제공자가 인증하지 않은 이메일은 받지 않은 것으로 봄
+ * - 실패 로그 요약에는 오류 코드/설명만 있고 토큰은 없음
  */
 class RealSnsOAuthClientTest {
 

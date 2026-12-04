@@ -20,8 +20,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [인증 컨트롤러]
- * - GET /api/auth/me
- * - POST /api/auth/refresh, POST /api/auth/logout : 토큰은 쿠키로만 오가고 data 없음
+ * - refresh/logout은 토큰이 쿠키로만 오가고 data 없음
  */
 @RestController
 @RequiredArgsConstructor

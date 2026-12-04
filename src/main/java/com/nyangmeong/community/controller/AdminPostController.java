@@ -25,7 +25,6 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [관리자 게시글 컨트롤러]
- * - SCR-ADM-020 (FN-ADM-020-01~05)
  */
 @RestController
 @RequiredArgsConstructor

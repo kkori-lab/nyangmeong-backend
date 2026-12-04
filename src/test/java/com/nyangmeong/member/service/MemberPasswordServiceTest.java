@@ -26,10 +26,10 @@ import com.nyangmeong.member.dto.PasswordVerifyRequest;
 import com.nyangmeong.member.mapper.MemberMapper;
 
 /**
- * [검사 - 로그인 회원의 비밀번호 확인·변경]
- * - 확인: 맞으면 통과, 틀리면 CURRENT_PASSWORD_MISMATCH, SNS 전용·비활성 회원 거절
- * - 변경: 성공하면 새 해시 저장과 모든 세션 폐기, 거절되면 저장도 폐기도 하지 않는다
- * - 해시는 실제 BCrypt 로 만들어 비교한다
+ * [검사 - 로그인 회원의 비밀번호 확인/변경]
+ * - 확인은 맞으면 통과, 틀리면 CURRENT_PASSWORD_MISMATCH, SNS 전용/비활성 회원은 거절
+ * - 변경은 성공하면 새 해시 저장과 모든 세션 폐기, 거절되면 둘 다 안 함
+ * - 해시는 실제 BCrypt로 비교
  */
 class MemberPasswordServiceTest {
 

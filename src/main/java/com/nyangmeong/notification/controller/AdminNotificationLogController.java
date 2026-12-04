@@ -17,7 +17,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [관리자 알림 발송 이력 컨트롤러]
- * - SCR-ADM-091 (FN-ADM-091-01) 조회만 : 재발송 API는 없다 (FN-ADM-091-02)
+ * - 조회만, 재발송 API 없음
  */
 @RestController
 @RequiredArgsConstructor

@@ -8,11 +8,11 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [파일 분류]
- * - 저장 경로의 폴더와 열람 범위를 정한다
+ * - 저장 경로의 폴더와 열람 범위를 정함
  * - 회원 파일 : {회원번호}/{도메인}/{용도}/
  * - 반려동물 파일 : {주양육자 회원번호}/{도메인}/{반려동물번호}/{용도}/
  * - 서비스 파일 : assets/{용도}/
- * - SHARED 는 로그인 회원 누구나 GET /api/files/{atchFileSn} 으로 연다. OWNER 는 각 도메인 API 가 소유 검사 후 준다
+ * - SHARED는 로그인 회원 누구나 GET /api/files/{atchFileSn}으로 열림, OWNER는 각 도메인 API가 소유 검사 후 줌
  */
 @Getter
 @RequiredArgsConstructor
@@ -28,7 +28,7 @@ public enum FileCategory {
     PET_CHARACTER("pet", "character", Scope.SHARED, Owner.PET, false),
     PET_WEAR("pet", "wear", Scope.SHARED, Owner.PET, false),
     PET_SHEET("pet", "sheet", Scope.OWNER, Owner.PET, false),
-    /** 캐릭터 생성 원본 사진 : 무료 재생성 입력 (FN-MYP-010-23) */
+    /** 캐릭터 생성 원본 사진 : 무료 재생성 입력 */
     PET_ORIGINAL("pet", "original", Scope.OWNER, Owner.PET, false),
     ASSET_ITEM(FileCategory.ASSET_DIR, "item", Scope.SHARED, Owner.SERVICE, false),
     ASSET_NOTICE(FileCategory.ASSET_DIR, "notice", Scope.SHARED, Owner.SERVICE, false),
@@ -61,7 +61,7 @@ public enum FileCategory {
     }
 
     /**
-     * 도메인·용도 폴더로 분류 찾기
+     * 도메인/용도 폴더로 분류 찾기
      */
     public static Optional<FileCategory> of(Owner owner, String domainDir, String purposeDir) {
         return Arrays.stream(values())

@@ -15,12 +15,12 @@ import org.junit.jupiter.api.Test;
 
 /**
  * [검사 - 펫돌봄 모집 SQL]
- * - DB 없이 Mapper XML 에서 만들어지는 SQL 에 필터 조건이 붙는지, 공개 조회에 상세 주소·좌표가 없는지만 확인
- * - 작성자·매칭 돌보미 닉네임이 파기 회원 표시 공통 조각(MemberDisplay)을 쓰는지, 관리자 매칭 조회는 원래 닉네임인지 확인
+ * - DB 없이 필터 조건이 붙는지, 공개 조회에 상세 주소/좌표가 없는지만 확인
+ * - 작성자/돌보미 닉네임이 MemberDisplay 조각을 쓰는지, 관리자 매칭 조회는 원래 닉네임인지
  */
 class CareRecruitmentMapperSqlTest {
 
-    /** 파기 회원(이메일 HMAC 이 PURGED 로 시작)은 「탈퇴한 회원」·사진 없음 : MemberDisplay.xml 이 만드는 SQL */
+    /** 파기 회원은 「탈퇴한 회원」, 사진 없음 (MemberDisplay.xml SQL) */
     private static final String PURGED_NCNM = "CASE WHEN M.MBR_STTS_CD = 'USRC0003' AND M.ACNT_EML_HMAC LIKE 'PURGED%' THEN '탈퇴한 회원' ELSE M.MBR_NCNM END";
     private static final String PURGED_PHOTO = "CASE WHEN M.MBR_STTS_CD = 'USRC0003' AND M.ACNT_EML_HMAC LIKE 'PURGED%' THEN NULL ELSE M.ATCH_FILE_SN END";
 
@@ -29,7 +29,7 @@ class CareRecruitmentMapperSqlTest {
     @BeforeAll
     static void loadMappers() throws Exception {
         configuration = new Configuration();
-        // 작성자 표시 공통 조각(MemberDisplay)을 먼저 불러와야 include 가 풀린다
+        /** MemberDisplay 조각을 먼저 불러와야 include가 풀림 */
         for (String name : new String[] { "global/MemberDisplay", "community/CareRecruitmentMapper",
                 "community/ChatRoomMapper" }) {
             String path = "mapper/" + name + ".xml";

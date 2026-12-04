@@ -35,9 +35,8 @@ import com.nyangmeong.pet.service.PetService;
 import lombok.RequiredArgsConstructor;
 
 /**
- * [가계부 조회 (SCR-MYP-030)]
- * - 월 통계·목록·합계·월 피커·필터 반려동물
- * - 지출은 회원별 : 내가 등록한 지출만
+ * [가계부 조회]
+ * - 지출은 회원별, 내가 등록한 지출만 조회
  */
 @Service
 @RequiredArgsConstructor
@@ -52,7 +51,7 @@ public class ExpenseQueryService {
     private final PetService petService;
 
     /**
-     * 월 통계 (FN-MYP-030-01·02·04·05·06·14)
+     * 월 통계
      */
     @Transactional(readOnly = true)
     public ExpenseStatisticsResponse getStatistics(Long mbrSn, String yearMonth) {
@@ -75,7 +74,7 @@ public class ExpenseQueryService {
     }
 
     /**
-     * 지출 목록 (FN-MYP-030-09·10·11·12·17·20)
+     * 지출 목록
      */
     @Transactional(readOnly = true)
     public PageResponse<ExpenseSummary> search(Long mbrSn, ExpenseSearchCond cond, PageQuery pq) {
@@ -87,7 +86,7 @@ public class ExpenseQueryService {
     }
 
     /**
-     * 조건별 건수·합계 (FN-MYP-030-09·18·19)
+     * 조건별 건수/합계
      */
     @Transactional(readOnly = true)
     public ExpenseTotalResponse getTotal(Long mbrSn, ExpenseSearchCond cond) {
@@ -97,7 +96,7 @@ public class ExpenseQueryService {
     }
 
     /**
-     * 지출이 있는 연월 (FN-MYP-030-16)
+     * 지출이 있는 연월
      * - 미래 달 제외
      */
     @Transactional(readOnly = true)
@@ -107,8 +106,8 @@ public class ExpenseQueryService {
     }
 
     /**
-     * 필터 반려동물 (FN-MYP-030-10)
-     * - 지금 연동된 반려동물 + 내 지출이 남은 반려동물, 반려동물 등록순
+     * 필터 반려동물
+     * - 지금 연동된 반려동물과 내 지출이 남은 반려동물, 등록순
      */
     @Transactional(readOnly = true)
     public List<ExpensePetOption> searchPets(Long mbrSn) {
@@ -134,8 +133,8 @@ public class ExpenseQueryService {
     }
 
     /**
-     * 검색 조건 검사·정리
-     * - petSn 과 공용은 함께 쓸 수 없음, 시작이 종료보다 뒤면 서로 바꿈 (FN-MYP-030-17)
+     * 검색 조건 검사/정리
+     * - petSn과 공용은 함께 쓸 수 없음, 시작이 종료보다 뒤면 서로 바꿈
      */
     static ExpenseSearchCond normalize(ExpenseSearchCond cond) {
         ExpenseSearchCond normalized = new ExpenseSearchCond();
@@ -167,7 +166,7 @@ public class ExpenseQueryService {
     }
 
     /**
-     * 통계 연월 : yyyy-MM, 미래 달은 400
+     * 통계 연월 yyyy-MM, 미래 달은 거절
      */
     private static YearMonth parseMonth(String yearMonth) {
         if (yearMonth == null) {
@@ -186,10 +185,11 @@ public class ExpenseQueryService {
     }
 
     /**
-     * 관리자 대시보드 카테고리별 지출 건수 조회 (지출일자 양끝 포함)
+     * 관리자 대시보드 카테고리별 지출 건수 (지출일자 양끝 포함)
      */
     @Transactional(readOnly = true)
     public List<AdminExpenseCategoryCountSummary> getCategoryCounts(LocalDate fromYmd, LocalDate toYmd) {
         return expenseMapper.selectCategoryCounts(EXPENSE_CATEGORY_GROUP_CD, fromYmd, toYmd);
     }
 }
+

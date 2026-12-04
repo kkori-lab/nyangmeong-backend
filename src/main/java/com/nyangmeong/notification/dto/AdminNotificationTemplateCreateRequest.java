@@ -6,7 +6,7 @@ import jakarta.validation.constraints.Size;
 
 /**
  * [관리자 알림 템플릿 등록 요청]
- * - FN-ADM-090-02 : notiTtl이 비면 기본 제목
+ * - notiTtl이 비면 기본 제목
  */
 public record AdminNotificationTemplateCreateRequest(
         @NotBlank String notiTypeCd,

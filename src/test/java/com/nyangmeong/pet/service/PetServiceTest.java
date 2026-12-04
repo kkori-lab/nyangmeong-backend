@@ -778,7 +778,7 @@ class PetServiceTest {
         assertThat(mine.getMbrSn()).isEqualTo(MBR);
         assertThat(mine.getLinkChgTypeCd()).isEqualTo("PETC0036");
         verify(mapper).updateBrupRelUnlink(12L, "1");
-        /** 공동양육자 쪽 해제는 주양육자에게 알리지 않는다. 알림은 삭제된 반려동물 2마리의 공동양육자 몫뿐이다 */
+        /** 공동양육자 쪽 해제는 주양육자에게 알림 안 보냄, 알림은 삭제된 2마리의 공동양육자에게만 보냄 */
         ArgumentCaptor<NotificationEvent> event = ArgumentCaptor.forClass(NotificationEvent.class);
         verify(events, times(2)).publish(event.capture());
         assertThat(event.getAllValues()).extracting(NotificationEvent::mbrSn).containsOnly(7L);
@@ -1208,3 +1208,4 @@ class PetServiceTest {
         });
     }
 }
+

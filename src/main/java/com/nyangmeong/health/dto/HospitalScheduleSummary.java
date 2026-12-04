@@ -6,7 +6,7 @@ import lombok.Data;
 
 /**
  * [병원 일정 알림 대상 행]
- * - 케어 일정 사전 알림 배치용 (FN-AIM-006-02) : 삭제된 일정·반려동물 제외
+ * - 케어 일정 사전 알림 배치용, 삭제된 일정/반려동물 제외
  */
 @Data
 public class HospitalScheduleSummary {

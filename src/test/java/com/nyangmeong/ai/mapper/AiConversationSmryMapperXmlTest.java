@@ -13,7 +13,7 @@ import org.w3c.dom.NodeList;
 
 /**
  * [검사 - AI 대화 요약 SQL과 테이블 정의]
- * - DB에 붙지 않고 SQL 문장과 기준 DDL만 확인 (docs/convention/test.md)
+ * - DB 없이 SQL 문장과 기준 DDL만 확인
  */
 class AiConversationSmryMapperXmlTest {
 

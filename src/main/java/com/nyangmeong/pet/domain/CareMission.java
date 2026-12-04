@@ -5,9 +5,9 @@ import java.util.Optional;
 
 /**
  * [케어미션]
- * - CARE_MSN 행을 MSN_NM(UK)으로 찾음 : 이름을 바꾸면 db/ 기준 데이터 파일(insert_base_data)과 같이 바꿈
- * - 케어리스트 미션은 건강기록 기본 항목(FN-HLT-003-12)만, 사용자 추가·처방약·반복 예방 항목은 미션 아님
- * - 등급·배점은 DB 컬럼이 아니라 여기에 둠 (※신규 정책) : 쉬움 5P·보통 10P·어려움 15P, CARE_MSN.CMPN_PNT는 배점에 쓰지 않음
+ * - CARE_MSN 행을 MSN_NM으로 찾음, 이름을 바꾸면 insert_base_data도 같이 바꿈
+ * - 케어리스트 미션은 건강기록 기본 항목만, 사용자 추가/처방약/반복 예방은 제외
+ * - 등급/배점은 DB가 아니라 여기에 둠 (※신규 정책), CARE_MSN.CMPN_PNT는 배점에 안 씀
  */
 public enum CareMission {
     TOILET_CLEANING("화장실 청소하기", CareMissionPool.DAILY, Condition.ALWAYS, Grade.EASY, true),
@@ -46,7 +46,7 @@ public enum CareMission {
     }
 
     /**
-     * [등급] : 고정 배점과, 조합을 못 만드는 날 비율 배분에 쓰는 가중치
+     * [등급] 고정 배점, 조합을 못 만드는 날 비율 배분용 가중치
      */
     public enum Grade {
         EASY(5, 1), NORMAL(10, 2), HARD(15, 3);
@@ -95,7 +95,7 @@ public enum CareMission {
     }
 
     /**
-     * 케어리스트 기본 항목 미션 여부 : 보이는 항목·예정일로 출제 후보를 가림
+     * 케어리스트 기본 항목 미션 여부
      */
     public boolean isCareList() {
         return careList;

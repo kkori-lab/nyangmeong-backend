@@ -33,7 +33,6 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [일상 건강기록 컨트롤러]
- * - SCR-HLT-002 일상 건강기록 목록·등록·일괄 등록·수정·삭제 (docs/api/health.md)
  */
 @RestController
 @RequiredArgsConstructor

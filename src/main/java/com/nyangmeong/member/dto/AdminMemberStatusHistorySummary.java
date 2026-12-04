@@ -6,7 +6,7 @@ import lombok.Data;
 
 /**
  * [관리자 회원 상세 상태 이력 한 줄]
- * - SCR-ADM-011, 배치 처리는 prcsMbrSn·prcsMbrNcnm 이 null
+ * - 배치가 바꾼 건은 prcsMbrSn/prcsMbrNcnm이 null
  */
 @Data
 public class AdminMemberStatusHistorySummary {

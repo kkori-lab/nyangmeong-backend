@@ -16,7 +16,7 @@ import jakarta.servlet.http.Cookie;
 
 /**
  * [검사 - 닉네임 설정 쿠키]
- * - 서명된 값만 회원번호로 인정 / 위조·만료·없음은 null / 쿠키 속성
+ * - 서명된 값만 회원번호로 인정, 위조/만료/없음은 null, 쿠키 속성
  */
 class NicknameSetupTokenManagerTest {
 

@@ -12,7 +12,7 @@ import org.w3c.dom.NodeList;
 
 /**
  * [검사 - 반려동물 권한 매퍼 XML 조건]
- * - DB에 붙지 않고 SQL 문장만 확인 (docs/convention/test.md)
+ * - DB에 붙지 않고 SQL 문장만 확인
  */
 class PetAuthMapperXmlTest {
 

@@ -26,7 +26,7 @@ import com.nyangmeong.global.file.StoredFile;
 import com.nyangmeong.global.response.PageQuery;
 
 /**
- * [검사 - 관리자 펫돌봄 거래 목록·매칭 상세]
+ * [검사 - 관리자 펫돌봄 거래 목록/매칭 상세]
  */
 class AdminCareMatchServiceTest {
 
