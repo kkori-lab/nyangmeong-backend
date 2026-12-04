@@ -89,7 +89,7 @@
     </resultMap>
 
     <select id="selectTopBookmarkedPlaces" resultMap="adminFavoritePlaceResultMap">
-        /* 관리자 대시보드 즐겨찾기 상위 장소 : 기간 무관, 사용 중인 즐겨찾기·장소만 */
+        /* 관리자 대시보드 즐겨찾기 상위 장소 : 기간 무관, 사용 중인 즐겨찾기·장소만 조회 */
         SELECT P.PLC_SN
              , P.PLC_CONM AS PLC_NM
              , COUNT(*)   AS CNT
@@ -106,3 +106,4 @@
     </select>
 
 </mapper>
+

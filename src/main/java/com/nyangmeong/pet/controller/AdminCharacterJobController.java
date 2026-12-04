@@ -16,7 +16,6 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [관리자 캐릭터 생성 현황 컨트롤러]
- * - SCR-ADM-082 처리 현황 캐릭터 생성 탭 (FN-ADM-082-02)
  */
 @RestController
 @RequiredArgsConstructor

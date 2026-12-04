@@ -25,7 +25,7 @@ import com.nyangmeong.community.dto.PostSummary;
 public interface PostMapper {
 
     /**
-     * 게시글 목록 조회 (게시판·키워드 없으면 전체, mineYn 이면 mbrSn 의 글만)
+     * 게시글 목록 조회 (게시판/키워드 없으면 전체, mineYn 이면 mbrSn 의 글만)
      */
     List<PostSummary> selectList(@Param("bbsCd") String bbsCd, @Param("keyword") String keyword,
             @Param("popularSort") boolean popularSort, @Param("pstSttsCd") String pstSttsCd,
@@ -149,7 +149,7 @@ public interface PostMapper {
             @Param("actorId") String actorId);
 
     /**
-     * 조회 이력 등록 (같은 회원·같은 날이면 0)
+     * 조회 이력 등록 (같은 회원/같은 날이면 0)
      */
     int insertViewIgnore(@Param("pstSn") Long pstSn, @Param("mbrSn") Long mbrSn);
 
@@ -179,12 +179,12 @@ public interface PostMapper {
     int updateRcmdtnCnt(@Param("pstSn") Long pstSn, @Param("delta") int delta);
 
     /**
-     * 관리자 게시글 목록 조회 (상태 무관)
+     * 관리자 게시글 목록 조회 (모든 상태)
      */
     List<AdminPostSummary> selectAdminList(@Param("cond") AdminPostSearchCond cond, @Param("keyword") String keyword);
 
     /**
-     * 관리자 게시글 단건 조회 (상태 무관)
+     * 관리자 게시글 단건 조회 (모든 상태)
      */
     Post selectAdminPost(Long pstSn);
 

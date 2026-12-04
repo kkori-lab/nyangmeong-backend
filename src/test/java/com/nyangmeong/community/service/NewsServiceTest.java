@@ -36,7 +36,7 @@ import com.nyangmeong.global.external.NewsPreview;
 import com.nyangmeong.global.response.PageQuery;
 
 /**
- * [검사 - 뉴스 목록·상세·수집]
+ * [검사 - 뉴스 목록/상세/수집]
  */
 class NewsServiceTest {
 

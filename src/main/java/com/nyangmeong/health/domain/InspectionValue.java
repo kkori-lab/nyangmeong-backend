@@ -7,7 +7,7 @@ import lombok.Data;
 
 /**
  * [검사 수치 VO]
- * - INSP_NVL 1:1 : 직접입력이 아니면 항목명은 빈 문자열
+ * - INSP_NVL 1:1, 직접입력이 아니면 항목명은 빈 문자열
  */
 @Data
 public class InspectionValue {

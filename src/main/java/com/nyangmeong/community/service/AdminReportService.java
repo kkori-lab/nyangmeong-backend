@@ -44,9 +44,8 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [관리자 신고 서비스]
- * - SCR-ADM-030 목록·상세·처리 완료·반려·자동 블라인드 복구
- * - 처리 완료·복구 : 같은 대상의 접수 신고 전체, 반려 : 신고 1건
- * - 채팅 상대 신고 : 같은 대상은 같은 회원, 조치는 유지·정지만 (블라인드 400), 자동 블라인드 복구 대상 아님
+ * - 처리 완료/복구는 같은 대상의 접수 신고 전체, 반려는 신고 1건
+ * - 채팅 상대 신고는 같은 대상이 같은 회원, 조치는 유지/정지만, 자동 블라인드 복구 대상 아님
  */
 @Service
 @RequiredArgsConstructor
@@ -136,7 +135,7 @@ public class AdminReportService {
         }
         Report report = getReceived(dclrSn);
         if (isMemberTarget(report) && ReportAction.BLIND.is(req.dclrActnCd())) {
-            /** 채팅 상대 신고는 숨길 글·댓글이 없음 */
+            /** 채팅 상대 신고는 숨길 글/댓글이 없음 */
             throw new CustomException(ErrorCode.INVALID_INPUT_VALUE);
         }
         int prcsCnt = process(actorSn, selectReceived(report), ReportStatus.COMPLETED, req.dclrActnCd(),
@@ -222,7 +221,7 @@ public class AdminReportService {
     }
 
     /**
-     * 신고 상태 변경·이력·신고자 알림
+     * 신고 상태 변경/이력/신고자 알림
      */
     private int process(Long actorSn, List<Report> reports, ReportStatus after, String dclrActnCd, String chgRsn,
             String notiCn) {

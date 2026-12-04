@@ -25,8 +25,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [관리자 라우팅 매핑표 서비스]
- * - SCR-ADM-080 (FN-ADM-080-01·02·03)
- * - 우선순위는 1부터 빈틈없이 : 등록·수정·삭제 때마다 삭제 안 된 행 전부를 잠그고 다시 매긴다
+ * - 우선순위는 1부터 빈틈없이, 등록/수정/삭제 때마다 삭제 안 된 행 전부를 잠그고 다시 매김
  * - 저장하면 다음 조회부터 반영 (캐시 없음)
  */
 @Service
@@ -41,7 +40,8 @@ public class AdminAiRouteService {
     private final AdminTaskLogService adminTaskLogService;
 
     /**
-     * 매핑표 조회 (FN-ADM-080-01) : 사용 안 함 포함, 우선순위 순. q는 공백을 빼고 지시어에서 찾는다
+     * 매핑표 조회, 사용 안 함 포함, 우선순위 순
+     * - q는 공백을 빼고 지시어에서 찾음
      */
     @Transactional(readOnly = true)
     public List<AdminAiRouteSummary> search(String q) {
@@ -51,7 +51,7 @@ public class AdminAiRouteService {
     }
 
     /**
-     * 매핑 등록 (FN-ADM-080-02·03) : prrtSeq 자리에 넣고 나머지를 민다. 없으면 맨 아래
+     * 매핑 등록, prrtSeq 자리에 넣고 나머지를 뒤로 밂, 없으면 맨 아래
      */
     @Transactional
     public AdminAiRouteCreateResponse create(Long actorSn, AdminAiRouteSaveRequest req) {
@@ -86,7 +86,7 @@ public class AdminAiRouteService {
     }
 
     /**
-     * 매핑 수정 (FN-ADM-080-02·03) : 보낸 칸만. prrtSeq를 보내면 그 자리로 옮긴다
+     * 매핑 수정, 보낸 칸만, prrtSeq를 보내면 그 자리로 옮김
      */
     @Transactional
     public AdminAiRouteSummary update(Long actorSn, Long aiRoutMpngSn, AdminAiRouteSaveRequest req) {
@@ -140,7 +140,7 @@ public class AdminAiRouteService {
     }
 
     /**
-     * 매핑 삭제 (FN-ADM-080-02, DEL_YN = 'Y') : 뒤 순위를 당긴다
+     * 매핑 삭제 (DEL_YN = 'Y'), 뒤 순위를 당김
      */
     @Transactional
     public void delete(Long actorSn, Long aiRoutMpngSn) {
@@ -166,7 +166,7 @@ public class AdminAiRouteService {
     }
 
     /**
-     * next 순서대로 1부터 매기고, 값이 바뀐 행만 고친다
+     * next 순서대로 1부터 매기고 값이 바뀐 행만 고침
      */
     private void applyOrder(List<AiRoutMpng> current, List<Long> next, String actorId) {
         Map<Long, Integer> seqBySn = new HashMap<>();
@@ -182,7 +182,7 @@ public class AdminAiRouteService {
     }
 
     /**
-     * 대상 화면명 필수, 이동 방식 AIMG09, 이동하는 행은 화면 ID·지시어 필수, 도메인명은 화면 ID에서
+     * 대상 화면명 필수, 이동 방식 AIMG09, 이동하는 행은 화면 ID/지시어 필수, 도메인명은 화면 ID에서
      */
     private void normalize(AiRoutMpng route) {
         String trgtScrnNm = route.getTrgtScrnNm() == null ? "" : route.getTrgtScrnNm().strip();

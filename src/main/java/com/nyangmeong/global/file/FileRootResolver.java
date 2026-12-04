@@ -7,12 +7,12 @@ import java.util.Locale;
  * [파일 저장 루트 결정]
  * - app.file.root-dir 을 적었으면 항상 그 값
  * - 비었으면 개발 OS별 기본값 : Windows = 프로젝트가 있는 드라이브 루트 아래, Mac = /Users/Shared 아래
- * - 그 밖의 OS 이거나 prod 이면 지정하라는 오류 : uploads 같은 곳으로 조용히 넘어가지 않는다
- * - 로그 폴더(global/log, app.log.dir)도 같은 규칙을 쓴다
+ * - 그 밖의 OS이거나 prod이면 반드시 지정 (uploads 같은 곳으로 조용히 넘어가지 않음)
+ * - 로그 폴더(global/log, app.log.dir)도 같은 규칙을 씀
  */
 public final class FileRootResolver {
 
-    /** 운영 서버 폴더 (prod 프로필의 app.file.root-dir 에 적는다) */
+    /** 운영 서버 폴더 (prod 프로필의 app.file.root-dir에 적음) */
     public static final String RELATIVE_DIR = "home/ggorilab/attachment";
 
     /** 개발 OS 기본값의 공통 상위 폴더 */

@@ -6,7 +6,7 @@ import lombok.Data;
 
 /**
  * [관리자 약관 상세]
- * - SCR-ADM-051 (FN-ADM-051-02·03), 사용 안 함 버전도 내용과 함께
+ * - 사용 안 함 버전도 내용과 함께
  */
 @Data
 public class AdminTermsDetail {

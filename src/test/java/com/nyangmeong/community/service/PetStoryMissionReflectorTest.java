@@ -20,7 +20,7 @@ import com.nyangmeong.pet.service.CareMissionService;
 
 /**
  * [검사 - 펫이야기 케어미션 반영]
- * - 스프링 컨텍스트 없이 트랜잭션 매니저와 미션 서비스를 가짜로 대체
+ * - 스프링 컨텍스트 없이 가짜 트랜잭션 매니저와 미션 서비스 사용
  */
 class PetStoryMissionReflectorTest {
 

@@ -32,9 +32,6 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [반려동물 컨트롤러]
- * - 내 반려동물 목록 (SCR-MYP-001 카드, SCR-MYP-002 슬라이드)
- * - 등록·수정·상세 (SCR-MYP-003), 대표 지정 (FN-MYP-010-05), 삭제 (SCR-MYP-002)
- * - 양육자 목록·연동 해제 (SCR-MYP-004·006)
  */
 @RestController
 @RequiredArgsConstructor

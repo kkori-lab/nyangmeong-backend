@@ -34,7 +34,7 @@ import com.nyangmeong.health.service.EtcInspectionService;
 
 /**
  * [검사 - 기타검사 API]
- * - 결과 500자·메모 200자 제한 (FN-HLT-005-12·13)
+ * - 결과 500자/메모 200자 제한
  */
 @WebMvcTest(controllers = EtcInspectionController.class)
 @Import({SecurityConfig.class, JwtTokenProvider.class, JwtProperties.class, TokenCookies.class,

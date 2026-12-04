@@ -4,7 +4,7 @@ import lombok.Data;
 
 /**
  * [인증용 회원 VO]
- * - MBR 에서 인증에 필요한 컬럼만
+ * - MBR 에서 인증에 필요한 컬럼만 담음
  * - 조회는 mapper/global/AuthMemberMapper.xml
  */
 @Data
@@ -16,3 +16,4 @@ public class AuthMember {
     private Long atchFileSn;
     private String acntEmlEnc;
 }
+

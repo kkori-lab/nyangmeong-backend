@@ -44,22 +44,21 @@ import com.nyangmeong.global.notification.NotificationType;
 import lombok.RequiredArgsConstructor;
 
 /**
- * [펫돌봄 매칭·거래 서비스]
- * - SCR-CMU-005 매칭 요청 -> 수락 -> 돌봄 완료 요청 -> 완료 확인 -> 수령 확인 순서만 허용, 역할과 현재 상태를 서버에서 다시 검증
- * - 잠금 순서는 모집 행 -> 채팅방 행 -> 매칭 행 : 같은 글의 방들이 동시에 수락해도 한 방만 확정
- * - 확정 이후(매칭 완료~수령 대기)에는 나갈 수 없고, 사유와 함께 거래 취소를 요청해 상대가 동의하면 매칭이 요청 취소로 끝난다
- * - 단계가 바뀔 때마다 상태 이력·시스템 메시지를 남기고, 상대가 그 방을 보는 중이 아니면 알림을 발행
+ * [펫돌봄 매칭/거래 서비스]
+ * - 매칭 요청부터 수령 확인까지 정해진 순서만 허용, 역할과 상태는 서버에서 다시 검증
+ * - 잠금 순서는 모집 행, 채팅방 행, 매칭 행 (같은 글의 방들이 동시에 수락해도 한 방만 확정)
+ * - 확정 이후에는 채팅방을 나갈 수 없고, 거래 취소는 상대가 동의해야 함
  */
 @Service
 @RequiredArgsConstructor
 public class CareMatchService {
 
     private static final String NOTI_TTL = "펫돌봄 거래";
-    /** 거래 알림 이동 경로 : 프론트 알림 드롭다운이 쿼리의 방 번호로 채팅 모달을 연다 */
+    /** 알림 클릭 시 채팅 모달을 여는 경로 */
     static final String CHAT_ROOM_PATH = "/chat?otoChatRoomSn=%d";
     private static final String CANCEL_BY_LEAVE = "채팅방 나가기";
     private static final String CLOSE_BY_DEAL_CANCEL = "거래 취소 동의";
-    /** 거래 취소 요청을 받은 쪽이 이 일수 동안 응답하지 않으면 자동 동의 (사람 결정 2026-11-19, DB·운영 설정 아닌 코드 상수) */
+    /** 거래 취소 요청을 받은 쪽이 이 일수 동안 응답하지 않으면 자동 동의, DB/운영 설정 아닌 코드 상수 */
     static final long DEAL_CANCEL_AUTO_APPROVE_DAYS = 7;
     private static final String CLOSE_BY_DEAL_CANCEL_AUTO = "거래 취소 요청 " + DEAL_CANCEL_AUTO_APPROVE_DAYS + "일 무응답 자동 동의";
     private static final String CLOSE_BY_OTHER_MATCH = "다른 분과 매칭되어 모집 종료";
@@ -74,7 +73,7 @@ public class CareMatchService {
     private final ChatViewRegistry chatViewRegistry;
     private final EventPublisher eventPublisher;
 
-    /** 잠금을 잡은 뒤의 거래 문맥 */
+    /** 잠근 뒤의 거래 정보 */
     private record Locked(ChatRoomDetail room, CareRecruitment recruitment, CareMatch match, boolean guardian) {
 
         Long counterpartMbrSn() {
@@ -93,8 +92,8 @@ public class CareMatchService {
     }
 
     /**
-     * 매칭 요청 (보호자, 취소된 매칭은 같은 행으로 다시 요청)
-     * - 상대(지원자)가 나간 방이면 409. 메시지를 보내 상대가 돌아온 뒤 요청할 수 있다
+     * 매칭 요청 (보호자, 취소된 매칭은 같은 행으로 재요청)
+     * - 상대가 나간 방이면 요청 불가
      */
     @Transactional
     public CareMatchResponse request(Long mbrSn, CareMatchCreateRequest req) {
@@ -201,7 +200,7 @@ public class CareMatchService {
         checkNoCancelDemand(petPrtcMtchSn);
 
         CareMatchCondition condition = careMatchMapper.selectLatestCondition(petPrtcMtchSn);
-        /** 별도 입력이 없는 요청이라 NOT NULL 컬럼은 빈 내용·요청 시각·확인 처리로 채움 */
+        /** 별도 입력이 없어 NOT NULL 컬럼은 빈 내용, 현재 시각, 확인 'Y'로 채움 */
         CareCompletionRequest cycle = new CareCompletionRequest();
         cycle.setPetPrtcMtchSn(petPrtcMtchSn);
         cycle.setMtchCndVerSn(condition.getMtchCndVerSn());
@@ -266,9 +265,9 @@ public class CareMatchService {
     }
 
     /**
-     * 채팅방 나가기에 따른 수락 대기 매칭 취소
-     * - 확정 이후(매칭 완료~수령 대기)에는 나갈 수 없다(거래 취소 요청이 동의돼 매칭이 끝난 뒤에만 나갈 수 있음)
-     *
+     * 채팅방 나가기로 수락 대기 매칭 취소
+     * - 확정 이후에는 나갈 수 없음
+     * 
      * @return 매칭을 취소하고 안내 메시지를 남겼으면 true
      */
     @Transactional
@@ -297,8 +296,8 @@ public class CareMatchService {
     }
 
     /**
-     * 거래 취소 요청 (매칭 완료~수령 대기, 두 당사자 누구나, 요청중인 건이 없을 때)
-     * - 이번 거래에서 내 요청이 거절된 적이 있으면 다시 요청할 수 없다 (상대는 요청 가능, 사람 결정 2026-11-20)
+     * 거래 취소 요청 (매칭 완료~수령 대기, 당사자 누구나)
+     * - 내 요청이 거절된 적 있으면 재요청 불가, 상대는 가능
      */
     @Transactional
     public CareCancelDemandItem requestDealCancel(Long mbrSn, Long petPrtcMtchSn, CareDealCancelRequest req) {
@@ -324,7 +323,8 @@ public class CareMatchService {
     }
 
     /**
-     * 거래 취소 동의 (요청한 사람의 상대만) : 매칭 요청 취소, 모집글 모집중, 이 방은 읽기 전용
+     * 거래 취소 동의 (요청한 사람의 상대만)
+     * - 매칭은 요청 취소, 모집글은 모집중으로 복귀, 이 방은 읽기 전용
      */
     @Transactional
     public void approveDealCancel(Long mbrSn, Long petPrtcMtchSn) {
@@ -340,7 +340,7 @@ public class CareMatchService {
     }
 
     /**
-     * 자동 동의 대상 거래 취소 요청 번호 (요청중, 매칭 완료, 등록 후 7일 이상)
+     * 자동 동의 대상 거래 취소 요청 번호 (요청중, 매칭 완료, 7일 이상 경과)
      */
     @Transactional(readOnly = true)
     public List<Long> findDealCancelAutoApproveTargets() {
@@ -349,10 +349,9 @@ public class CareMatchService {
     }
 
     /**
-     * 거래 취소 요청 무응답 자동 동의 (배치, 처리자 없음) : 직접 동의와 같은 결과
-     * - 매칭 완료만 대상 (확인 대기·수령 대기는 돌봄이 끝나 비용 분쟁이 될 수 있어 직접 동의해야 취소)
-     * - 잠근 뒤 요청 상태·매칭 상태·경과일을 다시 확인해 그사이 처리된 건은 건너뜀
-     *
+     * 거래 취소 요청 무응답 자동 동의 (배치, 처리자 없음)
+     * - 직접 동의와 같은 결과
+     * 
      * @return 처리했으면 true
      */
     @Transactional
@@ -392,7 +391,8 @@ public class CareMatchService {
     }
 
     /**
-     * 자동 동의 하루 전 알림 대상 거래 취소 요청 번호 (등록 후 6일 이상 7일 미만, 하루 한 번 배치라 한 번만 걸림)
+     * 자동 동의 하루 전 알림 대상 거래 취소 요청 번호
+     * - 6일 이상 7일 미만, 배치가 하루 한 번이라 한 번만 걸림
      */
     @Transactional(readOnly = true)
     public List<Long> findDealCancelReminderTargets() {
@@ -401,8 +401,9 @@ public class CareMatchService {
     }
 
     /**
-     * 자동 동의 하루 전 알림 (배치) : 요청을 받은 쪽(요청자의 상대)에게만, 시스템 메시지는 남기지 않음
-     *
+     * 자동 동의 하루 전 알림 (배치, 요청을 받은 쪽에게만)
+     * - 시스템 메시지는 안 남김
+     * 
      * @return 알렸으면 true
      */
     @Transactional
@@ -430,14 +431,14 @@ public class CareMatchService {
     }
 
     /**
-     * 자동 동의할 수 있는 매칭 상태 (매칭 완료만)
-     * - 확인 대기·수령 대기는 돌봄이 끝난 뒤라 비용 분쟁이 될 수 있어 받은 쪽이 직접 동의해야 취소 (사람 결정 2026-11-20)
+     * 자동 동의 가능한 매칭 상태
+     * - 매칭 완료만, 이후 단계는 비용 분쟁 가능성이 있어 받은 쪽이 직접 동의
      */
     private static List<String> autoApproveStatusCodes() {
         return List.of(CareMatchStatus.MATCHED.getCode());
     }
 
-    /** 확정 거래 취소 : 매칭 요청 취소, 모집글 모집중, 같은 글의 닫힌 방 다시 열기, 이 방은 읽기 전용 */
+    /** 확정 거래 취소, 같은 글의 닫힌 방은 다시 열고 이 방은 읽기 전용 */
     private void cancelDeal(ChatRoomDetail room, CareRecruitment recruitment, CareMatch match, Long mbrSn,
             String cnclRsn, String closeRsn, String message) {
         changeStatus(match, CareMatchStatus.CANCELED, mbrSn, cnclRsn);
@@ -449,7 +450,7 @@ public class CareMatchService {
     }
 
     /**
-     * 거래 취소 거절 (요청한 사람의 상대만) : 거래는 그대로 이어진다
+     * 거래 취소 거절 (요청한 사람의 상대만)
      */
     @Transactional
     public void rejectDealCancel(Long mbrSn, Long petPrtcMtchSn) {
@@ -480,8 +481,8 @@ public class CareMatchService {
     }
 
     /**
-     * 채팅방 응답에 실을 거래 취소 요청 (이 매칭의 가장 최근 요청, 없으면 null)
-     * - 확정 상태에서는 동의 외의 요청, 요청 취소 상태에서는 동의된 요청만 보여 지난 거래의 요청이 남아 보이지 않게 한다
+     * 채팅방 응답에 실을 거래 취소 요청 (가장 최근 요청, 없으면 null)
+     * - 지난 거래의 요청이 남아 보이지 않게 상태별로 걸러냄
      */
     @Transactional(readOnly = true)
     public CareCancelDemandItem findCancelDemand(Long mbrSn, ChatRoomDetail room) {
@@ -500,7 +501,7 @@ public class CareMatchService {
     }
 
     /**
-     * 무응답 처리 대상 매칭 번호 (FN-CMU-005-06 수락 대기, FN-CMU-005-09 확인 대기)
+     * 무응답 종료 대상 매칭 번호
      */
     @Transactional(readOnly = true)
     public List<Long> findNoResponseTargets(CareMatchStatus from, long days) {
@@ -509,10 +510,9 @@ public class CareMatchService {
     }
 
     /**
-     * 기준 일수 동안 응답이 없는 매칭 종료 (배치, 처리자 없음)
-     * - 수락 대기 -> 요청 취소 (모집글은 모집중 그대로), 확인 대기 -> 무응답 종료 (모집글은 매칭완료 그대로, 자동 완료는 하지 않음)
-     * - 잠근 뒤 상태·경과일을 다시 확인해 그사이 수락·취소·완료 확인된 건은 건너뜀
-     *
+     * 기준 일수 동안 응답 없는 매칭 종료 (배치, 처리자 없음)
+     * - 수락 대기는 요청 취소로 모집글은 모집중 유지, 확인 대기는 무응답 종료로 자동 완료 안 함
+     * 
      * @return 처리했으면 true
      */
     @Transactional
@@ -548,7 +548,7 @@ public class CareMatchService {
         return true;
     }
 
-    /** 무응답 처리할 수 있는 상태와 바뀔 상태 */
+    /** 무응답 종료 가능한 상태와 바뀔 상태 */
     private CareMatchStatus noResponseTarget(CareMatchStatus from) {
         if (from == CareMatchStatus.REQUESTED) {
             return CareMatchStatus.CANCELED;
@@ -595,14 +595,14 @@ public class CareMatchService {
         }
     }
 
-    /** 매칭 완료~수령 대기가 아니면 거래 취소를 다룰 수 없다 */
+    /** 매칭 완료~수령 대기만 거래 취소 가능 */
     private void checkConfirmed(CareMatch match) {
         if (!CareMatchStatus.isConfirmed(match.getMtchDlngSttsCd())) {
             throw new CustomException(ErrorCode.CARE_MATCH_INVALID_STATE);
         }
     }
 
-    /** 요청중인 거래 취소가 있으면 거래 단계를 바꿀 수 없다 (매칭 잠금 뒤 호출) */
+    /** 요청중인 거래 취소가 있으면 거래 단계 변경 불가 (매칭 잠금 뒤 호출) */
     private void checkNoCancelDemand(Long petPrtcMtchSn) {
         if (careMatchMapper.selectRequestingCancelDemandForUpdate(petPrtcMtchSn,
                 CareCancelDemandStatus.REQUESTING.getCode()) != null) {
@@ -711,7 +711,7 @@ public class CareMatchService {
         }
     }
 
-    /** 채팅방 상태를 바꾸고 이력을 남김 (현재 상태가 from 이 아니면 건너뜀) */
+    /** 채팅방 상태 변경과 이력 기록, 현재 상태가 from 이 아니면 건너뜀 */
     private void changeRoomStatus(Long otoChatRoomSn, ChatRoomStatus from, ChatRoomStatus to, Long mbrSn,
             String chgRsn) {
         if (chatRoomMapper.updateRoomStatus(otoChatRoomSn, from.getCode(), to.getCode()) == 0) {
@@ -726,7 +726,7 @@ public class CareMatchService {
         chatRoomMapper.insertRoomStatusHistory(history);
     }
 
-    /** 확정 매칭이 취소돼 모집중으로 돌아가면, 그 글의 읽기 전용 방을 다시 연다 */
+    /** 모집중 복귀 시 그 글의 읽기 전용 방 다시 열기 */
     private void reopenOtherRooms(ChatRoomDetail room, Long mbrSn) {
         List<Long> closedRoomSns = chatRoomMapper.selectOtherRoomSnsByStatus(room.getPstSn(),
                 room.getOtoChatRoomSn(), ChatRoomStatus.READ_ONLY.getCode());

@@ -10,8 +10,8 @@ import lombok.Data;
 
 /**
  * [일상 건강기록 목록 검색 조건]
- * - 기간은 fromYmd 00:00 이상, toYmd 다음 날 00:00 미만 (FN-HLT-002-09·10·12·13)
- * - size를 주면 조건에 맞는 최신 N건
+ * - 기간은 fromYmd 00:00 이상, toYmd 다음 날 00:00 미만
+ * - size를 주면 최신 N건
  */
 @Data
 public class DailyHealthRecordSearchCond {

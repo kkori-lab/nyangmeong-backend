@@ -22,7 +22,7 @@ import com.nyangmeong.pet.service.PetService;
 
 /**
  * [검사 - 종료된 관찰 항목에 회차 추가]
- * - AI 도구가 다시 물을 칸을 정하도록 400에 항목 번호 칸 이름을 담는다
+ * - 400에 항목 번호 칸 이름이 담김(AI 도구가 다시 물을 칸)
  */
 class ObservationEndedItemFieldTest {
 

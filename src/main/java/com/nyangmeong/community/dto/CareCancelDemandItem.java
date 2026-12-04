@@ -6,7 +6,7 @@ import com.nyangmeong.community.domain.CareCancelDemand;
 
 /**
  * [거래 취소 요청 항목]
- * - mineYn : 로그인한 회원이 요청한 쪽이면 true (요청한 쪽·받은 쪽 카드 구분)
+ * - mineYn은 로그인 회원이 요청한 쪽이면 true
  */
 public record CareCancelDemandItem(
         Long mtchCnclDmndSn,

@@ -9,8 +9,8 @@ import com.nyangmeong.pet.domain.Pet;
 
 /**
  * [반려동물 상세 응답]
- * - 등록/수정 모달 채우기 (SCR-MYP-003)
- * - 체중 잠금은 화면이 건강기록 API로 판단 (docs/api/issues.md 마이페이지 2번)
+ * - 등록/수정 모달 채우기
+ * - 체중 잠금은 화면이 건강기록 API로 판단
  */
 public record PetResponse(Long petSn, String petNm, String petSeCd, Long vrtySn, String vrtyNm,
         String vrtyDrctInptNm, String petGndrCd, LocalDate petBrdt, BigDecimal petBdwg, String colrCd,

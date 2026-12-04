@@ -12,7 +12,7 @@ import lombok.Data;
 public class AdminNotificationLogSearchCond {
     /** 발송 시작일자 */
     private LocalDate bgngYmd;
-    /** 발송 종료일자 : 그날 끝까지 포함 */
+    /** 발송 종료일자, 그날 끝까지 포함 */
     private LocalDate endYmd;
     /** 알림채널공통코드(AIMG03) */
     private String notiChnlCd;

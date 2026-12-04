@@ -224,7 +224,7 @@
     </insert>
 
     <update id="updateAdmin" parameterType="com.nyangmeong.community.domain.News">
-        /* 관리자 뉴스 수정 : 보낸 칸만 */
+        /* 관리자 뉴스 수정 : 보낸 칸만 반영 */
         UPDATE NEWS
         <set>
             <if test="atchFileSn != null">ATCH_FILE_SN = #{atchFileSn},</if>
@@ -348,3 +348,4 @@
     </insert>
 
 </mapper>
+

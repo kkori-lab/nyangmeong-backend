@@ -1,7 +1,7 @@
 package com.nyangmeong.support.domain;
 
 /**
- * [문의 처리 상태 코드]
+ * [문의 상태 코드]
  * - CSCG03 (OTO_INQRY.INQRY_PRCS_STTS_CD), 접수는 화면에서 「미답변」
  */
 public enum InquiryStatus {

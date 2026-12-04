@@ -53,11 +53,9 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [실종 제보 서비스]
- * - SCR-CMU-002 목록·상세·등록·수정·삭제·찾았어요·게시 기간 연장
- * - 게시글(PST, 실종센터 게시판)과 제보(LOST_TPOF)가 1:1, 좋아요·댓글·신고는 /api/posts 와 같이 쓴다
- * - 실종지역은 목격 장소 좌표로 서버가 계산하고 전북 밖이면 거절한다
- * - 실종 상태는 게시 종료일(등록 후 운영 설정 일수)이 지나면 목록에서 빠지고 작성자만 상세를 본다(배치 없이 조회 조건으로 처리)
- * - 종료 7일 전·1일 전 작성자 알림은 LostReportExpiryAlarmJob 이 글마다 sendExpiryAlarm 을 부른다
+ * - 게시글(PST)과 제보(LOST_TPOF)가 1:1, 좋아요/댓글/신고는 /api/posts 와 같이 씀
+ * - 실종지역은 목격 장소 좌표로 서버가 계산, 전북 밖이면 거절
+ * - 게시 종료일이 지나면 목록에서 빠지고 작성자만 상세 조회, 배치 없이 조회 조건으로 처리
  */
 @Service
 @RequiredArgsConstructor
@@ -65,7 +63,7 @@ public class LostReportService {
 
     static final int PAGE_SIZE = 12;
     static final Set<String> PERIODS = Set.of("TODAY", "WEEK", "MONTH", "OVER_MONTH");
-    /** 만료 사전 알림을 보내는 남은 일수 (화면설계서 SCR-CMU-002 : 종료 7일 전·1일 전) */
+    /** 만료 사전 알림을 보내는 남은 일수 */
     static final Set<Integer> EXPIRY_ALARM_DAYS = Set.of(7, 1);
     static final String EXPIRY_ALARM_TTL = "실종 제보 게시 종료 안내";
     static final String EXPIRY_ALARM_PATH = "/community/missing/%d";
@@ -84,7 +82,7 @@ public class LostReportService {
     private final ProfanityFilter profanityFilter;
 
     /**
-     * 목록 조회 (실종 먼저·찾았어요 뒤, 한 페이지 12건. mineYn 이면 내 글만, 만료 글은 맨 뒤)
+     * 목록 조회 (실종 글 먼저, 만료 글은 맨 뒤)
      */
     @Transactional(readOnly = true)
     public PageResponse<LostReportSummary> search(Long mbrSn, LostReportSearchCond cond, PageQuery pq) {
@@ -124,12 +122,12 @@ public class LostReportService {
         if (!owner && !found && isExpired(detail)) {
             throw new CustomException(ErrorCode.LOST_REPORT_NOT_FOUND);
         }
-        /** 작성자 본인 조회는 조회수에 넣지 않는다. 같은 회원·같은 날 이력이 이미 있으면 0건 */
+        /** 작성자 본인 조회는 조회수에 안 넣음, 같은 회원/같은 날 이력이 있으면 0건 */
         if (!owner && postMapper.insertViewIgnore(detail.getPstSn(), mbrSn) > 0) {
             postMapper.updateInqCnt(detail.getPstSn());
             detail.setInqCnt(detail.getInqCnt() + 1);
         }
-        /** 찾았어요 글은 남에게 본문·연락처·사진만 가린다 : 연락처 복호화·사진 조회도 하지 않는다 */
+        /** 찾았어요 글은 남에게 본문/연락처/사진을 가림, 연락처 복호화와 사진 조회도 안 함 */
         if (!owner && found) {
             return LostReportResponse.closed(detail, postMapper.existsLike(detail.getPstSn(), mbrSn));
         }
@@ -162,7 +160,7 @@ public class LostReportService {
         LostReport report = toReport(req, rgnSn);
         report.setPstSn(post.getPstSn());
         report.setLostTpofSttsCd(LostReportStatus.MISSING.getCode());
-        /** 게시 종료일 = 등록 시각 + 운영 설정 게시 기간 (설정을 바꾸면 그 뒤 등록하는 글부터) */
+        /** 게시 종료일은 등록 시각 + 운영 설정 게시 기간, 설정을 바꾸면 이후 등록분부터 적용 */
         report.setExpryCrtrDt(LocalDateTime.now().plusDays(postingDays()));
         lostReportMapper.insertLostReport(report);
         insertReportHistory(report.getLostTpofSn(), mbrSn, null, LostReportStatus.MISSING);
@@ -186,7 +184,7 @@ public class LostReportService {
             throw new CustomException(ErrorCode.LOST_REPORT_NOT_EDITABLE);
         }
         validate(req);
-        /** 좌표가 그대로면 실종지역 유지, 바뀌면 다시 계산 */
+        /** 좌표가 바뀔 때만 실종지역 다시 계산 */
         boolean samePlace = req.wtnsPlcLat().compareTo(detail.getWtnsPlcLat()) == 0
                 && req.wtnsPlcLot().compareTo(detail.getWtnsPlcLot()) == 0;
         Long rgnSn = samePlace ? detail.getRgnSn() : findRegionOrThrow(req);
@@ -206,7 +204,7 @@ public class LostReportService {
             throw new CustomException(ErrorCode.POST_IMAGE_LIMIT_EXCEEDED);
         }
 
-        /** 게시판은 바꾸지 않음(bbsCd null) */
+        /** 게시판은 바꾸지 않음 (bbsCd null) */
         if (postMapper.updatePost(detail.getPstSn(), null, req.pstTtl(), req.pstCn(), actorId(mbrSn),
                 PostStatus.NORMAL.getCode()) == 0) {
             throw new CustomException(ErrorCode.LOST_REPORT_NOT_FOUND);
@@ -227,7 +225,7 @@ public class LostReportService {
     }
 
     /**
-     * 실종 제보 삭제 (작성자, 찾았어요·만료 글도 가능)
+     * 실종 제보 삭제 (작성자, 찾았어요/만료 글도 가능)
      */
     @Transactional
     public void delete(Long mbrSn, Long lostTpofSn) {
@@ -257,7 +255,7 @@ public class LostReportService {
         Comment comment = new Comment();
         comment.setPstSn(detail.getPstSn());
         comment.setMbrSn(detail.getMbrSn());
-        /** 문구는 운영 설정(관리자 화면 「찾았어요 자동 댓글」), [펫이름]·조사는 FoundCommentText 가 맞춘다 */
+        /** 문구는 운영 설정, [펫이름]과 조사는 FoundCommentText 가 맞춤 */
         comment.setCmntCn(foundComment(detail));
         commentMapper.insertAutoComment(comment);
     }
@@ -285,8 +283,8 @@ public class LostReportService {
     }
 
     /**
-     * 만료 사전 알림 한 건 (작성자에게 인앱 알림, 수신 설정은 알림 저장 단계에서 거름)
-     * - 보내기 직전 다시 확인 : 그 사이 찾았어요·연장·삭제된 글이면 보내지 않고 false
+     * 만료 사전 알림 한 건, 수신 설정은 알림 저장 때 걸러짐
+     * - 보내기 직전 다시 확인, 그 사이 찾았어요/연장/삭제됐으면 보내지 않고 false
      */
     @Transactional
     public boolean sendExpiryAlarm(Long lostTpofSn, int days) {
@@ -325,7 +323,7 @@ public class LostReportService {
     }
 
     /**
-     * 게시 기간이 끝났는지 (실종 상태의 만료 기준 일시가 지났거나 만료 상태)
+     * 게시 기간 종료 여부 (실종 상태에서 만료 일시가 지났거나 이미 만료 상태)
      */
     private boolean isExpired(LostReport report) {
         if (LostReportStatus.EXPIRED.is(report.getLostTpofSttsCd())) {
@@ -335,9 +333,6 @@ public class LostReportService {
                 && report.getExpryCrtrDt().isBefore(LocalDateTime.now());
     }
 
-    /**
-     * 입력값 검사 (동의, 목격 일시, 품종, 반려동물 구분)
-     */
     private void validate(LostReportInput in) {
         if (!Boolean.TRUE.equals(in.prvcRlsAgreYn())) {
             throw new CustomException(ErrorCode.INVALID_INPUT_VALUE);
@@ -345,7 +340,7 @@ public class LostReportService {
         if (in.lastWtnsDt().isAfter(LocalDateTime.now())) {
             throw new CustomException(ErrorCode.INVALID_INPUT_VALUE);
         }
-        /** 품종은 선택 항목 : 없거나(빈 값 포함) 마스터 선택·직접 입력 중 하나만 (사람 결정 2026-11-06) */
+        /** 품종은 선택 항목, 없거나(빈 값 포함) 마스터 선택/직접 입력 중 하나만 허용 */
         if (in.vrtySn() != null && emptyToNull(in.vrtyDrctInptNm()) != null) {
             throw new CustomException(ErrorCode.INVALID_INPUT_VALUE);
         }
@@ -385,14 +380,14 @@ public class LostReportService {
     }
 
     private LostReportResponse toResponse(Long mbrSn, LostReportDetail detail) {
-        /** 만료 배치가 없어 DB에는 실종으로 남으므로, 목록과 같이 만료 상태로 내린다 */
+        /** 만료 배치가 없어 DB에는 실종으로 남으므로, 목록과 같이 만료 상태로 내림 */
         if (isExpired(detail)) {
             detail.setLostTpofSttsCd(LostReportStatus.EXPIRED.getCode());
         }
         List<PostImageSummary> imgs = postMapper.selectImages(detail.getPstSn()).stream()
                 .map(PostImageSummary::from).toList();
         boolean owner = mbrSn.equals(detail.getMbrSn());
-        /** 찾았어요 확인 창 미리보기 : 작성자이고 아직 실종일 때만 (찾았어요·만료 뒤에는 누를 일이 없음) */
+        /** 찾았어요 확인 창 미리보기는 작성자이고 아직 실종일 때만 채움 */
         String dscvAutoCmntCn = owner && LostReportStatus.MISSING.is(detail.getLostTpofSttsCd())
                 ? foundComment(detail)
                 : null;
@@ -400,7 +395,7 @@ public class LostReportService {
                 postMapper.existsLike(detail.getPstSn(), mbrSn), owner, dscvAutoCmntCn);
     }
 
-    /** 찾았어요 자동 댓글 문구 (운영 설정 문구에 펫 이름·조사를 맞춤) */
+    /** 찾았어요 자동 댓글 문구 */
     private String foundComment(LostReportDetail detail) {
         return FoundCommentText.render(systemSettingService.get().getDscvAutoCmntCn(), detail.getPetNm());
     }
@@ -455,22 +450,20 @@ public class LostReportService {
         return value == null || value.isBlank() ? null : value;
     }
 
-    /** 빈 문자열만 없음으로 본다 (품종 직접 입력 : 공백만 있는 값은 요청 검증에서 400) */
+    /** 빈 문자열만 없음으로 봄, 공백만 있는 값은 요청 검증에서 막힘 */
     private String emptyToNull(String value) {
         return value == null || value.isEmpty() ? null : value;
     }
 
-    /**
-     * LIKE 와일드카드 문자 이스케이프
-     */
     private String escapeLike(String keyword) {
         return keyword.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
     }
 
     /**
-     * 실종 게시 기간(일) : 운영 설정 SYS_STNG.LOST_TPOF_EXPRY_CRTR_DAY_CNT
+     * 실종 게시 기간(일), 운영 설정 SYS_STNG.LOST_TPOF_EXPRY_CRTR_DAY_CNT
      */
     private int postingDays() {
         return systemSettingService.get().getLostTpofExpryCrtrDayCnt().intValue();
     }
 }
+

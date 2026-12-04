@@ -18,8 +18,8 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [공통 파일 컨트롤러]
- * - GET /api/files/{atchFileSn} : 로그인 회원 누구나 여는 파일 (프로필·게시글 사진·캐릭터·착용 이미지·아이템·공지·뉴스)
- * - 도메인 API 로만 주는 파일(영수증·채팅·문의·검진 등)은 번호를 알아도 404 : 각 도메인 API 가 소유 검사 후 준다
+ * - GET /api/files/{atchFileSn} : 로그인 회원 누구나 여는 파일 (프로필/게시글 사진/캐릭터/착용 이미지/아이템/공지/뉴스)
+ * - 도메인 API로만 주는 파일(영수증/채팅/문의/검진 등)은 번호를 알아도 404, 소유 검사는 각 도메인 API
  */
 @RestController
 @RequiredArgsConstructor

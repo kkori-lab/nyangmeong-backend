@@ -6,8 +6,8 @@ import lombok.Data;
 
 /**
  * [관리자 대시보드 회원 현황]
- * - SCR-ADM-001 (FN-ADM-001-02) : 일반 회원 권한만
- * - 건수는 MyBatis가 채우고 최근 가입 회원은 service가 붙임
+ * - 일반 회원 권한만 집계
+ * - 건수는 MyBatis, 최근 가입 회원은 service가 채움
  */
 @Data
 public class AdminDashboardMemberSummary {
@@ -24,3 +24,4 @@ public class AdminDashboardMemberSummary {
     /** 최근 가입 회원 */
     private List<AdminRecentMemberSummary> recentMbrs;
 }
+

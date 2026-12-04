@@ -7,7 +7,7 @@ import java.util.Set;
 
 /**
  * [건강기록 대시보드 항목 코드]
- * - HLTG25 (MBR_DSHBD_WDGT.DSHBD_WDGT_CD) : 선언 순서가 기본 순서
+ * - HLTG25, 선언 순서가 기본 순서
  */
 public enum HealthDashboardItem {
     WEIGHT("HLTC0084"),
@@ -24,7 +24,7 @@ public enum HealthDashboardItem {
     VACC("HLTC0095"),
     CARE("HLTC0096");
 
-    /** 튜토리얼 추천 항목 : 체중·식사량·음수량 (프론트 widgetItems.js RECOMMENDED_IDS 와 같게 유지) */
+    /** 튜토리얼 추천 항목, 체중/식사량/음수량 (프론트 RECOMMENDED_IDS와 같게) */
     private static final Set<HealthDashboardItem> RECOMMENDED = EnumSet.of(WEIGHT, MEAL, WATER);
 
     private final String code;

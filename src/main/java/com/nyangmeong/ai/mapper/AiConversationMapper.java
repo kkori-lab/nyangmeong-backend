@@ -94,7 +94,7 @@ public interface AiConversationMapper {
     int deleteRoomsByMbrSns(@Param("mbrSns") List<Long> mbrSns);
 
     /**
-     * 관리자 대시보드 일별 메시지 수 조회 (fromDt 이상 toDt 미만)
+     * 관리자 대시보드 일별 메시지 수 (fromDt 이상 toDt 미만)
      */
     List<AdminDailyAiChatSummary> selectDailyMessageCounts(@Param("roleCd") String roleCd,
             @Param("fromDt") LocalDateTime fromDt, @Param("toDt") LocalDateTime toDt);

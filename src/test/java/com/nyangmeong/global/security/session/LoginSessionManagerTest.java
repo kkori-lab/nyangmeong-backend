@@ -27,7 +27,7 @@ import com.nyangmeong.global.security.jwt.TokenCookies;
 import jakarta.servlet.http.Cookie;
 
 /**
- * [검사 - 로그인 세션 발급·회전·폐기]
+ * [검사 - 로그인 세션 발급/회전/폐기]
  * - RFRSH_TKN 은 메모리 가짜 Mapper
  */
 class LoginSessionManagerTest {

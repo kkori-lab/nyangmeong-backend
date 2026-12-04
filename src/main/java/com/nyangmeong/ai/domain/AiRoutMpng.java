@@ -6,7 +6,7 @@ import lombok.Data;
 
 /**
  * [AI 라우팅 매핑 VO]
- * - AI_ROUT_MPNG : 대화창 지시어 → 이동할 화면 (FN-ADM-080, FN-AIM-004-09)
+ * - AI_ROUT_MPNG, 대화창 지시어와 이동할 화면
  */
 @Data
 public class AiRoutMpng {

@@ -8,9 +8,9 @@ import com.nyangmeong.member.domain.EmailCertification;
 
 /**
  * [이메일 인증 응답]
- * - 발송 : 만료시각 / 재전송 제한 : 재시도 가능 시각만 / 확인 : 인증 완료 시각과 결과
- * - 가입 목적 결과는 SIGNUP_READY, 비밀번호 찾기 목적은 계정 분기 결과와 재설정 토큰(재설정 대상일 때만)
- * - 복구 목적은 RECOVERY_READY 와 복구 확인 권한 토큰(rcvryAuthrtTkn), 권한 만료는 initAuthrtExpryDt
+ * - 발송은 만료시각, 재전송 제한은 재시도 가능 시각만, 확인은 인증 완료 시각과 결과
+ * - 가입 목적은 SIGNUP_READY, 비밀번호 찾기는 계정 분기 결과와 재설정 토큰(재설정 대상일 때만)
+ * - 복구 목적은 RECOVERY_READY와 복구 확인 권한 토큰(rcvryAuthrtTkn), 권한 만료는 initAuthrtExpryDt
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public record EmailCertificationResponse(Long emlCertSn, String emlCertPrpsCd, LocalDateTime certExpryDt,

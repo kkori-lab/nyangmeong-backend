@@ -11,7 +11,7 @@ import javax.imageio.ImageIO;
 import org.junit.jupiter.api.Test;
 
 /**
- * [검사 - 캐릭터 규격·얼굴 자르기]
+ * [검사 - 캐릭터 규격/얼굴 자르기]
  */
 class CharacterSpecTest {
 

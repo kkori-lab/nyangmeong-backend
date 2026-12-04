@@ -40,11 +40,9 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [장소 검색 서비스]
- * - SCR-HOS-001·PLC-001~004 (FN-HOS-001-03~07·16·19·20·30)
- * - 카카오 검색 결과를 PLC 에 저장한 뒤 장소 번호·내 즐겨찾기 번호를 붙여 반환
+ * - 카카오 검색 결과를 PLC에 저장한 뒤 장소 번호/내 즐겨찾기 번호를 붙여 반환
  * - 이름순은 카카오가 지원하지 않아 전체(최대 45건)를 받아 정렬한 뒤 15건씩 자름
- * - whole=true 는 범위의 결과를 한 응답으로 줌. 카카오 결과가 45건 이상이면 범위를 4등분해 칸마다 모아 합침
- * - 여러 쪽·여러 칸은 1쪽을 받은 뒤 가상 스레드로 동시에 부름
+ * - 여러 쪽/여러 칸은 1쪽을 받은 뒤 가상 스레드로 동시에 부름
  */
 @Service
 @RequiredArgsConstructor
@@ -62,7 +60,7 @@ public class PlaceService {
     private final PlaceMapper placeMapper;
 
     /**
-     * 장소 검색 : 외부 호출 동안 DB 연결을 잡지 않으려고 트랜잭션 없이 실행, 저장은 쿼리 한 번이라 그 자체로 원자적
+     * 장소 검색, 외부 호출 동안 DB 연결을 잡지 않으려고 트랜잭션 없이 실행, 저장은 쿼리 한 번이라 그 자체로 원자적
      */
     @Transactional(propagation = Propagation.NOT_SUPPORTED)
     public PageResponse<PlaceSummary> search(Long mbrSn, PlaceSearchCond cond, PageQuery pq) {
@@ -89,7 +87,7 @@ public class PlaceService {
     }
 
     /**
-     * 이름순 검색 : 최대 3쪽을 모두 받아 상호명 가나다순으로 정렬한 뒤 요청한 쪽만 반환
+     * 이름순 검색, 최대 3쪽을 모두 받아 상호명 가나다순으로 정렬한 뒤 요청한 쪽만 반환
      */
     private PageResponse<PlaceSummary> searchByName(Long mbrSn, PlaceCategory category, PlaceSearchCond cond,
             String query, int page) {
@@ -105,9 +103,9 @@ public class PlaceService {
     }
 
     /**
-     * 범위 한 번에 조회 : 쪽 없이 전체를 정렬해 한 응답으로 반환
+     * 범위 한 번에 조회, 쪽 없이 전체를 정렬해 한 응답으로 반환
      * - 1쪽의 카카오 건수가 45건 이상이면 범위를 4등분해 칸마다 다시 모아 1쪽 뒤에 이어 붙임(겹치는 업체는 하나로)
-     * - RECOMMEND 는 카카오 순서, DISTANCE 는 거리 오름차순, NAME 은 가나다순
+     * - RECOMMEND는 카카오 순서, DISTANCE는 거리 오름차순, NAME은 가나다순
      */
     private PageResponse<PlaceSummary> searchWhole(Long mbrSn, PlaceCategory category, PlaceSearchCond cond,
             String query, PlaceSort sort) {
@@ -133,7 +131,7 @@ public class PlaceService {
     }
 
     /**
-     * 범위를 4등분해 칸마다 최대 3쪽을 동시에 모음 : 전체 범위 1쪽 결과를 앞에 둠
+     * 범위를 4등분해 칸마다 최대 3쪽을 동시에 모음, 전체 범위 1쪽 결과를 앞에 둠
      */
     private List<PlaceSearchItem> collectQuarters(String query, PlaceSort sort, PlaceSearchCond cond,
             PlaceSearchPage first) {
@@ -153,7 +151,7 @@ public class PlaceService {
     }
 
     /**
-     * 한 범위의 최대 3쪽 모으기 : 1쪽을 받은 뒤 나머지 쪽을 동시에
+     * 한 범위의 최대 3쪽 모으기, 1쪽을 받은 뒤 나머지 쪽을 동시에
      */
     private PlaceSearchPage collectPages(String query, PlaceSort sort, BigDecimal swLat, BigDecimal swLot,
             BigDecimal neLat, BigDecimal neLot, PlaceSearchCond cond) {
@@ -163,7 +161,7 @@ public class PlaceService {
 
     /**
      * 1쪽 뒤의 쪽을 동시에 받아 쪽 순서대로 이어 붙임
-     * - 남은 쪽 수는 1쪽의 pageable_count 로 정함(끝이 아닌데 건수가 15 이하로 오면 2쪽까지)
+     * - 남은 쪽 수는 1쪽의 pageable_count로 정함(끝이 아닌데 건수가 15 이하로 오면 2쪽까지)
      */
     private PlaceSearchPage collectRest(String query, PlaceSort sort, BigDecimal swLat, BigDecimal swLot,
             BigDecimal neLat, BigDecimal neLot, PlaceSearchCond cond, PlaceSearchPage first) {
@@ -186,7 +184,7 @@ public class PlaceService {
     }
 
     /**
-     * 가상 스레드로 동시에 실행하고 넣은 순서대로 결과 반환 : 하나라도 실패하면 그 예외를 그대로 올림
+     * 가상 스레드로 동시에 실행하고 넣은 순서대로 결과 반환, 하나라도 실패하면 그 예외를 그대로 올림
      */
     private <T> List<T> runAll(List<Callable<T>> tasks) {
         if (tasks.isEmpty()) {
@@ -218,7 +216,7 @@ public class PlaceService {
     }
 
     /**
-     * 카카오 검색 결과를 저장하고 장소 번호·즐겨찾기 번호·거리를 붙인 목록 : 카카오 순서 유지, 숨긴 업체 제외
+     * 카카오 검색 결과를 저장하고 장소 번호/즐겨찾기 번호/거리를 붙인 목록, 카카오 순서 유지, 숨긴 업체 제외
      */
     private List<PlaceSummary> resolve(Long mbrSn, PlaceCategory category, PlaceSearchCond cond,
             List<PlaceSearchItem> items) {
@@ -288,7 +286,7 @@ public class PlaceService {
     }
 
     /**
-     * 범위를 바꿔 쓰는 검색 조건 : 거리 기준은 언제나 검색 시점의 지도 중앙
+     * 범위를 바꿔 쓰는 검색 조건, 거리 계산은 언제나 검색 시점의 지도 중앙
      */
     private PlaceSearchQuery toQuery(String query, PlaceSort sort, BigDecimal swLat, BigDecimal swLot,
             BigDecimal neLat, BigDecimal neLot, PlaceSearchCond cond, int page) {
@@ -334,7 +332,7 @@ public class PlaceService {
     }
 
     /**
-     * 빈 값 정리 : 카카오는 없는 전화번호를 빈 문자열로 줌
+     * 빈 값 정리, 카카오는 없는 전화번호를 빈 문자열로 줌
      */
     private String blankToNull(String value) {
         return value == null || value.isBlank() ? null : value;

@@ -5,7 +5,7 @@ import java.util.Arrays;
 /**
  * [이동 방식 코드]
  * - AIMG09 (AI_ROUT_MPNG.MVMN_MTHD_CD)
- * - 화면 이동·모달 열기만 실제로 이동하는 행이라 화면 ID와 지시어가 있어야 한다
+ * - 화면 이동/모달 열기만 실제로 이동하는 행이라 화면 ID와 지시어 필요
  */
 public enum AiRouteMoveType {
     PAGE("AIMC0032", true),

@@ -61,7 +61,7 @@
     </select>
 
     <select id="selectActiveRoutes" resultMap="routeResultMap">
-        /* AI 서버용 : 사용 중 행만 */
+        /* AI 서버용 : 사용 중 행만 조회 */
         <include refid="routeColumns" />
          WHERE USE_YN = 'Y'
            AND DEL_YN = 'N'
@@ -112,3 +112,4 @@
            AND DEL_YN = 'N'
     </update>
 </mapper>
+

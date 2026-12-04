@@ -36,8 +36,8 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [검사 수치 서비스]
- * - 검진상세 혈액검사 결과 목록·선택 삭제 (SCR-HLT-005, FN-HLT-005-02)
- * - 검사 수치 저장(인라인 추가·PDF 분석 결과)·수정 (SCR-HLT-007, FN-HLT-007-02·03·05)
+ * - 검진상세 혈액검사 결과 목록/선택 삭제
+ * - 검사 수치 저장(인라인 추가/PDF 분석 결과)/수정
  */
 @Service
 @RequiredArgsConstructor
@@ -87,7 +87,7 @@ public class InspectionValueService {
 
     /**
      * 검사 수치 선택 삭제
-     * - 다른 반려동물·삭제된 수치가 섞이면 전체 거절
+     * - 다른 반려동물/삭제된 수치가 섞이면 전체 거절
      */
     @Transactional
     public void delete(Long mbrSn, Long petSn, List<Long> inspNvlSns) {
@@ -107,9 +107,9 @@ public class InspectionValueService {
 
     /**
      * 검사 수치 저장
-     * - 같은 검진기록에 이미 있는 항목·요청 안 중복 항목은 건너뜀
+     * - 같은 검진기록에 이미 있는 항목/요청 안 중복 항목은 건너뜀
      * - 삭제된 같은 항목은 새 값으로 복구 (UK_INSP_NVL_1)
-     * - 저장·복구된 행만 반환
+     * - 저장/복구된 행만 반환
      */
     @Transactional
     public List<InspectionValueResponse> create(Long mbrSn, Long petSn, InspectionValueCreateRequest req) {
@@ -171,7 +171,7 @@ public class InspectionValueService {
     /**
      * 요청 1행 → 검사 수치
      * - 직접입력명이 있으면 코드는 비우거나 직접입력(HLTC0035)만, 없으면 12종 코드 필수
-     * - 거절하면 400 data에 행 칸 이름(예: values[0].inspArtclCd)
+     * - 거절 시 행 칸 이름을 data에 담음(예: values[0].inspArtclCd)
      */
     private InspectionValue toValue(Long ckupRcdSn, InspectionValueItemRequest item, String prefix) {
         String code = emptyToNull(item.inspArtclCd());
@@ -227,7 +227,7 @@ public class InspectionValueService {
     }
 
     /**
-     * 참고범위 짝 검증 : 하한·상한은 함께 있거나 둘 다 없음 (CK_INSP_NVL_REF_PAIR)
+     * 참고범위 짝 검증, 하한/상한은 함께 있거나 둘 다 없음 (CK_INSP_NVL_REF_PAIR)
      */
     private void checkRefPair(BigDecimal llmt, BigDecimal uplmt, String... fields) {
         if ((llmt == null) != (uplmt == null)) {
@@ -242,7 +242,7 @@ public class InspectionValueService {
     }
 
     /**
-     * 빈 값 불가 칸 : fields는 400 data에 담을 칸 이름
+     * 빈 값 불가 칸, fields는 data에 담을 칸 이름
      */
     private String requiredText(String value, String... fields) {
         String text = emptyToNull(value);

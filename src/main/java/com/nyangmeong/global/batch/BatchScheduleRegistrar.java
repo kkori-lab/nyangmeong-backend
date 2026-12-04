@@ -13,7 +13,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [배치 스케줄 등록]
- * - BatchJob 빈을 cron 으로 등록 -> 프록시 빈을 호출하므로 @Transactional 유지
+ * - BatchJob 빈을 cron으로 등록, 프록시 빈을 호출하므로 @Transactional 유지
  */
 @Component
 @RequiredArgsConstructor

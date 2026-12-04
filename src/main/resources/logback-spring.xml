@@ -8,7 +8,7 @@
 -->
 <configuration>
 	<!-- 변수 지정 -->
-    <!-- 로그 폴더(app.log.dir). 비우면 LogDirEnvironmentPostProcessor가 OS별 기본값을 채운다: Windows는 드라이브 루트 아래 home/ggorilab/logs, Mac은 /Users/Shared/ggorilab/logs -->
+    <!-- 로그 폴더(app.log.dir). 비우면 LogDirEnvironmentPostProcessor가 OS별 기본값을 채움 -->
     <springProperty name="LOG_DIR" source="app.log.dir" />
     <property name="LOG_PATH_NAME" value="${LOG_DIR}/application.log" />
 	
@@ -76,7 +76,7 @@
 		<appender-ref ref="STDOUT" />
 	</logger> 
 	
-	<!-- ResultSet을 포함한 모든 JDBC 호출 정보를 로그로 남기므로 매우 방대한 양의 로그가 생성된다. --> 
+	<!-- ResultSet을 포함한 모든 JDBC 호출 정보를 로그로 남기므로 매우 방대한 양의 로그가 생성됨. --> 
 	<logger name="jdbc.resultset" level="OFF" additivity="false">
 		<appender-ref ref="STDOUT" />
 	</logger> 

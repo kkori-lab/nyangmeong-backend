@@ -7,7 +7,7 @@ import org.apache.ibatis.annotations.Param;
 
 /**
  * [외부 API 호출 로그 Mapper]
- * - 영구 보관 (FN-ADM-112-04) : 삭제 쿼리 없음
+ * - 영구 보관이라 삭제 쿼리 없음
  */
 @Mapper
 public interface ExternalApiCallLogMapper {

@@ -81,7 +81,7 @@ class LostReportControllerTest {
         return LostReportResponse.of(detail, "010-1234-5678", List.of(), false, true);
     }
 
-    /** 등록·수정 공통 필수 항목 */
+    /** 등록/수정 공통 필수 항목 */
     private MockMultipartHttpServletRequestBuilder withForm(MockMultipartHttpServletRequestBuilder builder) {
         return (MockMultipartHttpServletRequestBuilder) builder
                 .param("petSeCd", "PETC0001").param("petNm", "보리").param("vrtySn", "1")

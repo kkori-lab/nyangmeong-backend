@@ -25,9 +25,9 @@ import com.nyangmeong.notification.service.NotificationService;
 
 /**
  * [검사 - 채팅방 읽음 때 그 방 거래 알림 읽음]
- * - 채팅방 읽음은 그 방 이동 경로의 내 알림을 읽음 처리한다(읽음 위치가 안 바뀌어도)
- * - 참여자가 아니면 알림을 건드리지 않는다
- * - 알림 서비스는 회원·경로를 그대로 Mapper 에 넘긴다
+ * - 채팅방 읽음 시 그 방 이동 경로의 내 알림도 읽음 (읽음 위치가 안 바뀌어도)
+ * - 참여자가 아니면 알림 안 건드림
+ * - 알림 서비스는 회원/경로를 그대로 Mapper에 넘김
  */
 class ChatReadNotificationTest {
 

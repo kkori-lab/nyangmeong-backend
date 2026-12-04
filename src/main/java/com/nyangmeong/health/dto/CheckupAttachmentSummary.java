@@ -6,7 +6,7 @@ import lombok.Data;
 
 /**
  * [검진기록 첨부 목록 행]
- * - 첨부 자료 탭·영상검사 칩 (FN-HLT-005-01·02)
+ * - 첨부 자료 탭/영상검사 칩
  */
 @Data
 public class CheckupAttachmentSummary {

@@ -29,8 +29,8 @@ import com.nyangmeong.pet.service.PointService;
 
 /**
  * [검사 - 등록 AI 도구의 서비스 검사 400 칸 이름]
- * - draft_checkup·draft_prescription·draft_etc_inspection·draft_repeat_prevention : 서비스가 거절한 칸을 data의 field로 알림
- * - 영수증 저장의 검진기록 등록은 칸 이름이 달라(pets[i]…) 비운다
+ * - draft_checkup/draft_prescription/draft_etc_inspection/draft_repeat_prevention, 서비스가 거절한 칸을 data의 field로 알림
+ * - 영수증 저장의 검진기록 등록은 칸 이름이 달라 비움
  */
 class HealthCreateFieldErrorTest {
 
@@ -48,7 +48,7 @@ class HealthCreateFieldErrorTest {
         assertThat(e.getFields()).containsExactly(fields);
     }
 
-    // 검진기록
+    /** 검진기록 */
 
     private CheckupService checkup(boolean typeExists) {
         CareScheduleMapper careScheduleMapper = mock(CareScheduleMapper.class);
@@ -85,7 +85,7 @@ class HealthCreateFieldErrorTest {
                 new ReceiptCheckupCommand(3L, YMD, "튼튼동물병원", "HLTC9999", null, null, null)));
     }
 
-    // 처방약
+    /** 처방약 */
 
     private PrescriptionService prescription() {
         return new PrescriptionService(mock(PrescriptionMapper.class), checkupService, mock(CareItemService.class),
@@ -116,7 +116,7 @@ class HealthCreateFieldErrorTest {
                 prescriptionReq("약", YMD.minusDays(1), PrescriptionStatus.TAKING.getCode())), "mdcnEndYmd");
     }
 
-    // 기타검사
+    /** 기타검사 */
 
     @Test
     void 기타검사_입력_검사명이나_결과가_공백만이면_그_칸() {
@@ -128,7 +128,7 @@ class HealthCreateFieldErrorTest {
                 "inspRsltCn");
     }
 
-    // 반복 예방
+    /** 반복 예방 */
 
     private RepeatPreventionService prevention(boolean articleExists) {
         CareScheduleMapper careScheduleMapper = mock(CareScheduleMapper.class);

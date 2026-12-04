@@ -13,7 +13,7 @@ import jakarta.validation.constraints.Size;
 
 /**
  * [지출 등록 요청]
- * - 날짜·카테고리·사용처·내용·영수증은 모든 줄에 공통 (FN-MYP-031-03)
+ * - 날짜/카테고리/사용처/내용/영수증은 모든 줄 공통
  * - 중복 확인(POST /expenses/duplicate-check)도 같은 본문
  */
 public record ExpenseCreateRequest(

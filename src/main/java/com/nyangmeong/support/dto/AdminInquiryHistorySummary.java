@@ -6,7 +6,7 @@ import lombok.Data;
 
 /**
  * [관리자 1:1 문의 상태 이력 항목]
- * - GET /api/admin/inquiries/{otoInqrySn} 의 hstrys[] (FN-ADM-042-03)
+ * - GET /api/admin/inquiries/{otoInqrySn}의 hstrys[]
  */
 @Data
 public class AdminInquiryHistorySummary {

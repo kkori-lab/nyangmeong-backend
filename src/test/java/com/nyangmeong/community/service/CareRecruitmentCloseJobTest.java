@@ -13,7 +13,7 @@ import com.nyangmeong.global.batch.BatchType;
 
 /**
  * [검사 - 펫돌봄 지난 모집 자동 마감 배치]
- * - 대상마다 마감을 부르고 처리 건수를 돌려주는지, 한 건 실패가 나머지를 막지 않는지
+ * - 대상마다 마감하고 건수 반환, 한 건 실패해도 나머지 진행
  */
 class CareRecruitmentCloseJobTest {
 

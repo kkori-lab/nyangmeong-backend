@@ -8,11 +8,11 @@ import com.nyangmeong.community.domain.LostReportDetail;
 
 /**
  * [실종 제보 응답]
- * - 상세·등록·수정 공통
- * - 찾았어요 상태면 작성자가 아닌 회원에게 본문·연락처·사진만 null (FN-CMU-002-09, 사람 결정 2026-12-01)
- * - expryCrtrDt 는 작성자에게만 준다
- * - mbrSn : 작성자 회원 번호(댓글 「작성자」 배지)
- * - dscvAutoCmntCn : 찾았어요를 누르면 달릴 자동 댓글(운영 설정 문구에 펫 이름·조사를 맞춘 것), 작성자이고 실종일 때만
+ * - 상세/등록/수정 공용
+ * - 찾았어요 상태면 작성자가 아닌 회원에게 본문/연락처/사진만 null (FN-CMU-002-09)
+ * - expryCrtrDt는 작성자에게만 줌
+ * - mbrSn은 작성자 회원 번호, 댓글 「작성자」 배지용
+ * - dscvAutoCmntCn은 찾았어요를 누르면 달릴 자동 댓글 문구, 작성자이고 실종일 때만 채움
  */
 public record LostReportResponse(
         Long lostTpofSn,
@@ -47,7 +47,7 @@ public record LostReportResponse(
         String dscvAutoCmntCn) {
 
     /**
-     * 전체 공개 응답 (품종명은 마스터명, 없으면 직접입력명)
+     * 전체 공개 응답, 품종명은 마스터명 없으면 직접입력명
      */
     public static LostReportResponse of(LostReportDetail detail, String cnpl, List<PostImageSummary> imgs,
             boolean liked, boolean owner) {
@@ -55,7 +55,7 @@ public record LostReportResponse(
     }
 
     /**
-     * 전체 공개 응답 + 찾았어요 자동 댓글 미리보기 문구
+     * 전체 공개 응답에 찾았어요 자동 댓글 미리보기 추가
      */
     public static LostReportResponse of(LostReportDetail detail, String cnpl, List<PostImageSummary> imgs,
             boolean liked, boolean owner, String dscvAutoCmntCn) {
@@ -71,7 +71,7 @@ public record LostReportResponse(
     }
 
     /**
-     * 찾았어요 글을 작성자가 아닌 회원이 볼 때 (본문·연락처·사진만 가림. 전단지 사진·본문에 연락처가 섞이기 쉬움)
+     * 작성자가 아닌 회원이 찾았어요 글을 볼 때, 본문/연락처/사진만 가림 (전단지에 연락처가 섞이기 쉬움)
      */
     public static LostReportResponse closed(LostReportDetail detail, boolean liked) {
         LostReportResponse full = of(detail, null, null, liked, false, null);
@@ -82,3 +82,4 @@ public record LostReportResponse(
                 full.wtnsPlcLot(), null, null, null, full.inqCnt(), full.rcmdtnCnt(), liked, false, null);
     }
 }
+

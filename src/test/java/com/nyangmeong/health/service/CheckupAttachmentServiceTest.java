@@ -40,7 +40,7 @@ import com.nyangmeong.pet.service.PetService;
 
 /**
  * [검사 - 검진기록 첨부]
- * - 영상 사진 필수 입력 (FN-HLT-005-01)
+ * - 영상 사진 필수 입력
  */
 class CheckupAttachmentServiceTest {
 

@@ -21,7 +21,7 @@ import com.nyangmeong.support.dto.InquirySummary;
 public interface InquiryMapper {
 
     /**
-     * 내 문의 목록 조회 (처리 상태 없으면 전체)
+     * 내 문의 목록 (처리 상태 없으면 전체)
      */
     List<InquirySummary> selectList(@Param("mbrSn") Long mbrSn, @Param("inqryPrcsSttsCd") String inqryPrcsSttsCd);
 
@@ -68,17 +68,17 @@ public interface InquiryMapper {
             @Param("receivedCd") String receivedCd);
 
     /**
-     * 접수 상태 문의 삭제 처리
+     * 접수 상태 문의 삭제
      */
     int updateInquiryDeleted(@Param("otoInqrySn") Long otoInqrySn, @Param("receivedCd") String receivedCd);
 
     /**
-     * 문의의 첨부사진 전체 삭제 처리
+     * 문의의 첨부사진 전체 삭제
      */
     int updateAllPhotosDeleted(Long otoInqrySn);
 
     /**
-     * 첨부사진 삭제 처리
+     * 첨부사진 삭제
      */
     int updatePhotosDeleted(@Param("otoInqrySn") Long otoInqrySn, @Param("atchFileSns") List<Long> atchFileSns);
 
@@ -90,13 +90,13 @@ public interface InquiryMapper {
             @Param("answeredCd") String answeredCd);
 
     /**
-     * 관리자 문의 목록 조회
+     * 관리자 문의 목록
      */
     List<AdminInquirySummary> selectAdminList(@Param("cond") AdminInquirySearchCond cond,
             @Param("inqryTypeCds") List<String> inqryTypeCds, @Param("inclDel") boolean inclDel);
 
     /**
-     * 관리자 문의 단건 조회 (삭제 문의 포함)
+     * 관리자 문의 단건 (삭제 문의 포함)
      */
     Inquiry selectAdminInquiry(Long otoInqrySn);
 
@@ -117,19 +117,19 @@ public interface InquiryMapper {
             @Param("answeredCd") String answeredCd);
 
     /**
-     * 캐릭터 오류 처리 결과 기록
+     * 캐릭터 오류 결과 기록
      */
     int updateCharErrResult(@Param("otoInqrySn") Long otoInqrySn,
             @Param("charErrPrcsRsltCd") String charErrPrcsRsltCd);
 
     /**
-     * 캐릭터 오류 다시 처리 결과 기록 (기록된 결과가 bfrCd 일 때만)
+     * 캐릭터 오류 재처리 결과 기록 (기록된 결과가 bfrCd일 때만)
      */
     int updateCharErrResultRetry(@Param("otoInqrySn") Long otoInqrySn, @Param("bfrCd") String bfrCd,
             @Param("charErrPrcsRsltCd") String charErrPrcsRsltCd);
 
     /**
-     * 처리 상태별 문의 수 조회
+     * 처리 상태별 문의 수
      */
     long countByStatus(@Param("inqryPrcsSttsCd") String inqryPrcsSttsCd, @Param("inqryTypeCd") String inqryTypeCd);
 }

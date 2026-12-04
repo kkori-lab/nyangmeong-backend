@@ -29,8 +29,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [처방약 서비스]
- * - 처방약 목록·추가·수정·삭제, 복용 종료일 경과 자동 종료 (SCR-HLT-005, FN-HLT-005-03)
- * - 복용중 + 주기 체크 ON일 때만 투약 케어 항목 유지 : 그 밖에는 삭제(완료 기록 유지)
+ * - 복용중이고 주기 체크 ON일 때만 투약 케어 항목 유지, 아니면 삭제(완료 기록 유지)
  */
 @Service
 @RequiredArgsConstructor
@@ -127,7 +126,7 @@ public class PrescriptionService {
 
     /**
      * 처방약 일괄 저장
-     * - 전부 검증·잠금 조회한 뒤 저장 : 하나라도 실패하면 전부 되돌림
+     * - 하나라도 실패하면 전부 되돌림
      */
     @Transactional
     public List<PrescriptionResponse> saveAll(Long mbrSn, Long petSn, PrescriptionBulkSaveRequest req) {
@@ -213,9 +212,6 @@ public class PrescriptionService {
         return expired.size();
     }
 
-    /**
-     * 투약 케어 항목 추가·삭제
-     */
     private void syncMedicationItem(Long mbrSn, Long petSn, Prescription prescription, String actorId) {
         boolean isLinked = PrescriptionStatus.TAKING.is(prescription.getPrscSttsCd())
                 && "Y".equals(prescription.getCareRfltYn());
@@ -238,7 +234,7 @@ public class PrescriptionService {
     }
 
     /**
-     * 복용 기간 검사 : fields는 400 data에 담을 칸 이름(일괄 저장 행은 그대로)
+     * 복용 기간 검사, fields는 오류에 담을 칸 이름
      */
     private void checkPeriod(Prescription prescription, String... fields) {
         if (prescription.getMdcnEndYmd().isBefore(prescription.getMdcnBgngYmd())) {
@@ -262,7 +258,7 @@ public class PrescriptionService {
     }
 
     /**
-     * 일괄 저장 대기 1건 : 추가 여부, 수정 전 상태
+     * 일괄 저장 대기 1건, 추가 여부와 수정 전 상태
      */
     private record PendingSave(Prescription prescription, boolean isNew, String bfrSttsCd) {
     }

@@ -45,8 +45,8 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [관찰 서비스]
- * - 관찰 항목 목록·등록·종료, 관찰 회차 목록·사진·추가·수정·삭제 (SCR-HLT-002, FN-HLT-002-15~25·32)
- * - 회차 번호는 저장하지 않고 조회 때 관찰일 순으로 매김(삭제 뒤 1회차부터 다시 번호가 매겨짐)
+ * - 관찰 항목 목록/등록/종료, 관찰 회차 목록/사진/추가/수정/삭제
+ * - 회차 번호는 저장하지 않고 조회 때 관찰일 순으로 매김, 삭제하면 번호가 다시 매겨짐
  */
 @Service
 @RequiredArgsConstructor
@@ -62,7 +62,7 @@ public class ObservationService {
 
     /**
      * 관찰 항목 목록 조회
-     * - 관찰 중 항목이 먼저, 같은 상태 안에서는 최근 관찰일 내림차순
+     * - 관찰 중 항목이 먼저, 같은 상태 안에서는 최근 관찰일 순
      */
     @Transactional(readOnly = true)
     public List<ObservationItemSummary> searchItems(Long mbrSn, Long petSn, ObservationItemSearchCond cond) {
@@ -187,7 +187,7 @@ public class ObservationService {
     }
 
     /**
-     * 관찰 회차 수정(보낸 값만, 사진을 보내면 교체, clearFields의 크기·변화·메모는 비움)
+     * 관찰 회차 수정(보낸 값만, 사진은 보내면 교체, clearFields 항목은 비움)
      */
     @Transactional
     public ObservationCycleResponse updateCycle(Long mbrSn, Long petSn, Long obsrvCyclSn,
@@ -242,7 +242,7 @@ public class ObservationService {
     }
 
     /**
-     * 항목 요약에 첫·최근 회차, 회차 수, 마지막 회차 증감을 채움
+     * 항목 요약에 첫/최근 회차, 회차 수, 마지막 회차 증감 채움
      */
     private void fillCycles(ObservationItemSummary item, List<ObservationCycleSummary> cycles) {
         if (cycles.isEmpty()) {
@@ -274,7 +274,7 @@ public class ObservationService {
     }
 
     /**
-     * 관찰 사진 저장 폴더 소유자 : 올린 사람이 아니라 주양육자 폴더
+     * 관찰 사진 폴더 소유자는 올린 사람이 아니라 주양육자
      */
     private FileOwner photoOwner(Long petSn) {
         return FileOwner.pet(petService.getPrimaryCaregiverMbrSn(petSn), petSn);
@@ -302,7 +302,7 @@ public class ObservationService {
     }
 
     /**
-     * 회차 값 검사 : 관찰일은 오늘 이후 불가, 크기는 0보다 커야 함
+     * 회차 값 검사, 관찰일은 오늘 이후 불가/크기는 0보다 커야 함
      */
     private void checkCycleValue(LocalDateTime obsrvDt, BigDecimal obsrvSz) {
         if (obsrvDt != null && obsrvDt.toLocalDate().isAfter(LocalDate.now(ZONE))) {

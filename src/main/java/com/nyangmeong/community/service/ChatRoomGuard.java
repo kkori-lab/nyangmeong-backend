@@ -13,7 +13,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [채팅방 접근 검사]
- * - 참여자(나간 사람 포함)만 방을 읽고, 쓰기·거래 진행은 참여 중인 사람만
+ * - 참여자(나간 사람 포함)만 방을 읽고, 쓰기/거래 진행은 참여 중인 사람만 허용
  * - 호출하는 서비스의 트랜잭션 안에서 쓴다
  */
 @Component
@@ -53,3 +53,4 @@ public class ChatRoomGuard {
         return mbrSn.equals(room.getOwnerMbrSn());
     }
 }
+

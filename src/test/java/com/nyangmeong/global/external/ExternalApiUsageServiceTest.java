@@ -22,7 +22,7 @@ import com.nyangmeong.global.error.ErrorCode;
 import com.nyangmeong.global.response.PageQuery;
 
 /**
- * [검사 - 외부 API 호출 로그 기록·사용량 조회]
+ * [검사 - 외부 API 호출 로그 기록/사용량 조회]
  */
 class ExternalApiUsageServiceTest {
 

@@ -6,9 +6,8 @@ import jakarta.validation.constraints.Size;
 
 /**
  * [관리자 공지 등록 요청]
- * - POST /api/admin/notices (FN-ADM-040-02·03·05)
- * - ntcMttrCn : 이미지는 ![](/api/files/{atchFileSn}) 한 줄로 넣는다
- * - notiSndngYn : 등록 때만 받는다. 수정 때는 다시 보내지 않음
+ * - ntcMttrCn: 이미지는 ![](/api/files/{atchFileSn}) 한 줄로 넣음
+ * - notiSndngYn: 등록 때만 받음, 수정 때는 다시 안 보냄
  */
 public record AdminNoticeCreateRequest(
         @NotBlank(message = "제목을 입력해 주세요.") @Size(max = 200, message = "제목은 200자 이내로 입력해 주세요.") String ntcMttrTtl,

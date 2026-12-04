@@ -5,7 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import org.junit.jupiter.api.Test;
 
 /**
- * [검사 - 찾았어요 자동 댓글 문구의 [펫이름]·조사 맞춤]
+ * [검사 - 찾았어요 자동 댓글 문구의 [펫이름]과 조사 맞춤]
  */
 class FoundCommentTextTest {
 

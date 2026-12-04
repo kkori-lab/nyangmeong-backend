@@ -27,7 +27,7 @@ import tools.jackson.databind.json.JsonMapper;
 /**
  * [카카오 로컬 키워드 검색 클라이언트]
  * - GET /v2/local/search/keyword.json, Authorization: KakaoAK {REST API 키}
- * - 호출마다 외부 API 호출 로그(KAKAO_LOCAL)에 성공·실패·시간초과를 남김 : 로그 저장 실패는 검색을 막지 않음
+ * - 호출마다 외부 API 호출 로그(KAKAO_LOCAL)에 성공/실패/시간초과를 남김 : 로그 저장 실패는 검색을 막지 않음
  */
 @Slf4j
 @Component

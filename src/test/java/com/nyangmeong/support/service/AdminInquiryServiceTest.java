@@ -41,7 +41,7 @@ import com.nyangmeong.support.dto.AdminInquirySummary;
 import com.nyangmeong.support.mapper.InquiryMapper;
 
 /**
- * [검사 - 관리자 1:1 문의 목록·상세·답변·캐릭터 오류 처리]
+ * [검사 - 관리자 1:1 문의 목록/상세/답변/캐릭터 오류 처리]
  */
 class AdminInquiryServiceTest {
 

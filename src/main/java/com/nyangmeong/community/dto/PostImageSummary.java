@@ -4,7 +4,7 @@ import com.nyangmeong.community.domain.PostImage;
 
 /**
  * [게시글 이미지 항목]
- * - 이미지 조회 경로는 첨부파일 API로 만든다
+ * - 이미지 경로는 첨부파일 API로 만듦
  */
 public record PostImageSummary(Long atchFileSn, Integer sortSeq) {
 

@@ -32,7 +32,7 @@ import com.nyangmeong.global.error.ErrorCode;
 import com.nyangmeong.global.security.crypto.FieldCryptoService;
 
 /**
- * [검사 - AI 대화 저장·조회·메시지 추가·삭제·파기]
+ * [검사 - AI 대화 저장/조회/메시지 추가/삭제/파기]
  */
 class AiConversationServiceTest {
 

@@ -9,7 +9,7 @@ import com.nyangmeong.community.domain.Report;
 
 /**
  * [관리자 신고 상세 응답]
- * - 대상이 게시글이면 pstTtl·pstCn·pstSttsCd, 댓글이면 cmntCn·delYn, 채팅 상대면 otoChatRoomSn (채팅 원문은 주지 않음)
+ * - 게시글이면 pstTtl/pstCn/pstSttsCd, 댓글이면 cmntCn/delYn, 채팅 상대면 otoChatRoomSn (채팅 원문 안 줌)
  */
 public record AdminReportDetailResponse(Long dclrSn, String dclrRsnCd, String dclrDtlCn, String dclrPrcsSttsCd,
         String dclrActnCd, Long mbrSn, String mbrNcnm, LocalDateTime prcsDt, LocalDateTime regDt, Long pstSn,

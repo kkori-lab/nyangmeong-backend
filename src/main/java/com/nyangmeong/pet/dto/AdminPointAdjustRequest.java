@@ -8,7 +8,7 @@ import jakarta.validation.constraints.Size;
 
 /**
  * [관리자 포인트 조정 요청]
- * - SCR-ADM-072 (FN-ADM-072-02), dlngPnt는 지급 +·차감 -, 0은 서비스에서 막음
+ * - dlngPnt는 지급 +, 차감 -, 0은 서비스에서 막음
  */
 public record AdminPointAdjustRequest(
         /** 회원일련번호 */

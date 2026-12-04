@@ -35,7 +35,7 @@ import com.nyangmeong.global.file.FileStore;
 import tools.jackson.databind.json.JsonMapper;
 
 /**
- * [검사 - Python AI 서버의 영수증 분석 결과·상태 보고] (FN-AIM-010-01·013-04)
+ * [검사 - Python AI 서버의 영수증 분석 결과/상태 보고] (FN-AIM-010-01, 013-04)
  */
 class ReceiptReportTest {
 

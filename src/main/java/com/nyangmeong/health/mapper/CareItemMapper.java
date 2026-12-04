@@ -49,7 +49,7 @@ public interface CareItemMapper {
 
     /**
      * 모든 반려동물의 삭제되지 않은 기본 케어 항목 조회 (케어미션 출제 후보용)
-     * - 반려동물·항목명·구역·표시여부·다음 예정일만 채움
+     * - 반려동물/항목명/구역/표시여부/다음 예정일만 채움
      */
     List<CareItem> selectBasicItemsForMission();
 
@@ -74,7 +74,7 @@ public interface CareItemMapper {
     int updateItem(@Param("item") CareItem item, @Param("actorId") String actorId);
 
     /**
-     * 케어리스트 표시 항목 저장 (※신규 정책)
+     * 케어리스트 표시 항목 저장
      * - 반려동물의 삭제되지 않은 항목 중 indctSns는 'Y', 나머지는 'N'
      */
     int updateIndications(@Param("petSn") Long petSn, @Param("indctSns") Collection<Long> indctSns,

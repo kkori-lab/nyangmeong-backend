@@ -21,9 +21,8 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [관리자 품종 서비스]
- * - SCR-ADM-101 (FN-ADM-101-01)
- * - 삭제 없음 : 사용 안 함이면 공용 품종 목록·새 등록 선택에서 빠짐, 이미 등록된 반려동물은 그대로
- * - 품종 코드는 서버가 매김 : 강아지 DOGV·고양이 CATV + 그 접두 최대 번호 + 1 (네 자리)
+ * - 삭제 없음, 사용 안 함이면 목록과 새 등록 선택에서 빠짐 (등록된 반려동물은 그대로)
+ * - 품종 코드는 서버가 매김, 강아지 DOGV/고양이 CATV + 최대 번호 + 1
  */
 @Service
 @RequiredArgsConstructor
@@ -37,7 +36,7 @@ public class AdminBreedService {
     private final AdminTaskLogService adminTaskLogService;
 
     /**
-     * 관리자 품종 목록 조회 (사용 안 함 포함, 종·정렬 순서·번호순)
+     * 관리자 품종 목록, 사용 안 함 포함
      */
     @Transactional(readOnly = true)
     public List<AdminBreedSummary> search(String petSeCd) {
@@ -70,7 +69,7 @@ public class AdminBreedService {
         try {
             breedMapper.insert(breed);
         } catch (DuplicateKeyException e) {
-            // 같은 품종 코드를 동시에 매긴 경우 (UK_VRTY_1)
+            /** 같은 품종 코드를 동시에 매긴 경우 (UK_VRTY_1) */
             throw new CustomException(ErrorCode.DUPLICATE_VRTY_NM);
         }
         AdminBreedSummary created = AdminBreedSummary.from(breed);
@@ -80,7 +79,7 @@ public class AdminBreedService {
     }
 
     /**
-     * 품종 수정 (보낸 칸만, 종·코드는 안 바꿈)
+     * 품종 수정, 보낸 칸만 반영
      */
     @Transactional
     public AdminBreedSummary update(Long actorSn, Long vrtySn, AdminBreedUpdateRequest req) {
@@ -115,9 +114,6 @@ public class AdminBreedService {
         return breed;
     }
 
-    /**
-     * 구분 코드의 품종 코드 접두 (모르는 구분이면 400)
-     */
     private String prefixOf(String petSeCd) {
         if (PetSe.DOG.is(petSeCd)) {
             return "DOGV";
@@ -129,7 +125,7 @@ public class AdminBreedService {
     }
 
     /**
-     * 앞뒤 공백 지운 뒤 1~50자 (아니면 400)
+     * 앞뒤 공백 제거 후 1~50자
      */
     private String normalizeName(String vrtyNm) {
         String name = vrtyNm.strip();
@@ -140,7 +136,7 @@ public class AdminBreedService {
     }
 
     /**
-     * 같은 구분에 공백을 무시하고 같은 이름이 있으면 409 (사용 안 함 포함)
+     * 같은 구분에 같은 이름이 있는지 검사, 사용 안 함 포함
      */
     private void checkUniqueName(String petSeCd, String vrtyNm, Long excludeVrtySn) {
         String nameKey = vrtyNm.replaceAll("\\s", "");
@@ -153,3 +149,4 @@ public class AdminBreedService {
         return value ? "Y" : "N";
     }
 }
+

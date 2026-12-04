@@ -12,8 +12,8 @@ import org.w3c.dom.NodeList;
 
 /**
  * [검사 - 반려동물 전체 조회 매퍼 XML 조건]
- * - DB에 붙지 않고 SQL 문장만 확인 (docs/convention/test.md)
- * - 검진기록 번호 목록(IN)·삭제 제외·정렬 (FN-HLT-011-03·06~09)
+ * - DB 없이 SQL 문장만 확인
+ * - 검진기록 번호 목록(IN)/삭제 제외/정렬
  */
 class HealthOverviewMapperXmlTest {
 

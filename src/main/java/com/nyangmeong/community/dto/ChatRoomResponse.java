@@ -5,11 +5,11 @@ import com.nyangmeong.community.domain.ChatRoomDetail;
 
 /**
  * [채팅방 응답]
- * - ctptMbr* : 보는 사람 기준 상대 회원(보호자에게는 지원자, 지원자에게는 보호자)
- * - myRole : GUARDIAN(게시글 작성자) 또는 SITTER(지원자)
- * - ctptLeft : 상대가 이 방을 나갔으면 true(상대가 메시지를 보내거나 같은 글로 다시 대화하면 false)
- * - created : 이번 요청으로 방을 만들었는지
- * - cnclDmnd : 이 매칭의 가장 최근 거래 취소 요청(조회에서만 채움, 없으면 null)
+ * - ctptMbr*는 보는 사람 기준 상대 회원
+ * - myRole은 GUARDIAN(게시글 작성자) 또는 SITTER(지원자)
+ * - ctptLeft는 상대가 나갔으면 true, 상대가 메시지를 보내거나 다시 대화하면 false
+ * - created는 이번 요청으로 방을 만들었는지
+ * - cnclDmnd는 가장 최근 거래 취소 요청, 조회에서만 채움
  */
 public record ChatRoomResponse(
         Long otoChatRoomSn,

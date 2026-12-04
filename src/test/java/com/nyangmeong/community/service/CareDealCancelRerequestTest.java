@@ -29,7 +29,7 @@ import com.nyangmeong.global.notification.EventPublisher;
 
 /**
  * [검사 - 거절된 거래 취소 요청의 재요청 제한]
- * - 이번 거래에서 내 요청이 거절된 적이 있으면 409 로 거절하고 저장하지 않음, 상대·거절 이력 없는 사람은 요청 가능
+ * - 이번 거래에서 내 요청이 거절된 적 있으면 저장 안 함, 상대나 이력 없는 사람은 요청 가능
  */
 class CareDealCancelRerequestTest {
 

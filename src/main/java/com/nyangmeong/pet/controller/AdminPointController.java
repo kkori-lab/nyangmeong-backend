@@ -27,8 +27,6 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [관리자 포인트 컨트롤러]
- * - SCR-ADM-011 (FN-ADM-011-04) 회원 한 명 원장
- * - SCR-ADM-072 (FN-ADM-072-01·02) 전체 원장·수동 조정
  */
 @RestController
 @RequiredArgsConstructor

@@ -4,7 +4,7 @@ import lombok.Data;
 
 /**
  * [상점 아이템 행]
- * - hldYn : 현재 꾸미는 캐릭터 기준 보유 여부 (FN-MYP-011-03)
+ * - hldYn은 현재 꾸미는 캐릭터 기준 보유 여부
  */
 @Data
 public class ShopItemSummary {

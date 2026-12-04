@@ -31,7 +31,6 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [회원 정지 서비스]
- * - SCR-ADM-012 (FN-ADM-012-01~05)
  */
 @Service
 @RequiredArgsConstructor
@@ -92,8 +91,8 @@ public class MemberSuspensionService {
 
     /**
      * 처리자 없는 기간 정지 (채팅 상대 신고 누적)
-     * - 정상 일반 회원만, 정지할 수 없으면 예외 없이 false : 부르는 쪽 트랜잭션을 깨지 않게
-     * - 해제는 관리자 정지 해제(release)나 기간 만료 배치
+     * - 정상 일반 회원만, 정지할 수 없으면 예외 없이 false (부르는 쪽 트랜잭션을 깨지 않게)
+     * - 해제는 관리자 정지 해제나 기간 만료 배치
      */
     @Transactional
     public boolean suspendBySystem(Long mbrSn, int suspnDayCnt, String suspnRsn) {

@@ -24,8 +24,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [포인트 내역 컨트롤러]
- * - 선택한 월의 적립·사용 내역 (FN-MYP-020-02), yearMonth = yyyy-MM, 없으면 이번 달
- * - 형식이 틀린 yearMonth : 변환 실패 -> GlobalExceptionHandler 400
+ * - yearMonth는 yyyy-MM, 없으면 이번 달
  */
 @RestController
 @RequiredArgsConstructor

@@ -9,8 +9,8 @@ import org.springframework.web.socket.messaging.SessionDisconnectEvent;
 
 /**
  * [채팅방 보는 중 등록]
- * - STOMP 연결(세션)별로 지금 보고 있는 방을 기억 -> 회원의 연결 중 하나라도 그 방을 보면 보는 중
- * - 연결이 끊기면 등록이 지워짐, 서버 한 대 기준 메모리 보관
+ * - STOMP 세션별로 보고 있는 방을 기억, 연결 중 하나라도 보면 보는 중
+ * - 연결이 끊기면 등록 삭제, 서버 한 대 메모리 보관
  */
 @Component
 public class ChatViewRegistry {

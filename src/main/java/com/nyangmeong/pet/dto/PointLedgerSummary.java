@@ -6,8 +6,8 @@ import lombok.Data;
 
 /**
  * [포인트 내역 행]
- * - GET /point-ledgers, 최신순 (FN-MYP-020-02)
- * - dlngPnt 부호로 적립·사용 구분
+ * - GET /point-ledgers, 최신순
+ * - dlngPnt 부호로 적립/사용 구분
  */
 @Data
 public class PointLedgerSummary {

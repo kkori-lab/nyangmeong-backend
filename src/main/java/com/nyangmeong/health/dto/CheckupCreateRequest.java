@@ -10,7 +10,7 @@ import jakarta.validation.constraints.Size;
 
 /**
  * [검진기록 직접 등록 요청]
- * - schdlSn: [옮겨 연결하기]를 고른 경우만 (FN-HLT-002-46)
+ * - schdlSn: [옮겨 연결하기]를 고른 경우만 사용
  */
 public record CheckupCreateRequest(
         @NotNull LocalDate ckupYmd,
@@ -20,3 +20,4 @@ public record CheckupCreateRequest(
         @Size(max = 200) String ckupMemoCn,
         Long schdlSn) {
 }
+

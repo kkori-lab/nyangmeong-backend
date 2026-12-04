@@ -22,7 +22,7 @@ import com.nyangmeong.global.setting.SystemSettingService;
 import com.nyangmeong.global.validation.ProfanityFilter;
 
 /**
- * [검사 - 찾았어요·게시 종료된 실종 글 좋아요 차단]
+ * [검사 - 찾았어요/게시 종료된 실종 글 좋아요 차단]
  */
 class PostLikeLostClosedTest {
 

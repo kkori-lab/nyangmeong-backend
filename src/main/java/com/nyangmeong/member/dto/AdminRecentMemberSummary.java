@@ -6,7 +6,6 @@ import lombok.Data;
 
 /**
  * [관리자 대시보드 최근 가입 회원 한 줄]
- * - SCR-ADM-001 (FN-ADM-001-02)
  */
 @Data
 public class AdminRecentMemberSummary {

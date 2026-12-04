@@ -11,8 +11,8 @@ import jakarta.validation.constraints.Size;
 
 /**
  * [일정 등록 요청]
- * - 종류별 필수값(병원: 검진유형·병원명, 그 외: 일정명)은 서비스에서 재검증
- * - @AiRequiredIf : AI 매니저 도구 목록에 같은 규칙 표시
+ * - 종류별 필수값은 서비스에서 재검증 (병원은 검진유형/병원명, 그 외는 일정명)
+ * - @AiRequiredIf, AI 매니저 도구 목록에 같은 규칙 표시
  */
 @AiRequiredIf(field = "ckupTypeCd", when = "schdlKndCd", equals = "HLTC0057")
 @AiRequiredIf(field = "hsptlNm", when = "schdlKndCd", equals = "HLTC0057")

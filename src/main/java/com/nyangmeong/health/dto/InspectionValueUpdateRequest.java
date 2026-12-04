@@ -13,8 +13,8 @@ import jakarta.validation.constraints.Size;
 
 /**
  * [검사 수치 수정 요청]
- * - 보낸 항목만 수정, 검사 항목은 변경 불가 : 단위는 빈 값 불가
- * - 참고범위는 refRange 묶음 : 안 보내면 유지, 보내면 두 값으로 덮어씀({null, null}이면 비움)
+ * - 보낸 항목만 수정, 검사 항목은 변경 불가, 단위는 빈 값 불가
+ * - 참고범위는 refRange 묶음, 안 보내면 유지/보내면 두 값으로 덮어씀({null, null}이면 비움)
  */
 public record InspectionValueUpdateRequest(
         @DecimalMin("0") @Digits(integer = 7, fraction = 2) BigDecimal rsltNvl,

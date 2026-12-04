@@ -30,7 +30,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [JWT 발급/검증]
- * - subject : MBR_SN / sid : 로그인 세션(RFRSH_TKN_SN) / typ : access·refresh
+ * - subject : MBR_SN / sid : 로그인 세션(RFRSH_TKN_SN) / typ : access/refresh
  * - Spring Security 내장 Nimbus 구현, HS256
  */
 @Component
@@ -130,7 +130,7 @@ public class JwtTokenProvider {
         try {
             return new TokenClaims(Long.valueOf(jwt.getSubject()), Long.valueOf(jwt.getClaimAsString(SID_CLAIM)));
         } catch (NumberFormatException e) {
-            /** subject·sid 형식 불일치 */
+            /** subject/sid 형식 불일치 */
             throw new CustomException(ErrorCode.UNAUTHORIZED);
         }
     }

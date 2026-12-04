@@ -131,7 +131,7 @@ class AdminTaskLogServiceTest {
     }
 
     /**
-     * 시작·커밋을 아무것도 하지 않는 트랜잭션 매니저
+     * 시작/커밋을 아무것도 하지 않는 트랜잭션 매니저
      */
     static class NoopTransactionManager extends AbstractPlatformTransactionManager {
 

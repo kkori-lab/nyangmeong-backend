@@ -17,7 +17,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [아이템 컨트롤러]
- * - 이미지는 파일 자체 응답 (docs/convention/api.md 보호 파일 다운로드)
+ * - 이미지는 파일 자체 응답
  */
 @RestController
 @RequiredArgsConstructor

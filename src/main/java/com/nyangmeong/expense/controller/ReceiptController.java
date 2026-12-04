@@ -24,8 +24,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [영수증 컨트롤러]
- * - 분석 결과 다시 열기·원본 이미지 (SCR-AIM-008·013, 확인 화면은 SCR-HLT-002)
- * - 업로드·분석은 Python AI 서버 (내부 API ReceiptInternalController)
+ * - 업로드/분석은 Python AI 서버 (ReceiptInternalController)
  */
 @RestController
 @RequiredArgsConstructor

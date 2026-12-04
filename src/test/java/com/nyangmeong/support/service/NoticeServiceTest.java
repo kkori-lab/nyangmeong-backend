@@ -21,7 +21,7 @@ import com.nyangmeong.support.dto.NoticeSearchCond;
 import com.nyangmeong.support.mapper.NoticeMapper;
 
 /**
- * [검사 - 공지사항 목록·상세]
+ * [검사 - 공지사항 목록/상세]
  */
 class NoticeServiceTest {
 

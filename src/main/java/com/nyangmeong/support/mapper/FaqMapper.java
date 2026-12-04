@@ -16,17 +16,17 @@ import com.nyangmeong.support.dto.FaqSummary;
 public interface FaqMapper {
 
     /**
-     * FAQ 목록 조회 (카테고리·질문·답변 검색, 정렬 순서)
+     * FAQ 목록 (카테고리/질문/답변 검색)
      */
     List<FaqSummary> selectList(@Param("faqClsfCd") String faqClsfCd, @Param("keyword") String keyword);
 
     /**
-     * 관리자 FAQ 목록 조회 (비노출 포함, 카테고리·질문·답변 검색) - SCR-ADM-041
+     * 관리자 FAQ 목록 (비노출 포함, 카테고리/질문/답변 검색)
      */
     List<AdminFaqSummary> selectAdminList(@Param("faqClsfCd") String faqClsfCd, @Param("keyword") String keyword);
 
     /**
-     * 관리자 FAQ 단건 조회 (사용 여부 무관)
+     * 관리자 FAQ 단건 (사용 여부 가리지 않음)
      */
     Faq selectAdminFaq(@Param("faqSn") Long faqSn);
 

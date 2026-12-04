@@ -15,7 +15,7 @@ import lombok.extern.slf4j.Slf4j;
 
 /**
  * [배치 실행과 이력 기록]
- * - 트랜잭션 밖에서 기록 -> 배치가 롤백돼도 이력은 남음
+ * - 트랜잭션 밖에서 기록해서 배치가 롤백돼도 이력은 남음
  * - 잠금은 메모리 : 서버가 죽어도 풀림, 서버 1대 전제
  * - 이력 기록 실패는 로그만 남김 : 이력 때문에 배치가 멈추면 안 됨
  */
@@ -79,7 +79,7 @@ public class BatchRunner {
     }
 
     /**
-     * 수동 실행 거부 처리 : 실행 풀이 받지 않은 실행을 실패로 남기고 잠금 해제
+     * 수동 실행 거부 시 실행을 실패로 남기고 잠금 해제
      */
     public void reject(BatchJob job, BatchExecution execution, RuntimeException e) {
         log.error("[Batch] 수동 실행 시작 실패 type={} : {}", job.type(), e.getMessage());

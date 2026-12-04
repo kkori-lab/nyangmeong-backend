@@ -51,17 +51,14 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [반려동물 서비스]
- * - 내 반려동물 목록 (SCR-MYP-001·002), 다른 도메인도 이 목록을 씀
- * - 등록·수정·상세·대표 지정 (SCR-MYP-003, FN-MYP-010-05)
- * - 양육자 목록·연동 해제 (SCR-MYP-004·006), 연동 양육자 회원 번호는 다른 도메인도 씀
- * - 삭제 (SCR-MYP-002) : 가계부만 남기고 같은 트랜잭션에서 soft delete, 위층 기록은 PetDeletedEvent 를 받은 쪽이 지운다 (docs/api/issues.md 마이페이지 3번)
- * - 정렬 = 내 양육관계 등록순 (docs/api/issues.md 마이페이지 1번 결정 전까지)
+ * - 삭제는 지출만 남김, 건강기록/AI 대화는 PetDeletedEvent 받는 쪽에서 삭제
+ * - 목록 정렬 기준 미정, 지금은 양육관계 등록순
  */
 @Service
 @RequiredArgsConstructor
 public class PetService {
 
-    /** 관리자 대시보드 종·품종 분포 행 수 */
+    /** 관리자 대시보드 종/품종 분포 행 수 */
     private static final int DISTRIBUTION_LIMIT = 20;
     /** 품종을 직접 입력한 반려동물의 분포 품종 이름 */
     private static final String DRCT_INPT_VRTY_NM = "직접 입력";
@@ -111,7 +108,7 @@ public class PetService {
     }
 
     /**
-     * 내 반려동물 한도 조회 (운영 설정 최대 수, 공동양육 포함 합계, 남은 자리)
+     * 내 반려동물 한도 조회, 최대 수/합계/남은 자리
      */
     @Transactional(readOnly = true)
     public PetLimitResponse getPetLimit(Long mbrSn) {
@@ -132,7 +129,7 @@ public class PetService {
      */
     @Transactional
     public PetResponse createPet(Long mbrSn, PetCreateRequest req) {
-        /** 같은 회원의 동시 등록·수락이 한도를 넘지 않게 회원 행을 잠근 뒤 센다 */
+        /** 동시 등록/수락 한도 초과 방지 */
         petMapper.lockMemberForPetLimit(mbrSn);
         int maxPetCount = maxPetCount();
         if (petMapper.countLinkedPets(mbrSn) >= maxPetCount) {
@@ -152,7 +149,7 @@ public class PetService {
         pet.setNutrYn(Boolean.TRUE.equals(req.nutrYn()) ? "Y" : "N");
         pet.setPetBdwg(req.petBdwg());
         pet.setGoalBdwg(req.goalBdwg());
-        /** 정상 범위 : 'N' 이면 서버가 petBdwg 로 계산(보낸 값 무시), 'Y'(기본) 이면 보낸 값 그대로 (FN-MYP-003-04) */
+        /** 'N'이면 서버가 체중으로 계산하고 보낸 값은 무시 (FN-MYP-003-04) */
         pet.setBdwgRngDrctInptYn(req.bdwgRngDrctInptYn() == null ? "Y" : req.bdwgRngDrctInptYn());
         if ("N".equals(pet.getBdwgRngDrctInptYn())) {
             applyAutoBdwgRange(pet);
@@ -179,11 +176,11 @@ public class PetService {
         rel.setPetSn(pet.getPetSn());
         rel.setMbrSn(mbrSn);
         rel.setBrupRoleCd(BrupRole.PRIMARY.getCode());
-        /** 첫 반려동물 = 대표 (FN-MYP-010-05) */
+        /** 첫 반려동물이 대표 (FN-MYP-010-05) */
         rel.setRprsPetYn(primaryCount == 0 ? "Y" : "N");
         rel.setMdfrId(actorId);
         petMapper.insertBrupRel(rel);
-        /** 커밋된 뒤 오늘 케어미션 출제 : 실패해도 등록은 성공 (PetCreatedEventListener) */
+        /** 미션 출제가 실패해도 등록은 성공 */
         applicationEventPublisher.publishEvent(new PetCreatedEvent(pet.getPetSn(), LocalDate.now(MISSION_ZONE)));
 
         return toResponse(mbrSn, loadPet(pet.getPetSn()));
@@ -241,12 +238,7 @@ public class PetService {
         if (goalBdwgReset) {
             pet.setGoalBdwg(null);
         }
-        /**
-         * 정상 범위 (FN-MYP-003-04)
-         * - 플래그를 안 보냈는데 범위를 보내면 직접 입력('Y')으로 바꾸고 보낸 값을 저장
-         * - 'N' 이면 현재(같이 보낸 petBdwg 가 있으면 그 값) 체중으로 다시 계산, 보낸 범위는 무시
-         * - 플래그 없이 petBdwg 만 보내면 현재 'N' 일 때만 다시 계산, 'Y' 는 범위 유지
-         */
+        /** 플래그 없이 범위만 오면 직접 입력('Y')으로 간주 (FN-MYP-003-04) */
         boolean rangeSent = req.minBdwg() != null || req.maxBdwg() != null;
         String nextYn = req.bdwgRngDrctInptYn() != null ? req.bdwgRngDrctInptYn()
                 : (rangeSent ? "Y" : pet.getBdwgRngDrctInptYn());
@@ -298,10 +290,8 @@ public class PetService {
 
     /**
      * 반려동물 삭제
-     * - 주양육자만 (FN-MYP-002-05), 지출만 유지하고 나머지는 한 트랜잭션에서 DEL_YN = 'Y' (FN-MYP-002-07)
-     * - pet 안 : 캐릭터·보유 아이템·캐릭터 생성 작업·캐릭터 사진·일별 미션·초대 대상
-     * - 위층(건강기록·AI 대화) : PetDeletedEvent 를 같은 트랜잭션에서 받아 지운다. 받는 쪽이 실패하면 삭제 전체가 롤백된다
-     * - 공동양육 연동 자동 해제·알림 (FN-MYP-002-08), 대표였으면 남은 주양육 동물 첫 마리로 승계
+     * - 이벤트 받는 쪽이 실패하면 전체 롤백
+     * - 대표였으면 남은 첫 마리로 승계
      */
     @Transactional
     public void deletePet(Long mbrSn, Long petSn) {
@@ -310,10 +300,9 @@ public class PetService {
     }
 
     /**
-     * 파기된 회원의 반려동물 일괄 처리 (파기 배치가 부른다, 권한 검사 없음)
-     * - 주양육자인 연동 : 반려동물 삭제와 같은 처리(deletePetCascade)
-     * - 공동양육자인 연동 : 그 연동만 해제하고 이력(PETC0036)을 남긴다. 주양육자에게 알리지 않는다
-     * - 한 건이라도 실패하면 전체 롤백, 호출하는 쪽이 다음 주기에 다시 시도한다
+     * 파기된 회원의 반려동물 삭제, 공동양육 연동 해제
+     * - 한 건이라도 실패하면 전체 롤백, 다음 주기 재시도
+     * - 공동양육 해제는 알림 안 보냄
      */
     @Transactional
     public void purgeMemberPets(Long mbrSn) {
@@ -335,7 +324,7 @@ public class PetService {
     }
 
     /**
-     * 반려동물 삭제 본문 (deletePet 과 purgeMemberPets 가 같이 쓴다, 권한 검사는 부르는 쪽 몫)
+     * 반려동물 삭제 본문, deletePet과 purgeMemberPets 공용 (권한 검사 없음)
      */
     private void deletePetCascade(Long mbrSn, Long petSn) {
         Pet pet = loadPet(petSn);
@@ -374,7 +363,7 @@ public class PetService {
                     .ifPresent(next -> petMapper.updateRepresentativeOn(mbrSn, next.getPetSn(), actorId));
         }
 
-        /** 알림·메일 이벤트가 아니라 EventPublisher 대신 직접 발행 (docs/convention/service.md, 이 메서드의 트랜잭션 안) */
+        /** 같은 트랜잭션에서 받아야 해서 직접 발행 */
         applicationEventPublisher.publishEvent(new PetDeletedEvent(petSn));
     }
 
@@ -390,7 +379,7 @@ public class PetService {
 
     /**
      * 공동양육 연동 해제
-     * - 주양육자 = 강제 해제 (FN-MYP-004-01), 공동양육자 = 본인만 자진 해제 (FN-MYP-006-02)
+     * - 주양육자는 강제 해제, 공동양육자는 본인만 자진 해제
      */
     @Transactional
     public void unlinkCaregiver(Long mbrSn, Long petSn, Long brupRelSn) {
@@ -419,7 +408,7 @@ public class PetService {
         history.setLinkChgTypeCd(type.getCode());
         petMapper.insertLinkHistory(history);
 
-        /** 해제가 성공한 뒤에만 알린다. 커밋 뒤에 나가므로 롤백되면 안 나간다 */
+        /** 알림은 커밋 뒤 발송 */
         String actorNcnm = memberService.getMember(mbrSn).mbrNcnm();
         String petNm = loadPet(petSn).getPetNm();
         if (type == LinkChangeType.FORCED_UNLINKED) {
@@ -433,8 +422,8 @@ public class PetService {
     }
 
     /**
-     * 연동 양육자 회원 번호 조회
-     * - 주양육자 + 연동 중 공동양육자, 삭제된 반려동물은 빈 목록
+     * 연동 양육자 회원 번호
+     * - 주양육자와 연동 중 공동양육자, 삭제된 반려동물은 빈 목록
      */
     @Transactional(readOnly = true)
     public List<Long> searchCaregiverMbrSns(Long petSn) {
@@ -442,9 +431,7 @@ public class PetService {
     }
 
     /**
-     * 주양육자 회원 번호 조회 (반려동물 파일 저장 폴더)
-     * - 권한 검사는 하지 않는다. 호출하는 쪽이 먼저 검사할 것
-     * - 삭제됐거나 없는 반려동물이면 404
+     * 주양육자 회원 번호, 파일 폴더용 (권한 검사 없음)
      */
     @Transactional(readOnly = true)
     public Long getPrimaryCaregiverMbrSn(Long petSn) {
@@ -456,10 +443,8 @@ public class PetService {
     }
 
     /**
-     * 프로필 체중 동기화
-     * - PET_BDWG만 바꾼다 (정상·목표 체중 범위는 그대로)
-     * - 권한 검사는 하지 않는다. 호출하는 쪽(건강기록)이 먼저 검사하고, 그 트랜잭션 안에서 부를 것
-     * - 삭제됐거나 없는 반려동물이면 404 (호출하는 쪽 트랜잭션도 롤백)
+     * 프로필 체중 동기화, PET_BDWG만 바꿈 (권한 검사 없음)
+     * - 건강기록 쪽 트랜잭션 안에서 호출
      */
     @Transactional
     public void syncWeight(Long petSn, BigDecimal weight, Long actorMbrSn) {
@@ -468,9 +453,6 @@ public class PetService {
         }
     }
 
-    /**
-     * 삭제되지 않은 반려동물 조회
-     */
     private Pet loadPet(Long petSn) {
         Pet pet = petMapper.selectPet(petSn);
         if (pet == null) {
@@ -479,9 +461,6 @@ public class PetService {
         return pet;
     }
 
-    /**
-     * 상세 응답 조립
-     */
     private PetResponse toResponse(Long mbrSn, Pet pet) {
         BrupRel rel = petMapper.selectBrupRel(mbrSn, pet.getPetSn());
         List<CaregiverSummary> caregivers = visibleCaregivers(mbrSn, pet.getPetSn(), rel.getBrupRoleCd());
@@ -491,7 +470,7 @@ public class PetService {
 
     /**
      * 역할별로 보이는 양육자 목록
-     * - 공동양육자에게는 주양육자와 본인만, 서로 모르는 사이일 수 있음 (FN-MYP-004-04)
+     * - 공동양육자에게는 주양육자와 본인만 표시
      */
     private List<CaregiverSummary> visibleCaregivers(Long mbrSn, Long petSn, String myRoleCd) {
         List<CaregiverSummary> caregivers = petMapper.selectCaregivers(petSn, BrupRole.PRIMARY.getCode(),
@@ -504,9 +483,6 @@ public class PetService {
                 .toList();
     }
 
-    /**
-     * 저장 직전 값 검사
-     */
     private void checkPet(Pet pet) {
         checkCode(PetCodeGroup.PET_SE, pet.getPetSeCd(), "petSeCd");
         checkCode(PetCodeGroup.GENDER, pet.getPetGndrCd(), "petGndrCd");
@@ -544,9 +520,6 @@ public class PetService {
         pet.setMaxBdwg(range.max());
     }
 
-    /**
-     * 공통코드 그룹 소속 검사
-     */
     private void checkCode(PetCodeGroup group, String code, String field) {
         boolean exists = commonCodeService.search(group.getCode()).stream()
                 .map(CommonCodeSummary::getComCd)
@@ -556,9 +529,6 @@ public class PetService {
         }
     }
 
-    /**
-     * 쉼표 목록 정리
-     */
     private String normalizeList(String value) {
         if (value == null) {
             return null;
@@ -570,25 +540,20 @@ public class PetService {
         return joined.isEmpty() ? null : joined;
     }
 
-    /**
-     * 빈 문자열 비움 처리
-     */
     private String emptyToNull(String value) {
         return hasText(value) ? value : null;
     }
 
-    /**
-     * 값 있음 여부
-     */
     private boolean hasText(String value) {
         return value != null && !value.isBlank();
     }
 
     /**
-     * 관리자 대시보드 종·품종 분포 조회 (기간 무관, 많은 순 상위 20)
+     * 관리자 대시보드 종/품종 분포 (많은 순 상위 20)
      */
     @Transactional(readOnly = true)
     public List<AdminPetDistributionSummary> getDistribution() {
         return petMapper.selectDistribution(DRCT_INPT_VRTY_NM, DISTRIBUTION_LIMIT);
     }
 }
+

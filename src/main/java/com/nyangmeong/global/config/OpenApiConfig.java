@@ -59,7 +59,7 @@ public class OpenApiConfig {
     }
 
     /**
-     * 경로·메서드별 헤더와 자물쇠 조정
+     * 경로/메서드별 헤더와 자물쇠 조정
      */
     @Bean
     public GlobalOpenApiCustomizer requestedWithAndPermitAllCustomizer() {

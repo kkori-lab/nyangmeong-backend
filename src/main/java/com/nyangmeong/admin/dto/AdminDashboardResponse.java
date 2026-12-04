@@ -9,9 +9,8 @@ import com.nyangmeong.member.dto.AdminRecentMemberSummary;
 import com.nyangmeong.support.dto.AdminUnansweredInquiryCountResponse;
 
 /**
- * [관리자 대시보드 운영 현황·처리 대기]
- * - SCR-ADM-001 (FN-ADM-001-02·03) : 기간과 무관한 지금 값
- * - 처리 대기 건수 기준은 docs/api/admin.md
+ * [관리자 대시보드 운영 현황/처리 대기]
+ * - 기간과 무관한 지금 값
  */
 public record AdminDashboardResponse(
         /** 전체 회원 수(정상 + 정지) */

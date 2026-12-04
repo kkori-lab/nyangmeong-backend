@@ -6,7 +6,7 @@ import java.util.Optional;
 /**
  * [아이템 부위 코드]
  * - MYPG01 (ITEM.ITEM_REGN_CD, HLD_ITEM.EQUIP_REGN_CD)
- * - 신발은 굽지 않는다 (굽기 지시 없음)
+ * - 신발은 안 굽음
  */
 public enum ItemRegion {
     HEAD("MYPC0001"),

@@ -27,7 +27,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [알림 드롭다운 컨트롤러]
- * - SCR-COM-004, 헤더 배지(SCR-COM-002). 알림 설정은 NotificationSettingController
+ * - 헤더 배지 포함, 알림 설정은 NotificationSettingController
  */
 @RestController
 @RequiredArgsConstructor

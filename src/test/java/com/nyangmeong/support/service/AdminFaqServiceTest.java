@@ -30,7 +30,7 @@ import com.nyangmeong.support.dto.AdminFaqUpdateRequest;
 import com.nyangmeong.support.mapper.FaqMapper;
 
 /**
- * [검사 - 관리자 FAQ 목록·등록·수정·비노출]
+ * [검사 - 관리자 FAQ 목록/등록/수정/비노출]
  */
 class AdminFaqServiceTest {
 

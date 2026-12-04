@@ -28,7 +28,7 @@ import com.nyangmeong.notification.dto.AdminNotificationTemplateUpdateRequest;
 import com.nyangmeong.notification.mapper.NotificationMapper;
 
 /**
- * [검사 - 관리자 알림 템플릿 등록·수정 규칙]
+ * [검사 - 관리자 알림 템플릿 등록/수정 규칙]
  */
 class AdminNotificationTemplateServiceTest {
 

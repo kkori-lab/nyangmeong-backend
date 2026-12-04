@@ -21,8 +21,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [장소 즐겨찾기 서비스]
- * - SCR-HOS-001 (FN-HOS-001-09·17·23·29·32)
- * - 해제는 PLC_BKMK.USE_YN = 'N', 같은 장소를 다시 저장하면 그 행을 되살림 : UK_PLC_BKMK_1 때문에 새 행을 만들 수 없음
+ * - 해제는 PLC_BKMK.USE_YN = 'N', 같은 장소를 다시 저장하면 그 행을 되살림 (UK_PLC_BKMK_1 때문에 새 행을 못 만듦)
  */
 @Service
 @RequiredArgsConstructor
@@ -75,7 +74,7 @@ public class PlaceBookmarkService {
 
     /**
      * 내 즐겨찾기 목록, 카테고리별 저장 최신순
-     * - 카테고리를 생략(빈 값 포함)하면 전체 분류 (AI 대화창, 2026-11-11)
+     * - 카테고리를 생략(빈 값 포함)하면 전체 분류
      */
     @Transactional(readOnly = true)
     public List<PlaceBookmarkSummary> search(Long mbrSn, String plcClsfCd) {
@@ -87,7 +86,7 @@ public class PlaceBookmarkService {
     }
 
     /**
-     * 관리자 대시보드 즐겨찾기 상위 장소 조회 (기간 무관, 많은 순 상위 10)
+     * 관리자 대시보드 즐겨찾기 상위 장소 (기간 가리지 않음, 많은 순 상위 10)
      */
     @Transactional(readOnly = true)
     public List<AdminFavoritePlaceSummary> getTopBookmarkedPlaces() {

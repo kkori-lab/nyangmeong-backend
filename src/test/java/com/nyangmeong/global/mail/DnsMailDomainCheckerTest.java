@@ -13,7 +13,7 @@ import org.junit.jupiter.api.Test;
 
 /**
  * [검사 - DNS 메일 도메인 확인]
- * - 네트워크 없이 조회 결과를 해석하는 규칙만 확인한다
+ * - 네트워크 없이 조회 결과를 해석하는 규칙만 확인
  */
 class DnsMailDomainCheckerTest {
 

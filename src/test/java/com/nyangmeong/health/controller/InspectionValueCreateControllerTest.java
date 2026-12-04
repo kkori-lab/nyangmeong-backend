@@ -31,7 +31,7 @@ import com.nyangmeong.health.service.InspectionValueService;
 
 /**
  * [검사 - 검사 수치 저장 API의 요청 검증 칸 이름]
- * - AI 도구 draft_inspection_values : 잘못된 행은 400 data에 values[i].<칸>
+ * - AI 도구 draft_inspection_values, 잘못된 행은 400 data에 values[i].<칸>
  */
 @WebMvcTest(controllers = InspectionValueController.class)
 @Import({SecurityConfig.class, JwtTokenProvider.class, JwtProperties.class, TokenCookies.class,

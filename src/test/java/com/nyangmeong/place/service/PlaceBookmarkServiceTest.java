@@ -27,7 +27,7 @@ import com.nyangmeong.place.mapper.PlaceBookmarkMapper;
 import com.nyangmeong.place.mapper.PlaceMapper;
 
 /**
- * [검사 - 장소 즐겨찾기 저장·해제·목록]
+ * [검사 - 장소 즐겨찾기 저장/해제/목록]
  */
 class PlaceBookmarkServiceTest {
 

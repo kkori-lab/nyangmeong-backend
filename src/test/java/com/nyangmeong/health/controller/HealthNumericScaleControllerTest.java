@@ -38,7 +38,7 @@ import com.nyangmeong.health.service.ObservationService;
 
 /**
  * [건강기록 수치 소수 자리 검증]
- * - 일상 기록 수치·관찰 크기·검사 수치는 소수 둘째 자리까지, 셋째 자리부터 400
+ * - 일상 기록 수치/관찰 크기/검사 수치는 소수 둘째 자리까지, 셋째 자리부터 400
  */
 @WebMvcTest(controllers = {DailyHealthRecordController.class, ObservationController.class,
         InspectionValueController.class})
@@ -89,7 +89,7 @@ class HealthNumericScaleControllerTest {
         return "{\"refRange\":{\"refLlmtNvl\":" + llmt + ",\"refUplmtNvl\":" + uplmt + "}}";
     }
 
-    // 일상 건강기록
+    /** 일상 건강기록 */
 
     @Test
     @WithMockLoginMember
@@ -122,7 +122,7 @@ class HealthNumericScaleControllerTest {
         verify(dailyHealthRecordService, never()).update(anyLong(), anyLong(), anyLong(), any());
     }
 
-    // 관찰 회차·항목
+    /** 관찰 회차/항목 */
 
     @Test
     @WithMockLoginMember
@@ -180,7 +180,7 @@ class HealthNumericScaleControllerTest {
         verify(observationService, never()).createItem(anyLong(), anyLong(), any());
     }
 
-    // 검사 수치
+    /** 검사 수치 */
 
     @Test
     @WithMockLoginMember
@@ -225,7 +225,7 @@ class HealthNumericScaleControllerTest {
         verify(inspectionValueService, never()).update(anyLong(), anyLong(), anyLong(), any());
     }
 
-    // 검사 수치 범위 (※신규 정책: 검사 수치 0 이상 · 정수 7자리)
+    /** 검사 수치 범위, 0 이상/정수 7자리 */
 
     @Test
     @WithMockLoginMember

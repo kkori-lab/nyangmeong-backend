@@ -4,8 +4,8 @@ import lombok.Data;
 
 /**
  * [FAQ 목록 항목]
- * - GET /api/faqs (FN-CSC-002-01)
- * - 답변까지 담아 아코디언을 목록 안에서 펼친다 (FN-CSC-002-04)
+ * - GET /api/faqs
+ * - 답변까지 담아 아코디언을 목록 안에서 펼침
  */
 @Data
 public class FaqSummary {

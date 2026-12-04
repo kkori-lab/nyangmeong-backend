@@ -6,7 +6,7 @@ import lombok.Data;
 
 /**
  * [실종 제보 목록 항목]
- * - 찾았어요 상태 카드는 작성자가 아니면 제목·상태·전환 시각만 채운다(FN-CMU-002-09)
+ * - 찾았어요 카드는 작성자가 아니면 제목/상태/전환 시각만 채움 (FN-CMU-002-09)
  */
 @Data
 public class LostReportSummary {
@@ -22,6 +22,6 @@ public class LostReportSummary {
     private String chrcCn;
     private Long thumbAtchFileSn;
     private LocalDateTime regDt;
-    /** 내가 쓴 글인지 (프론트의 「내 글」 배지) */
+    /** 내가 쓴 글인지, 프론트의 「내 글」 배지 */
     private Boolean owner;
 }

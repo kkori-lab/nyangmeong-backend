@@ -11,9 +11,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
 /**
- * [오늘의 한마디 선택 배치 (FN-ADM-023-05)]
- * - 매일 00:00 KST : 사용 중 후보 문구 1건을 골라 그날 CMNTY_AI_CMTRY 에 저장
- * - community 안에서 끝나는 배치라 scheduler 가 아닌 이 도메인에 둠 (docs/convention/architecture.md)
+ * [오늘의 한마디 선택 배치]
+ * - 매일 00:00 KST, 사용 중 후보 문구 1건을 골라 그날 CMNTY_AI_CMTRY 에 저장
  */
 @Slf4j
 @Component

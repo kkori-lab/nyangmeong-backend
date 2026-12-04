@@ -33,7 +33,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [처방약 컨트롤러]
- * - SCR-HLT-005 처방약 목록·추가·수정·삭제 (docs/api/health.md)
+ * - 처방약 목록/추가/수정/삭제
  */
 @RestController
 @RequiredArgsConstructor

@@ -12,8 +12,8 @@ import org.w3c.dom.NodeList;
 
 /**
  * [검사 - 메인 건강 지표 매퍼 XML 조건]
- * - DB에 붙지 않고 SQL 문장만 확인 (docs/convention/test.md)
- * - 날짜별 묶기·삭제 제외·기준일 이후 제외 (FN-MAN-006)
+ * - DB 없이 SQL 문장만 확인
+ * - 날짜별 묶기/삭제 제외/기준일 이후 제외
  */
 class HealthIndicatorMapperXmlTest {
 

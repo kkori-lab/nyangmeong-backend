@@ -51,7 +51,7 @@ import com.nyangmeong.global.validation.ProfanityFilter;
 import com.nyangmeong.pet.service.BreedService;
 
 /**
- * [검사 - 펫돌봄 모집 목록·상세·등록·수정·삭제]
+ * [검사 - 펫돌봄 모집 목록/상세/등록/수정/삭제]
  */
 class CareRecruitmentServiceTest {
 
@@ -71,7 +71,7 @@ class CareRecruitmentServiceTest {
     private static final String CAT = "PETC0002";
     private static final BigDecimal LAT = new BigDecimal("35.8242000000");
     private static final BigDecimal LOT = new BigDecimal("127.1480000000");
-    /** 날짜 기한(오늘부터 90일, 기간 30일) 검증이 있어 오늘(KST) 기준으로 잡는다 */
+    /** 날짜 기한 검증 때문에 오늘(KST) 날짜로 잡음 */
     private static final LocalDate TODAY = LocalDate.now(ZoneId.of("Asia/Seoul"));
     private static final LocalDateTime BGNG = TODAY.plusDays(5).atTime(19, 0);
     private static final LocalDateTime END = TODAY.plusDays(5).atTime(19, 30);

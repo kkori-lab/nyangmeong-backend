@@ -29,8 +29,8 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 /**
- * [펫돌봄 매칭·거래 컨트롤러]
- * - SCR-CMU-005 매칭 요청 -> 수락 -> 돌봄 완료 요청 -> 완료 확인 -> 수령 확인
+ * [펫돌봄 매칭/거래 컨트롤러]
+ * - 매칭 요청, 수락, 돌봄 완료 요청, 완료 확인, 수령 확인 순서
  */
 @RestController
 @RequiredArgsConstructor

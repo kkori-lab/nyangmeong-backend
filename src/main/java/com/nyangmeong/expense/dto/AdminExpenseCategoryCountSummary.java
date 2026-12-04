@@ -4,7 +4,7 @@ import lombok.Data;
 
 /**
  * [관리자 대시보드 가계부 카테고리별 지출 건수]
- * - SCR-ADM-001 (FN-ADM-001-04) : 카테고리 전부, 건이 없으면 0
+ * - 카테고리 전부, 건이 없으면 0
  */
 @Data
 public class AdminExpenseCategoryCountSummary {

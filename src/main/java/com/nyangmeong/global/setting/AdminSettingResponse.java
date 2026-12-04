@@ -4,7 +4,7 @@ import java.time.LocalDateTime;
 
 /**
  * [운영 설정 응답]
- * - GET·PATCH /api/admin/settings : 묶음별 객체
+ * - GET/PATCH /api/admin/settings : 묶음별 객체
  */
 public record AdminSettingResponse(MemberPet memberPet, Community community, Notification notification, Ai ai,
         File file, LocalDateTime mdfcnDt, String mdfrId) {

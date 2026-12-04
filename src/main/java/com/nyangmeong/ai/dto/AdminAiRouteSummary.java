@@ -6,7 +6,7 @@ import com.nyangmeong.ai.domain.AiRoutMpng;
 
 /**
  * [관리자 라우팅 매핑표 한 줄]
- * - 사용 안 함 행 포함 (FN-ADM-080-01)
+ * - 사용 안 함 행 포함
  */
 public record AdminAiRouteSummary(Long aiRoutMpngSn, String domnNm, String trgtScrnNm, String scrnId,
         String scrnParamCn, String instKwrdCn, String mvmnMthdCd, boolean rprsChipYn, Integer prrtSeq,

@@ -12,8 +12,7 @@ import org.w3c.dom.NodeList;
 
 /**
  * [검사 - 여러 반려동물 일정 매퍼 XML 조건]
- * - DB에 붙지 않고 SQL 문장만 확인 (docs/convention/test.md)
- * - 반려동물 목록·삭제 제외·반려동물마다 건수 제한·정렬 (FN-HLT-003-29·31·40)
+ * - 반려동물 목록/삭제 제외/반려동물마다 건수 제한/정렬
  */
 class MyCareScheduleMapperXmlTest {
 

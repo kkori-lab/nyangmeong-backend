@@ -17,7 +17,6 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [관리자 반려동물 컨트롤러]
- * - SCR-ADM-011 (FN-ADM-011-02)
  */
 @RestController
 @RequiredArgsConstructor

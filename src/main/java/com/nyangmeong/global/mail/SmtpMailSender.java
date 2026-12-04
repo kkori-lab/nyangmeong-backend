@@ -24,13 +24,9 @@ import lombok.extern.slf4j.Slf4j;
 
 /**
  * [SMTP 메일 발송기]
- * - app.mail.client=smtp 일 때만 쓴다 (기본은 LoggingMailSender)
- * - 본문은 일반 텍스트 UTF-8, 실패는 MailException 을 그대로 던진다 (호출한 쪽이 처리)
- * - 받는 주소는 로그에 남기지 않음 (docs/convention/common.md)
- * - 발송 한 번마다 외부 API 호출 로그(메일 SYSC0020)를 남긴다 (FN-ADM-112-01·03)
- *   : 메시지 만들기 실패는 호출 전이라 남기지 않는다
- *   : 실패 사유는 예외 클래스 이름만 (SMTP 오류 메시지에 받는 주소가 들어갈 수 있다)
- *   : 로그 저장 실패는 발송 결과를 바꾸지 않는다
+ * - app.mail.client=smtp일 때만 사용 (기본은 LoggingMailSender)
+ * - 로그에 받는 주소는 안 남기고 실패 사유는 예외 클래스 이름만 (SMTP 오류 메시지에 주소가 들어갈 수 있음)
+ * - 발송마다 외부 API 호출 로그(메일 SYSC0020) 남김, 로그 저장 실패는 발송 결과를 안 바꿈
  */
 @Slf4j
 @Component

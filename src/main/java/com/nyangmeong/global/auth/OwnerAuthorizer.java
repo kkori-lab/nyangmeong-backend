@@ -9,7 +9,7 @@ import com.nyangmeong.global.error.ErrorCode;
 
 /**
  * [작성자 권한 검사]
- * - 대상 조회 직후 호출 (docs/convention/service.md)
+ * - 대상 조회 직후 호출
  */
 @Component
 public class OwnerAuthorizer {

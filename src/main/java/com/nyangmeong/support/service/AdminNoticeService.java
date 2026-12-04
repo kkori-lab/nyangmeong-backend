@@ -34,10 +34,9 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [관리자 공지사항 서비스]
- * - SCR-ADM-040 (FN-ADM-040-01~05)
- * - 삭제 없음 : USE_YN='N' 비노출
- * - 알림 발송 : 등록 때 체크한 것만, 정상 회원 전체에 1회 (이벤트 1건). 수정 때는 다시 보내지 않음 (결정 15)
- * - 상단 고정 개수 제한 없음 (결정 16)
+ * - 삭제 없음, USE_YN='N'으로 비노출
+ * - 알림은 등록 때 체크한 것만 정상 회원 전체에 1회(이벤트 1건), 수정 때는 다시 안 보냄
+ * - 상단 고정 개수 제한 없음
  */
 @Service
 @RequiredArgsConstructor
@@ -59,7 +58,7 @@ public class AdminNoticeService {
     }
 
     /**
-     * 관리자 공지 목록 조회 (비노출 포함, 고정 먼저 그다음 최신순)
+     * 관리자 공지 목록 (비노출 포함, 고정 먼저 그다음 최신순)
      */
     @Transactional(readOnly = true)
     public PageResponse<AdminNoticeSummary> search(AdminNoticeSearchCond cond, PageQuery pq) {
@@ -70,7 +69,7 @@ public class AdminNoticeService {
     }
 
     /**
-     * 관리자 공지 상세 조회 (사용 여부 무관)
+     * 관리자 공지 상세 (사용 여부 가리지 않음)
      */
     @Transactional(readOnly = true)
     public AdminNoticeResponse get(Long ntcMttrSn) {
@@ -111,7 +110,7 @@ public class AdminNoticeService {
     }
 
     /**
-     * 공지 수정·비노출 (알림은 다시 보내지 않음)
+     * 공지 수정/비노출 (알림은 다시 안 보냄)
      */
     @Transactional
     public AdminNoticeResponse update(Long actorSn, Long ntcMttrSn, AdminNoticeUpdateRequest req) {
@@ -144,8 +143,8 @@ public class AdminNoticeService {
     }
 
     /**
-     * 공지 전체 알림 이벤트 1건 발행, 발송 시각·대상 수(정상 회원 수) 기록
-     * - notification 이 커밋 뒤 SQL 한 번으로 저장, 앱 알림 채널을 끈 회원은 거기서 걸러진다 (대상 수에는 포함)
+     * 공지 전체 알림 이벤트 1건 발행, 발송 시각과 대상 수(정상 회원 수) 기록
+     * - notification이 커밋 뒤 SQL 한 번으로 저장, 앱 알림 채널을 끈 회원은 거기서 걸러짐 (대상 수에는 포함)
      */
     private void sendNotification(Notice notice) {
         eventPublisher.publish(new NoticeNotificationEvent(NOTI_TTL, notice.getNtcMttrTtl(),

@@ -8,7 +8,7 @@ import com.nyangmeong.pet.domain.PetSe;
 
 /**
  * [펫돌봄 모집 반려동물 항목]
- * - 품종명은 마스터명, 없으면 직접입력명. petSizeCd 는 강아지만 채운다
+ * - 품종명은 마스터명, 없으면 직접입력명, petSizeCd는 강아지만 채움
  */
 public record CareRecruitmentPetItem(String petSeCd, Long vrtySn, String vrtyNm, String petSizeCd) {
 

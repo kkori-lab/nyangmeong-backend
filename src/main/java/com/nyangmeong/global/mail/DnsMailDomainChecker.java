@@ -20,12 +20,9 @@ import lombok.extern.slf4j.Slf4j;
 
 /**
  * [DNS 로 메일 받을 수 있는 도메인 확인]
- * - MX 레코드가 있으면 받을 수 있다(단 "0 ." 은 받지 않겠다는 선언이라 받을 수 없다)
- * - MX 가 없으면 A 레코드가 있을 때만 받을 수 있다(RFC 5321 의 암묵적 MX)
- * - 도메인이 없거나(NXDOMAIN) 둘 다 없으면 받을 수 없다
- * - 그 도메인의 DNS 가 서버 오류를 돌려줄 때도 항상 있는 도메인(example.com)이 정상 조회되면 받을 수 없다고 본다
- * - 시간 초과·네트워크 오류는 알 수 없는 것이므로 받을 수 있다고 본다
- * - JDK 내장 JNDI DNS 를 쓰므로 새 의존성이 없다
+ * - MX가 있으면 수신 가능 (단 "0 ."은 수신 거부 선언), MX가 없으면 A 레코드가 있을 때만 가능
+ * - 도메인이 없거나(NXDOMAIN) 둘 다 없으면 수신 불가
+ * - DNS 서버 오류는 example.com 조회가 정상일 때만 불가, 시간 초과/네트워크 오류는 가능으로 봄
  */
 @Slf4j
 @Component
@@ -48,7 +45,7 @@ public class DnsMailDomainChecker implements MailDomainChecker {
         } catch (NameNotFoundException e) {
             return false;
         } catch (ServiceUnavailableException e) {
-            /** 그 도메인의 DNS 가 오류를 돌려주는 경우(관리가 끊긴 도메인): 우리 DNS 조회가 정상일 때만 받을 수 없다고 본다 */
+            /** 관리가 끊긴 도메인처럼 DNS가 오류를 돌려주면, 우리 쪽 조회가 정상일 때만 불가로 봄 */
             return !isResolverWorking();
         } catch (NamingException | RuntimeException e) {
             log.warn("메일 도메인 조회에 실패해 통과시킵니다. type={}", e.getClass().getSimpleName());
@@ -56,7 +53,7 @@ public class DnsMailDomainChecker implements MailDomainChecker {
         }
     }
 
-    /** 항상 있는 도메인을 조회해 이 서버의 DNS 조회 자체가 되는지 본다 */
+    /** 항상 있는 도메인을 조회해 이 서버의 DNS 조회 자체가 되는지 확인 */
     private boolean isResolverWorking() {
         try {
             lookup(CONTROL_DOMAIN, "A");
@@ -68,7 +65,7 @@ public class DnsMailDomainChecker implements MailDomainChecker {
         }
     }
 
-    /** MX 목록과 A 목록(MX 가 없을 때만 조회)으로 판단한다 */
+    /** MX 목록과 A 목록(MX가 없을 때만 조회)으로 판단 */
     static boolean judge(List<String> mxRecords, ARecordLookup aLookup) throws NamingException {
         if (!mxRecords.isEmpty()) {
             return mxRecords.stream().anyMatch(mx -> !isNullMx(mx));

@@ -33,8 +33,8 @@ import com.nyangmeong.pet.service.PetService;
 
 /**
  * [검사 - 건강기록 대시보드 고른 항목]
- * - 반려동물 단위 조회·저장(양육자 검사), 회원 단위 savedYn, 행 없는 반려동물은 추천 항목 기준
- * - 튜토리얼 저장은 양육 중인 모든 반려동물에, 모르는·중복·빠진 코드 400
+ * - 반려동물 단위 조회/저장(양육자 검사), 회원 단위 savedYn, 행 없는 반려동물은 추천 항목
+ * - 튜토리얼 저장은 양육 중인 모든 반려동물에, 모르는/중복/빠진 코드는 거절
  */
 class HealthDashboardWidgetServiceTest {
 

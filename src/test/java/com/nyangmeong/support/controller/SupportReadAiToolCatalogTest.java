@@ -36,7 +36,6 @@ import com.nyangmeong.support.service.NoticeService;
 
 /**
  * [검사 - 고객센터 도메인 AI 도구 목록 추가분]
- * - 사이트 기능 전체 표의 읽기 후보에 붙인 @AiTool이 실리는지 (READ 5)
  */
 @WebMvcTest(controllers = {AiToolCatalogController.class, InquiryController.class, NoticeController.class})
 @Import({SecurityConfig.class, JwtTokenProvider.class, JwtProperties.class, TokenCookies.class,

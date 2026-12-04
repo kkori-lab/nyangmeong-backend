@@ -30,7 +30,7 @@ import com.nyangmeong.member.mapper.MemberMapper;
 
 /**
  * [검사 - SNS 회원 등록]
- * - 비밀번호 없이 가입 경로를 제공자로 저장하고, 최초 상태 이력과 SNS 연동 1행을 함께 남긴다
+ * - 비밀번호 없이 가입 경로를 제공자로 저장, 최초 상태 이력과 SNS 연동 1행을 함께 남김
  * - 같은 제공자 계정이 이미 연동돼 있으면 SNS_ACCOUNT_ALREADY_LINKED
  */
 class MemberServiceSnsTest {

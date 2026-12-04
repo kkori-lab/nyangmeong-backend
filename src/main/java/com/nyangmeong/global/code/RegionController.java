@@ -15,7 +15,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [지역 컨트롤러]
- * - 시도 → 시군구 → 읍면동 연동 콤보박스 (FN-CMU-002-03)
+ * - 시도/시군구/읍면동 연동 콤보박스
  */
 @RestController
 @RequiredArgsConstructor

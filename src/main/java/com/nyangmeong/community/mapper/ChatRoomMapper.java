@@ -19,17 +19,17 @@ import com.nyangmeong.community.dto.ChatRoomSummary;
 public interface ChatRoomMapper {
 
     /**
-     * 게시글·지원자 조합의 채팅방 조회 (없으면 null)
+     * 게시글/지원자 조합의 채팅방 조회 (없으면 null)
      */
     ChatRoom selectByPstSnAndCtptMbrSn(@Param("pstSn") Long pstSn, @Param("ctptMbrSn") Long ctptMbrSn);
 
     /**
-     * 게시글·지원자 조합의 채팅방 잠금 읽기 (중복 키 뒤 다시 조회용, 스냅샷이 아닌 최신 커밋 값)
+     * 게시글/지원자 조합의 채팅방 잠금 읽기 (중복 키 뒤 다시 조회용, 스냅샷이 아닌 최신 커밋 값)
      */
     ChatRoom selectByPstSnAndCtptMbrSnForShare(@Param("pstSn") Long pstSn, @Param("ctptMbrSn") Long ctptMbrSn);
 
     /**
-     * 채팅방 상세 조회 (게시글·모집·매칭·두 회원 조인)
+     * 채팅방 상세 조회 (게시글/모집/매칭/두 회원 조인)
      */
     ChatRoomDetail selectDetail(Long otoChatRoomSn);
 
@@ -59,7 +59,7 @@ public interface ChatRoomMapper {
     int insertParticipantStatusHistory(ChatStatusHistory history);
 
     /**
-     * 채팅방 행 잠금 (메시지 순서·거래 상태 변경을 방 단위로 직렬화)
+     * 채팅방 행 잠금 (메시지 순서/거래 상태 변경 동시 실행 방지)
      */
     ChatRoom selectRoomForUpdate(Long otoChatRoomSn);
 

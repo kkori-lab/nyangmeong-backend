@@ -2,7 +2,7 @@ package com.nyangmeong.notification.domain;
 
 /**
  * [알림 채널 코드]
- * - AIMG03 (NOTI_TMPLT·NOTI_SNDNG_LOG.NOTI_CHNL_CD)
+ * - AIMG03 (NOTI_TMPLT, NOTI_SNDNG_LOG.NOTI_CHNL_CD)
  */
 public enum NotificationChannel {
     EMAIL("AIMC0016"),

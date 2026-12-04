@@ -14,7 +14,7 @@ import com.nyangmeong.seed.SeedException;
 import com.nyangmeong.seed.SeedOptions.Target;
 
 /**
- * [시드 접속·키 설정]
+ * [시드 접속/키 설정]
  * - 시드 계정 비밀번호는 대상과 상관없이 git 제외 application-local.properties에서만 읽는다
  */
 class SeedSettingsTest {

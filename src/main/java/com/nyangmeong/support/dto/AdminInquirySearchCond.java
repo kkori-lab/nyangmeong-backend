@@ -8,8 +8,7 @@ import lombok.Data;
 
 /**
  * [관리자 1:1 문의 검색 조건]
- * - GET /api/admin/inquiries (FN-ADM-042-02)
- * - inqryCtgr : DISPUTE·ERROR·ETC (InquiryCategory)
+ * - GET /api/admin/inquiries, inqryCtgr는 DISPUTE/ERROR/ETC (InquiryCategory)
  */
 @Data
 public class AdminInquirySearchCond {

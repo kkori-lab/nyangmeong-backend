@@ -24,7 +24,6 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [관리자 케어미션 컨트롤러]
- * - SCR-ADM-071 (FN-ADM-071-01·02)
  */
 @RestController
 @RequiredArgsConstructor

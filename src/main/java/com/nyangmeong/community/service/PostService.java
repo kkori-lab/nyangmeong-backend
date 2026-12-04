@@ -46,8 +46,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [펫이야기 게시글 서비스]
- * - SCR-CMU-001 목록·상세·작성·수정·삭제·좋아요, 인기 포토·오늘의 건강팁
- * - 조회수 : 같은 회원은 하루 한 번만 반영 (PST_INQ_HSTRY)
+ * - 조회수는 같은 회원 하루 한 번만 반영 (PST_INQ_HSTRY)
  */
 @Service
 @RequiredArgsConstructor
@@ -56,7 +55,7 @@ public class PostService {
     static final int PAGE_SIZE = 10;
     static final String SORT_LATEST = "latest";
     static final String SORT_POPULAR = "popular";
-    /** 인기 포토 대체 기간 (일), 마지막은 전체 기간 */
+    /** 인기 포토 조회 기간(일), 마지막(null)은 전체 */
     static final List<Integer> POPULAR_PHOTO_DAYS = Arrays.asList(7, 30, null);
     /** 오늘의 건강팁 노출 자리 수 */
     static final int HEALTH_TIP_SLOTS = 3;
@@ -92,7 +91,7 @@ public class PostService {
     }
 
     /**
-     * 오늘의 건강팁 조회 : 관리자 지정 글 + 빈 자리는 자동 선정 (FN-ADM-023-01·03)
+     * 오늘의 건강팁 조회, 관리자 지정 글 + 빈 자리는 자동 선정
      */
     @Transactional(readOnly = true)
     public List<PostSummary> getHealthTips() {
@@ -102,7 +101,7 @@ public class PostService {
     /**
      * 오늘의 건강팁 노출 자리 조회
      * - 지정 글(정상 펫정보, 자리 1~3)은 그 자리에, 빈 자리는 자동 선정 글로 앞에서부터 채움
-     * - 자동 선정 : 지정 안 된 정상 펫정보 글 중 건강 키워드가 든 글, 좋아요순 (결정 B-23)
+     * - 자동 선정은 지정 안 된 정상 펫정보 글 중 건강 키워드가 든 글, 좋아요순
      */
     @Transactional(readOnly = true)
     public List<HealthTipSlot> getHealthTipSlots() {
@@ -137,7 +136,7 @@ public class PostService {
     }
 
     /**
-     * 건강 키워드 : 쉼표로 나눠 앞뒤 공백을 지우고 LIKE 이스케이프, 중복 제거
+     * 건강 키워드, 쉼표로 나눠 앞뒤 공백 제거, LIKE 이스케이프, 중복 제거
      */
     private List<String> healthKeywords() {
         return postMapper.selectHealthKeywords().stream()
@@ -151,7 +150,7 @@ public class PostService {
     }
 
     /**
-     * 인기 포토 조회 (7일 → 30일 → 전체, 없으면 null)
+     * 인기 포토 조회 (7일, 30일, 전체 순으로 찾고 없으면 null)
      */
     @Transactional(readOnly = true)
     public PostResponse getPopularPhoto(Long mbrSn) {
@@ -171,7 +170,7 @@ public class PostService {
     @Transactional
     public PostResponse getPost(Long mbrSn, Long pstSn) {
         Post post = getPetStoryOrThrow(pstSn);
-        /** 작성자 본인 조회는 조회수에 넣지 않는다. 같은 회원·같은 날 이력이 이미 있으면 0건 */
+        /** 작성자 본인 조회는 조회수에 안 넣음, 같은 회원/같은 날 이력이 있으면 0건 */
         if (!mbrSn.equals(post.getMbrSn()) && postMapper.insertViewIgnore(pstSn, mbrSn) > 0) {
             postMapper.updateInqCnt(pstSn);
             post.setInqCnt(post.getInqCnt() + 1);
@@ -270,7 +269,7 @@ public class PostService {
     @Transactional
     public PostLikeResponse like(Long mbrSn, Long pstSn) {
         getNormalOrThrow(pstSn);
-        /** 찾았어요·게시 종료된 실종 글은 좋아요를 새로 받지 않는다 (취소는 허용, 사람 요청 2026-11-26) */
+        /** 찾았어요/게시 종료된 실종 글은 새 좋아요를 받지 않음, 취소는 허용 */
         if (postMapper.existsClosedLostReport(pstSn, LostReportStatus.MISSING.getCode())) {
             throw new CustomException(ErrorCode.LOST_REPORT_LIKE_CLOSED);
         }
@@ -285,7 +284,7 @@ public class PostService {
     }
 
     /**
-     * 좋아요 취소 (누르지 않은 상태여도 정상 처리)
+     * 좋아요 취소 (누르지 않은 상태여도 성공)
      */
     @Transactional
     public void unlike(Long mbrSn, Long pstSn) {
@@ -295,9 +294,6 @@ public class PostService {
         }
     }
 
-    /**
-     * 정상 상태 게시글 조회
-     */
     private Post getNormalOrThrow(Long pstSn) {
         Post post = postMapper.selectPost(pstSn, PostStatus.NORMAL.getCode());
         if (post == null) {
@@ -307,7 +303,7 @@ public class PostService {
     }
 
     /**
-     * 정상 상태 펫이야기 게시글 조회 (실종센터 글은 /api/lost-reports 로만 다룸)
+     * 펫이야기 게시글 조회, 실종센터 글은 /api/lost-reports 로만 다룸
      */
     private Post getPetStoryOrThrow(Long pstSn) {
         Post post = getNormalOrThrow(pstSn);
@@ -333,9 +329,6 @@ public class PostService {
         throw new CustomException(ErrorCode.INVALID_INPUT_VALUE);
     }
 
-    /**
-     * LIKE 와일드카드 문자 이스케이프
-     */
     private String escapeLike(String keyword) {
         return keyword.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
     }
@@ -378,7 +371,7 @@ public class PostService {
     }
 
     /**
-     * 응답 변환 (작성자 닉네임·댓글 수·이미지·좋아요·본인 여부 포함)
+     * 응답 변환, 작성자 닉네임/댓글 수/이미지/좋아요/본인 여부 포함
      */
     private PostResponse toResponse(Long mbrSn, Post post) {
         List<PostImageSummary> imgs = postMapper.selectImages(post.getPstSn()).stream()

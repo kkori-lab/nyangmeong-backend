@@ -6,7 +6,7 @@ import lombok.Data;
 
 /**
  * [처방약 목록 행]
- * - 처방약 탭 (FN-HLT-005-03) : 복용 중 우선·최신순
+ * - 복용 중 우선, 최신순
  */
 @Data
 public class PrescriptionSummary {

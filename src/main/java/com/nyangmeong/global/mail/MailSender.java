@@ -2,8 +2,8 @@ package com.nyangmeong.global.mail;
 
 /**
  * [메일 발송기]
- * - 실패 시 예외 -> 호출한 쪽이 이력·재시도 처리
- * - app.mail.client : log(기본) -> LoggingMailSender, smtp -> SmtpMailSender
+ * - 실패하면 예외, 호출한 쪽이 이력/재시도 처리
+ * - app.mail.client: log(기본)는 LoggingMailSender, smtp는 SmtpMailSender
  */
 public interface MailSender {
 
@@ -12,3 +12,4 @@ public interface MailSender {
      */
     void send(String to, String subject, String content);
 }
+

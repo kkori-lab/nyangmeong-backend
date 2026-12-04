@@ -40,8 +40,8 @@ import com.nyangmeong.health.dto.DailyHealthRecordResponse;
 import com.nyangmeong.health.service.DailyHealthRecordService;
 
 /**
- * [검사 - 일상 건강기록 일괄 등록 API]
- * - 201 배열 응답, 칸별 오류 형식 values[번호].칸, 칸 없는 오류는 메시지만 (※신규 정책)
+ * [일상 건강기록 일괄 등록 API]
+ * - 칸별 오류는 values[번호].칸, 칸 없는 오류는 메시지만 반환
  */
 @WebMvcTest(controllers = DailyHealthRecordController.class)
 @Import({SecurityConfig.class, JwtTokenProvider.class, JwtProperties.class, TokenCookies.class,
@@ -128,3 +128,4 @@ class DailyHealthRecordControllerTest {
                 .andExpect(jsonPath("$.data").doesNotExist());
     }
 }
+

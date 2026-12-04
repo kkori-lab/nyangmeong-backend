@@ -64,9 +64,9 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [펫돌봄 모집 서비스]
- * - SCR-CMU-004 목록·상세·등록·수정·삭제, 채팅하기는 ChatRoomService
- * - 게시글(PST, 펫돌봄 게시판)과 모집(PET_PRTC_RCRT)이 1:1, 좋아요·신고는 /api/posts, /api/reports 와 같이 쓴다
- * - 돌봄 지역은 장소 좌표로 서버가 계산하고 전북 밖이면 거절한다, 상세 주소는 암호화해 저장하고 응답에 담지 않는다
+ * - 채팅하기는 ChatRoomService
+ * - 게시글과 모집은 1:1, 좋아요/신고는 게시글/신고 API와 공용
+ * - 돌봄 지역은 장소 좌표로 계산, 전북 밖이면 거절. 상세 주소는 암호화 저장, 응답에 안 담음
  */
 @Service
 @RequiredArgsConstructor
@@ -92,8 +92,8 @@ public class CareRecruitmentService {
     private final ProfanityFilter profanityFilter;
 
     /**
-     * 목록 조회 (최신순 10건, 반려동물·돌봄 형태는 목록 조회 뒤 한 번에 채움)
-     * - 「내 글만 보기」가 아니면 거래완료 후 설정 일수(SYS_STNG)가 지난 글은 공개 목록에서 뺀다
+     * 목록 조회 (최신순 10건)
+     * - 내 글만 보기가 아니면 거래완료 후 설정 일수가 지난 글은 목록에서 뺌
      */
     @Transactional(readOnly = true)
     public PageResponse<CareRecruitmentSummary> search(Long mbrSn, CareRecruitmentSearchCond cond, PageQuery pq) {
@@ -121,7 +121,7 @@ public class CareRecruitmentService {
             throw new CustomException(ErrorCode.INVALID_INPUT_VALUE);
         }
 
-        /** 설정 조회는 startPage 전에 : 뒤에 부르면 페이지 처리가 설정 쿼리에 붙음 */
+        /** 설정 조회는 startPage 앞에서, 뒤에 부르면 페이징이 설정 쿼리에 붙음 */
         long hideDays = systemSettingService.get().getDlngCmptnHideCrtrDayCnt();
         PageHelper.startPage(pq.pageOrDefault(), pq.sizeOr(PAGE_SIZE));
         List<CareRecruitmentSummary> rows = careRecruitmentMapper.selectList(mbrSn, PostStatus.NORMAL.getCode(),
@@ -149,7 +149,7 @@ public class CareRecruitmentService {
     @Transactional
     public CareRecruitmentResponse getRecruitment(Long mbrSn, Long petPrtcRcrtSn) {
         CareRecruitmentDetail detail = getDetailOrThrow(petPrtcRcrtSn);
-        /** 작성자 본인 조회는 조회수에 넣지 않는다. 같은 회원·같은 날 이력이 이미 있으면 0건 */
+        /** 작성자 본인 조회는 조회수 제외, 같은 회원/같은 날 이력이 있으면 0건 */
         if (!mbrSn.equals(detail.getMbrSn()) && postMapper.insertViewIgnore(detail.getPstSn(), mbrSn) > 0) {
             postMapper.updateInqCnt(detail.getPstSn());
             detail.setInqCnt(detail.getInqCnt() + 1);
@@ -232,7 +232,7 @@ public class CareRecruitmentService {
                 : "Y".equals(detail.getSchdlCnsltnPsbltyYn());
         String cstUnitCd = req.cstUnitCd() != null ? req.cstUnitCd() : detail.getCstUnitCd();
         Integer cstAmt = req.cstAmt() != null ? req.cstAmt() : detail.getCstAmt();
-        /** 일정 협의 가능을 보내면서 일정을 둘 다 보내지 않으면 기존 일정을 비움(일정 미정으로 바꾸기) */
+        /** 일정 협의 가능만 보내면 기존 일정을 비움 */
         boolean clearSchedule = Boolean.TRUE.equals(req.schdlCnsltnPsbltyYn()) && req.prtcBgngDt() == null
                 && req.prtcEndDt() == null;
         LocalDateTime bgngDt = clearSchedule ? null
@@ -262,7 +262,7 @@ public class CareRecruitmentService {
             throw new CustomException(ErrorCode.POST_IMAGE_LIMIT_EXCEEDED);
         }
 
-        /** 게시판은 바꾸지 않음(bbsCd null), 제목·본문은 보낸 것만 */
+        /** 게시판은 안 바꿈(bbsCd null), 제목/본문은 보낸 것만 수정 */
         if (postMapper.updatePost(detail.getPstSn(), null, req.pstTtl(), req.pstCn(), actorId(mbrSn),
                 PostStatus.NORMAL.getCode()) == 0) {
             throw new CustomException(ErrorCode.CARE_RECRUITMENT_NOT_FOUND);
@@ -303,7 +303,7 @@ public class CareRecruitmentService {
     }
 
     /**
-     * 모집 삭제 (작성자, 상태 무관. 채팅·매칭 기록은 그대로 둠)
+     * 모집 삭제 (작성자, 상태 무관. 채팅/매칭 기록은 그대로 둠)
      */
     @Transactional
     public void delete(Long mbrSn, Long petPrtcRcrtSn) {
@@ -318,7 +318,7 @@ public class CareRecruitmentService {
 
     /**
      * 자동 마감 대상 모집 번호 (배치)
-     * - 정상 게시글의 모집중 글 중 수락 대기 매칭이 없고, 일정이 있으면 종료 일시가 지났거나 일정이 없으면 작성 후 30일이 지난 글
+     * - 수락 대기 매칭이 있는 글은 제외
      */
     @Transactional(readOnly = true)
     public List<Long> findCloseTargets() {
@@ -327,8 +327,8 @@ public class CareRecruitmentService {
     }
 
     /**
-     * 지난 모집 자동 마감 (배치, 처리자 없음) : 모집중 -> 거래완료, 확정 매칭 번호는 null 그대로
-     * - 모집 행을 잠근 뒤 대상 조건을 다시 확인해 그사이 매칭 요청·수정·삭제된 글은 건너뜀
+     * 지난 모집 자동 마감 (배치, 처리자 없음)
+     * - 잠근 뒤 조건을 다시 확인, 그사이 바뀐 글은 건너뜀
      *
      * @return 마감했으면 true
      */
@@ -362,7 +362,7 @@ public class CareRecruitmentService {
     }
 
     /**
-     * 반려동물 요청 항목 검사와 저장용 변환 (구분 중복 불가, 품종은 마스터·직접입력 중 하나, 강아지는 크기 필수)
+     * 반려동물 요청 항목 검사와 변환 (구분 중복 불가, 강아지는 크기 필수)
      */
     private List<CareRecruitmentPet> toPets(List<CareRecruitmentPetRequestItem> items) {
         Set<String> seen = new HashSet<>();
@@ -419,8 +419,8 @@ public class CareRecruitmentService {
     }
 
     /**
-     * 일정 검사 (일정 협의가 아니면 필수, 입력했으면 30분 단위·종료가 시작보다 뒤, 날짜 기한)
-     * - 수정이면 저장된 일정을 넘겨 바뀌지 않은 날짜는 기한 검사에서 뺀다
+     * 일정 검사 (협의가 아니면 필수, 30분 단위, 종료가 시작보다 뒤)
+     * - 수정이면 안 바뀐 날짜는 기한 검사에서 뺌
      */
     private void checkSchedule(boolean schdlCnsltn, LocalDateTime bgngDt, LocalDateTime endDt,
             LocalDateTime savedBgngDt, LocalDateTime savedEndDt) {
@@ -479,7 +479,7 @@ public class CareRecruitmentService {
     }
 
     /**
-     * 목록 항목에 반려동물·돌봄 형태 채우기
+     * 목록 항목에 반려동물/돌봄 형태 채우기
      */
     private void fillChildren(List<CareRecruitmentSummary> rows) {
         if (rows.isEmpty()) {
@@ -513,7 +513,7 @@ public class CareRecruitmentService {
     }
 
     /**
-     * 매칭 완료·거래 완료인 모집글의 확정된 돌보미 닉네임 (그 밖에는 null)
+     * 매칭 완료/거래 완료 모집글의 확정 돌보미 닉네임 (그 밖에는 null)
      */
     private String matchedSitterNcnm(CareRecruitmentDetail detail) {
         boolean matched = CareRecruitmentStatus.MATCHED.is(detail.getRcrtSttsCd())
@@ -581,3 +581,4 @@ public class CareRecruitmentService {
         return value == null || value.isBlank() ? null : value;
     }
 }
+

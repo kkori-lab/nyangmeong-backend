@@ -13,10 +13,10 @@ import jakarta.validation.constraints.Size;
 
 /**
  * [반려동물 수정 요청]
- * - 보낸 필드만 수정, 문자열 "" -> 비움 (docs/convention/api.md)
- * - bdwgRngDrctInptYn 을 'N'으로 보내면 현재 체중으로 범위를 다시 계산한다 (minBdwg·maxBdwg 는 무시)
- * - petBdwg·goalBdwg·minBdwg·maxBdwg : 소수 둘째 자리까지, 200kg 이하
- * - goalBdwgReset 이 true 면 목표체중을 비운다, goalBdwg 와 함께 보내면 400
+ * - 보낸 필드만 수정, 문자열 ""는 비움
+ * - bdwgRngDrctInptYn을 'N'으로 보내면 현재 체중으로 범위를 다시 계산 (minBdwg/maxBdwg는 무시)
+ * - petBdwg/goalBdwg/minBdwg/maxBdwg는 소수 둘째 자리까지, 200kg 이하
+ * - goalBdwgReset이 true면 목표체중을 비움, goalBdwg와 같이 보내면 안 됨
  */
 public record PetUpdateRequest(@Size(min = 1, max = 20) String petNm,
         @Size(min = 1) @AiCode("PETG01") String petSeCd,

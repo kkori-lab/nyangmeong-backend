@@ -6,7 +6,7 @@ import lombok.Data;
 
 /**
  * [검진기록 응답]
- * - 등록·수정 응답, 소유 확인용 조회
+ * - 등록/수정 응답, 소유 확인용 조회
  */
 @Data
 public class CheckupResponse {

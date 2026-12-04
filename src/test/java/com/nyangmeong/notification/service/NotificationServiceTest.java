@@ -43,7 +43,7 @@ import com.nyangmeong.notification.dto.NotificationSummary;
 import com.nyangmeong.notification.mapper.NotificationMapper;
 
 /**
- * [검사 - 알림 생성·수신 설정·목록·읽음]
+ * [검사 - 알림 생성/수신 설정/목록/읽음]
  */
 class NotificationServiceTest {
 
@@ -372,7 +372,7 @@ class NotificationServiceTest {
         assertThat(saved.getCmntNotiRcptnYn()).isEqualTo("N");
         assertThat(saved.getLostExpryNotiRcptnYn()).isEqualTo("Y");
         assertThat(saved.getExpndLimNotiRcptnYn()).isEqualTo("Y");
-        /** 항상 받는 알림·한도 금액은 저장 대상이 아님 (FN-COM-008-09·11·12) */
+        /** 항상 받는 알림/한도 금액은 저장 대상이 아님 (FN-COM-008-09, 011, 012) */
         assertThat(saved.getCharCrtNotiRcptnYn()).isNull();
         assertThat(saved.getMmExpndLimAmt()).isNull();
     }

@@ -39,9 +39,9 @@ import com.nyangmeong.pet.dto.DailyMissionSummary;
 import com.nyangmeong.pet.service.CareMissionService;
 
 /**
- * [검사 - 케어리스트 표시 항목·오늘 케어미션] (※신규 정책)
- * - 고른 적 없으면 추천 5개·직접 추가·연동 항목, 5개 이상, 연동 항목은 항상 보임
- * - 오늘 미션 여부·완료 여부, 포인트는 주양육자에게만
+ * [케어리스트 표시 항목/오늘 케어미션]
+ * - 고른 적 없으면 추천 5개, 연동 항목은 항상 보임
+ * - 포인트는 주양육자에게만 지급
  */
 class CareItemIndicationServiceTest {
 
@@ -64,7 +64,7 @@ class CareItemIndicationServiceTest {
         when(mapper.selectPetForUpdate(PET)).thenReturn(PET);
     }
 
-    /** 기본 11개 행 : SQL처럼 고른 적 없으면 indctYn null, 번호는 1~11 */
+    /** 기본 11개 행: 고른 적 없으면 indctYn null */
     private List<CareItemSummary> basicRows(Boolean indctYn) {
         List<CareItemSummary> rows = new ArrayList<>();
         long sn = 1;
@@ -339,3 +339,4 @@ class CareItemIndicationServiceTest {
         assertThat(service.searchMissionProgress(MBR, PET)).isEqualTo(new CareMissionProgressResponse(true, 0, 0));
     }
 }
+

@@ -59,7 +59,7 @@
         , P.HLTH_INFO_EXPSR_SEQ
     </sql>
 
-    <!-- 인기글 배지 : 최근 7일 정상 글 중 좋아요 상위 5개 -->
+    <!-- 인기글 배지, 최근 7일 정상 글 중 좋아요 상위 5개 -->
     <sql id="summaryColumns">
           P.PST_SN
         , P.BBS_CD
@@ -194,7 +194,7 @@
     </update>
 
     <update id="updateHealthTipSeq">
-        /* 건강팁 지정 : 정상 펫정보 글만 */
+        /* 건강팁 지정 : 정상 펫정보 글만 지정 */
         UPDATE PST
            SET HLTH_INFO_EXPSR_SEQ = #{hlthInfoExpsrSeq}
              , MDFCN_DT = MDFCN_DT
@@ -270,7 +270,7 @@
          WHERE PST_SN = #{pstSn}
     </select>
 
-    <!-- 찾았어요(실종 아님)이거나 게시 종료일이 지난 실종 글 : 실종센터 글이 아니면 행이 없어 false -->
+    <!-- 찾았어요(실종 아님)이거나 게시 종료일이 지난 실종 글, 실종센터 글이 아니면 행이 없어 false -->
     <select id="existsClosedLostReport" resultType="boolean">
         SELECT EXISTS ( SELECT 1
                           FROM LOST_TPOF L
@@ -408,7 +408,7 @@
              , NOW() )
     </insert>
 
-    <!-- 조회수·좋아요 수 변경은 게시글 수정일시를 바꾸지 않음 -->
+    <!-- 조회수/좋아요 수 변경은 게시글 수정일시를 바꾸지 않음 -->
     <update id="updateInqCnt" parameterType="long">
         UPDATE PST
            SET INQ_CNT = INQ_CNT + 1
@@ -606,3 +606,4 @@
     </select>
 
 </mapper>
+

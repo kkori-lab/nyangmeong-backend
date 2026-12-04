@@ -6,7 +6,7 @@ import lombok.Data;
 
 /**
  * [관리자 실종제보 목록 항목]
- * - expryCrtrDt : 찾았어요 글은 null
+ * - 찾았어요 글은 expryCrtrDt null
  */
 @Data
 public class AdminLostReportSummary {

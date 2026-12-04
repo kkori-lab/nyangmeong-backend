@@ -19,7 +19,6 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [오늘의 이야기 컨트롤러]
- * - SCR-CMU-001 우측 레일
  */
 @RestController
 @RequiredArgsConstructor

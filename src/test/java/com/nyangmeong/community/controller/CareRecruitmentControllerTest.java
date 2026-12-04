@@ -85,7 +85,7 @@ class CareRecruitmentControllerTest {
         return CareRecruitmentResponse.of(detail, List.of(), List.of("PCAC0008"), List.of(), false, true);
     }
 
-    /** 등록 공통 필수 항목, 반려동물은 인덱스 필드로 보낸다 */
+    /** 등록 공통 필수 항목, 반려동물은 인덱스 필드로 보냄 */
     private MockMultipartHttpServletRequestBuilder withForm(MockMultipartHttpServletRequestBuilder builder) {
         return (MockMultipartHttpServletRequestBuilder) builder
                 .param("pets[0].petSeCd", "PETC0001").param("pets[0].vrtySn", "1").param("pets[0].petSizeCd", "SMALL")
@@ -188,7 +188,7 @@ class CareRecruitmentControllerTest {
                 .andExpect(status().isBadRequest());
         mockMvc.perform(withForm(multipart("/api/care-recruitments")).param("pstCn", "가".repeat(2001)))
                 .andExpect(status().isBadRequest());
-        /** 같은 이름의 값이 둘이면 쉼표로 이어 붙으므로 값을 덮어써서 보낸다 */
+        /** 같은 이름의 값이 둘이면 쉼표로 붙어서 덮어써 보냄 */
         mockMvc.perform(withForm(multipart("/api/care-recruitments")).with(request -> {
             request.setParameter("pstTtl", "   ");
             return request;

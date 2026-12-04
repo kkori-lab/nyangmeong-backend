@@ -7,7 +7,7 @@ import java.util.Set;
 
 /**
  * [서비스 기본 케어 항목]
- * - 일상관리 5개, 정기관리 6개 (FN-HLT-003-12) : 선언 순서가 생성 순서
+ * - 일상관리 5개, 정기관리 6개, 선언 순서가 생성 순서
  */
 public enum BasicCareItem {
     TOILET_CLEANING("화장실 청소", CareZone.DAILY, null, "cleaning_services"),
@@ -22,7 +22,7 @@ public enum BasicCareItem {
     PAW_HAIR_CARE("발바닥 털 다듬기", CareZone.REGULAR, CareCycle.WEEK_2, "content_cut"),
     MOUTH_CHECK("잇몸·치석 확인", CareZone.REGULAR, CareCycle.WEEK_2, "sentiment_satisfied");
 
-    /** 고른 적 없는 반려동물의 케어리스트에 보일 추천 항목 (※신규 정책) */
+    /** 고른 적 없는 반려동물의 케어리스트에 보일 추천 항목 */
     private static final Set<BasicCareItem> RECOMMENDED = EnumSet.of(TOILET_CLEANING, TOOTH_BRUSHING, BRUSHING, PLAY,
             EAR_CLEANING);
 
@@ -55,7 +55,7 @@ public enum BasicCareItem {
     }
 
     /**
-     * 추천 항목 여부 (※신규 정책)
+     * 추천 항목 여부
      */
     public boolean isRecommended() {
         return RECOMMENDED.contains(this);

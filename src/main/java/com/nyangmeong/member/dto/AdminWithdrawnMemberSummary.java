@@ -9,7 +9,7 @@ import lombok.Data;
 
 /**
  * [관리자 탈퇴 회원 목록 한 줄]
- * - SCR-ADM-013, 이메일은 마스킹 값만 응답한다
+ * - 이메일은 마스킹 값만 응답
  */
 @Data
 public class AdminWithdrawnMemberSummary {

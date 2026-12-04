@@ -4,7 +4,7 @@ import lombok.Data;
 
 /**
  * [관리자 대시보드 즐겨찾기 상위 장소]
- * - SCR-ADM-001 (FN-ADM-001-04) : 기간 무관 지금 즐겨찾기 수
+ * - 기간 가리지 않고 지금 즐겨찾기 수
  */
 @Data
 public class AdminFavoritePlaceSummary {

@@ -22,7 +22,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [알림 설정 컨트롤러]
- * - SCR-COM-008, 회원당 하나인 설정이라 /members/me 아래 (docs/convention/api.md)
+ * - 회원당 하나인 설정이라 /members/me 아래
  */
 @RestController
 @RequiredArgsConstructor

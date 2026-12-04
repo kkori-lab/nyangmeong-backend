@@ -16,15 +16,15 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * [검사 - 의존 방향·@Transactional 규칙]
- * - 기준 : AGENTS.md 의존 방향, docs/convention/service.md
+ * [검사 - 의존 방향/@Transactional 규칙]
+ * - AGENTS.md 의존 방향이 기준
  * - 실패 시 수정 대상 : 이 테스트가 아니라 메시지의 코드
  */
 class ArchitectureTest {
 
     private static final String ROOT = "com.nyangmeong";
 
-    /** 도메인 층 표 (AGENTS.md "도메인 간 호출은 낮은 층으로만"과 함께 수정) */
+    /** 도메인 층 표 (AGENTS.md 층 표와 함께 수정) */
     private static final Map<String, Integer> DOMAIN_LAYERS = domainLayers();
 
     /** 트랜잭션 불필요 Service public 메서드 ("클래스이름.메서드이름") */

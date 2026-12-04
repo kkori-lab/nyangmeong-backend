@@ -45,7 +45,7 @@ import tools.jackson.databind.ObjectMapper;
 
 /**
  * [Google 뉴스 RSS 클라이언트]
- * - 검색 RSS 로 제목·언론사·발행일·링크, 링크의 원문 주소를 풀어 원문 페이지의 og:description·og:image
+ * - 검색 RSS 로 제목/언론사/발행일/링크, 링크의 원문 주소를 풀어 원문 페이지의 og:description/og:image
  * - 원문 주소 풀기는 Google 뉴스 페이지의 비공식 호출이라 바뀌면 실패 : 미리보기는 빈 값으로 돌려 수집은 계속
  */
 @Slf4j
@@ -128,7 +128,7 @@ public class GoogleNewsFeedClient implements NewsFeedClient {
     }
 
     /**
-     * 피드 링크 -> 원문 주소 : 기사 페이지의 서명값으로 batchexecute 호출
+     * 피드 링크에서 원문 주소 얻기, 기사 페이지의 서명값으로 batchexecute 호출
      */
     private URI resolveArticleUri(String feedLink) throws IOException, InterruptedException {
         URI feedUri = URI.create(feedLink);
@@ -298,7 +298,7 @@ public class GoogleNewsFeedClient implements NewsFeedClient {
     }
 
     /**
-     * 원문 페이지의 og:description·og:image
+     * 원문 페이지의 og:description/og:image
      */
     static NewsPreview parseMeta(String html, URI base) {
         String description = null;

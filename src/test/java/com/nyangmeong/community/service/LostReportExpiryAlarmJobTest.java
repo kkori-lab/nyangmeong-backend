@@ -13,7 +13,7 @@ import com.nyangmeong.global.batch.BatchType;
 
 /**
  * [검사 - 실종 만료 사전 알림 배치]
- * - 7일 전·1일 전 대상을 차례로 처리하고 보낸 건수를 돌려주는지, 한 건 실패가 나머지를 막지 않는지
+ * - 7일 전/1일 전 대상 차례로 발송, 보낸 건수 반환, 한 건 실패해도 나머지 계속
  */
 class LostReportExpiryAlarmJobTest {
 

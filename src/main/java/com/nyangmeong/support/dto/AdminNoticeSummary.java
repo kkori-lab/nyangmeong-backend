@@ -6,8 +6,8 @@ import lombok.Data;
 
 /**
  * [관리자 공지 목록 항목]
- * - GET /api/admin/notices (FN-ADM-040-01)
- * - notiSndngDt : null 이면 미발송
+ * - GET /api/admin/notices
+ * - notiSndngDt가 null이면 미발송
  */
 @Data
 public class AdminNoticeSummary {

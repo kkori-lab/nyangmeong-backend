@@ -5,13 +5,13 @@ import java.util.List;
 
 /**
  * [알림 유형 코드]
- * - AIMG02 (INAPP_NOTI.NOTI_TYPE_CD) -> 소속 탭
+ * - AIMG02(INAPP_NOTI.NOTI_TYPE_CD)마다 소속 탭
  */
 public enum NotificationType {
     CARE_SCHEDULE("AIMC0008", NotificationTab.CARE),
     CARE_MATCH("AIMC0009", NotificationTab.COMMUNITY),
     COMMUNITY("AIMC0010", NotificationTab.COMMUNITY),
-    /** 신고 처리 결과 : 코드는 커뮤니티와 같고 댓글 알림 설정을 타지 않음 */
+    /** 신고 결과 알림, 코드는 커뮤니티와 같고 댓글 알림 설정은 안 탐 */
     REPORT_RESULT("AIMC0010", NotificationTab.COMMUNITY),
     CO_PARENTING("AIMC0011", NotificationTab.INFO),
     LOST_EXPIRY("AIMC0012", NotificationTab.COMMUNITY),

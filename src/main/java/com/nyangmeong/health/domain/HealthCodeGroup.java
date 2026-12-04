@@ -2,7 +2,7 @@ package com.nyangmeong.health.domain;
 
 /**
  * [건강기록 공통코드 그룹]
- * - 하위 코드 존재 검사용 그룹 코드
+ * - 하위 코드 존재 검사용
  */
 public enum HealthCodeGroup {
     CHECKUP_TYPE("HLTG01"),

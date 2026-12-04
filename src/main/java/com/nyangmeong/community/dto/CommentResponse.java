@@ -20,7 +20,7 @@ public record CommentResponse(
         LocalDateTime regDt) {
 
     /**
-     * 답글 대상 없는 응답 (대상 필드 추가 전 생성자 유지)
+     * 답글 대상 없는 응답
      */
     public CommentResponse(Long cmntSn, Long pstSn, Long prntCmntSn, String cmntCn, Long mbrSn, String mbrNcnm,
             Long mbrAtchFileSn, LocalDateTime regDt) {

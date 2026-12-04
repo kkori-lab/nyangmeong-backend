@@ -5,7 +5,7 @@ import java.util.List;
 
 /**
  * [채팅 메시지 전송 응답]
- * - created : 이번 요청으로 저장했는지(같은 idmptDmndId 재전송은 false, 200)
+ * - created는 이번 요청으로 저장했는지, 같은 idmptDmndId 재전송은 false
  */
 public record ChatMessageResponse(
         Long chatMsgSn,

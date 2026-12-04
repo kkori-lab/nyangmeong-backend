@@ -7,7 +7,7 @@ import lombok.Setter;
 
 /**
  * [실종제보 상세 조회 결과]
- * - LOST_TPOF 에 게시글·작성자·품종·지역을 조인한 서비스 내부용, 응답으로 그대로 반환하지 않는다
+ * - LOST_TPOF 에 게시글/작성자/품종/지역을 조인한 서비스 내부용
  */
 @Getter
 @Setter

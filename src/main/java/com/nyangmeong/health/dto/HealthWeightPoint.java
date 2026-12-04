@@ -7,7 +7,7 @@ import lombok.Data;
 
 /**
  * [메인 건강 지표 - 체중 점]
- * - 체중 위젯 최근 기록 (FN-MAN-006)
+ * - 체중 위젯 최근 기록
  */
 @Data
 public class HealthWeightPoint {

@@ -30,7 +30,7 @@ import com.nyangmeong.health.mapper.CareScheduleMapper;
 import com.nyangmeong.health.mapper.RepeatPreventionMapper;
 
 /**
- * [검사 - 반복 예방 관리]
+ * [반복 예방 관리]
  * - 등록 시 정기관리 항목 추가, 해지 시 삭제 (FN-HLT-005-05)
  */
 class RepeatPreventionServiceTest {

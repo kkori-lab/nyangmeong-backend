@@ -6,8 +6,8 @@ import lombok.Data;
 
 /**
  * [지출 목록 항목]
- * - 목록(SCR-MYP-030)·중복 지출 확인 모달(FN-MYP-031-06)
- * - petDelYn : 공용이면 null
+ * - 목록과 중복 지출 확인 모달에서 같이 씀
+ * - petDelYn은 공용이면 null
  */
 @Data
 public class ExpenseSummary {

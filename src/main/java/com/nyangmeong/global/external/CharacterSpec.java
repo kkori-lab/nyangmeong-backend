@@ -14,8 +14,8 @@ import javax.imageio.ImageIO;
 
 /**
  * [캐릭터 이미지 규격]
- * - 아이템을 고정 좌표로 겹치기 위한 캔버스·부위 좌표 고정 (FN-MYP-010-17)
- * - 얼굴 영역 = 마이페이지 원형 표시용 (FN-MYP-001-01, FN-MYP-002-02)
+ * - 아이템을 고정 좌표로 겹치려고 캔버스/부위 좌표를 고정
+ * - 얼굴 영역은 마이페이지 원형 표시용
  */
 public final class CharacterSpec {
 
@@ -25,10 +25,10 @@ public final class CharacterSpec {
     /** 시트 한 변(px) : 2×2 시트 */
     public static final int SHEET_SIZE = 1024;
 
-    /** 얼굴 영역 (2026-11-02 결정, AI app/character/schemas.py와 같은 값) */
+    /** 얼굴 영역 (AI app/character/schemas.py와 같은 값) */
     public static final Rectangle FACE = new Rectangle(96, 32, 320, 320);
 
-    /** 얼굴 이미지 한 변(px) : 잘라낸 얼굴 영역을 이 크기로 줄인다 */
+    /** 얼굴 이미지 한 변(px) : 잘라낸 얼굴 영역을 이 크기로 줄임 */
     public static final int FACE_OUTPUT_SIZE = 256;
 
     private static final byte[] PNG_SIGNATURE = {(byte) 0x89, 'P', 'N', 'G', 0x0D, 0x0A, 0x1A, 0x0A};
@@ -57,7 +57,7 @@ public final class CharacterSpec {
     }
 
     /**
-     * 얼굴 영역 PNG : FACE 영역을 잘라 FACE_OUTPUT_SIZE 정사각형으로 줄인다
+     * 얼굴 영역 PNG : FACE 영역을 잘라 FACE_OUTPUT_SIZE 정사각형으로 줄임
      */
     public static byte[] cropFace(byte[] image) {
         BufferedImage buffered = read(image);

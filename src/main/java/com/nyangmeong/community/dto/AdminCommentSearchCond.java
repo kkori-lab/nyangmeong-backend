@@ -12,6 +12,6 @@ public class AdminCommentSearchCond {
     private Long pstSn;
     /** 작성자 회원일련번호 */
     private Long mbrSn;
-    /** 검색어 : 작성자 닉네임 부분 일치 */
+    /** 검색어, 작성자 닉네임 부분 일치 */
     private String q;
 }

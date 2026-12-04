@@ -5,7 +5,7 @@ import java.time.LocalDateTime;
 
 /**
  * [관찰 회차 응답]
- * - 회차 추가·수정 (목록 행과 같은 모양)
+ * - 회차 추가/수정 (목록 행과 같은 모양)
  */
 public record ObservationCycleResponse(
         Long obsrvCyclSn,

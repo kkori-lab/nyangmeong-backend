@@ -18,8 +18,8 @@ import com.nyangmeong.community.dto.LostReportSummary;
 public interface LostReportMapper {
 
     /**
-     * 목록 조회 (정상 게시글, 실종은 만료 전만, 실종 먼저·찾았어요 뒤.
-     * mineYn 이면 내 글만, 만료 글 포함·맨 뒤)
+     * 목록 조회 (정상 게시글, 실종은 만료 전만, 실종 먼저/찾았어요 뒤.
+     * mineYn 이면 내 글만, 만료 글 포함/맨 뒤)
      */
     List<LostReportSummary> selectList(@Param("mbrSn") Long mbrSn, @Param("lostTpofSttsCd") String lostTpofSttsCd,
             @Param("rgnSn") Long rgnSn, @Param("petSeCd") String petSeCd, @Param("wtnsPrd") String wtnsPrd,
@@ -66,7 +66,7 @@ public interface LostReportMapper {
             @Param("foundCd") String foundCd);
 
     /**
-     * 게시 기간 연장 : 기존 종료일 + days 일 (실종 상태, 종료 7일 전부터 종료 전까지만)
+     * 게시 기간 연장 (기존 종료일 + days 일, 실종 상태, 종료 7일 전부터 종료 전까지만)
      */
     int updateRenewed(@Param("lostTpofSn") Long lostTpofSn, @Param("missingCd") String missingCd,
             @Param("days") int days);

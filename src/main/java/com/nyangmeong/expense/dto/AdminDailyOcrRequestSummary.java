@@ -6,7 +6,7 @@ import lombok.Data;
 
 /**
  * [관리자 대시보드 일별 OCR 요청 수]
- * - SCR-ADM-001 (FN-ADM-001-04) : 영수증 등록 수, 출처·처리 상태 무관
+ * - 영수증 등록 수, 출처/상태 가리지 않음
  */
 @Data
 public class AdminDailyOcrRequestSummary {

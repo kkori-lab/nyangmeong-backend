@@ -35,7 +35,6 @@ import com.nyangmeong.notification.service.NotificationService;
 
 /**
  * [검사 - 알림 도메인 AI 도구 목록 추가분]
- * - 사이트 기능 전체 표의 읽기 후보·알림 쓰기 카드에 붙인 @AiTool이 실리는지 (READ 3 + CARD 2)
  */
 @WebMvcTest(controllers = {AiToolCatalogController.class, NotificationController.class,
         NotificationSettingController.class})

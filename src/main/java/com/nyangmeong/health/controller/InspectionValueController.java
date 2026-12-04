@@ -33,7 +33,6 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [검사 수치 컨트롤러]
- * - SCR-HLT-005 혈액검사 결과 목록·선택 삭제, SCR-HLT-007 검사 수치 저장·수정 (docs/api/health.md)
  */
 @RestController
 @RequiredArgsConstructor

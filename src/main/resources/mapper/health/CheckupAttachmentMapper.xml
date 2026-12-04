@@ -161,7 +161,7 @@
     </insert>
 
     <update id="updateAttachment">
-        /* 검진기록 첨부 수정(파일 교체·유형) */
+        /* 검진기록 첨부 수정(파일 교체/유형) */
         UPDATE CKUP_RCD_ATCH
            SET ATCH_FILE_SN = #{attachment.atchFileSn}
              , ATCH_TYPE_CD = #{attachment.atchTypeCd}
@@ -184,7 +184,7 @@
     </update>
 
     <update id="deleteByPetSn">
-        /* 반려동물의 검진기록 첨부 전체 삭제 (반려동물 삭제, 연결 일정 삭제 여부와 무관) */
+        /* 반려동물의 검진기록 첨부 전체 삭제 (반려동물 삭제) */
         UPDATE CKUP_RCD_ATCH A
           JOIN CKUP_RCD C
             ON C.CKUP_RCD_SN = A.CKUP_RCD_SN

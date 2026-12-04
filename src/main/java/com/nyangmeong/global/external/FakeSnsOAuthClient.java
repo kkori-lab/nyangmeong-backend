@@ -7,11 +7,10 @@ import com.nyangmeong.global.error.CustomException;
 import com.nyangmeong.global.error.ErrorCode;
 
 /**
- * [가짜 SNS 제공자] 제공자 앱 키 없이 로컬에서 확인할 때만 쓴다 (app.sns.client=fake 로 정했을 때만, 기본은 실제 호출)
- * - code 가 "fake-" 로 시작해야 한다. 아니면 SNS_AUTH_FAILED
- * - "fake-이름" : 계정 ID 는 제공자+code, 이메일은 이름@example.com (같은 이메일의 회원이 있으면 중복 확인에 쓸 수 있다)
- * - 이름이 -noemail 로 끝나면 이메일을 주지 않는다
- * - 번호는 네이버·카카오만 code 에서 만든 고정값, 구글은 주지 않는다. 연령 확인은 실제 클라이언트처럼 항상 false
+ * [가짜 SNS 제공자] 제공자 앱 키 없이 로컬 확인용 (app.sns.client=fake일 때만, 기본은 실제 호출)
+ * - code가 "fake-"로 시작해야 함, 아니면 SNS_AUTH_FAILED
+ * - "fake-이름": 계정 ID는 제공자+code, 이메일은 이름@example.com (-noemail로 끝나면 이메일 없음)
+ * - 번호는 네이버/카카오만 code에서 만든 고정값, 구글은 없음. 연령 확인은 항상 false
  */
 @Component
 @ConditionalOnProperty(name = "app.sns.client", havingValue = "fake")

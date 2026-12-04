@@ -45,7 +45,7 @@ import com.nyangmeong.notification.mapper.NotificationMapper;
 import com.nyangmeong.notification.mapper.NotificationSendingLogMapper;
 
 /**
- * [검사 - 케어 일정 사전 알림 판정·이력·발송·재시도]
+ * [검사 - 케어 일정 사전 알림 판정/이력/발송/재시도]
  */
 class CareScheduleAlarmServiceTest {
 

@@ -23,8 +23,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [관리자 댓글 서비스]
- * - SCR-ADM-020 (FN-ADM-020-06) 조회·삭제
- * - 삭제 사유 : 감사 로그 기록 (CMNT 에 사유 컬럼 없음)
+ * - 삭제 사유는 감사 로그에만 기록 (CMNT 에 사유 컬럼 없음)
  */
 @Service
 @RequiredArgsConstructor
@@ -69,9 +68,6 @@ public class AdminCommentService {
                 new CommentState("N", null), new CommentState(DELETED, req.delRsn()));
     }
 
-    /**
-     * LIKE 와일드카드 문자 이스케이프
-     */
     private String escapeLike(String keyword) {
         return keyword.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
     }

@@ -9,7 +9,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [가짜 역지오코딩]
- * - 외부 API 연결 전 개발용 : 좌표와 무관하게 app.region.client 값의 고정 결과
+ * - 외부 API 연결 전 개발용, 좌표와 상관없이 app.region.client 값의 고정 결과
  */
 @Component
 @RequiredArgsConstructor

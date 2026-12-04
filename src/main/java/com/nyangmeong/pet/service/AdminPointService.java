@@ -24,8 +24,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [관리자 포인트 서비스]
- * - SCR-ADM-072 (FN-ADM-072-01·02)
- * - 잔액·원장 기록은 PointService, 여기는 요청 검증·감사 로그
+ * - 잔액/원장 기록은 PointService, 여기는 요청 검증과 감사 로그
  */
 @Service
 @RequiredArgsConstructor
@@ -57,7 +56,7 @@ public class AdminPointService {
     }
 
     /**
-     * 포인트 수동 조정 (거래 유형 관리자 조정, 사유는 메모)
+     * 포인트 수동 조정, 사유는 메모
      */
     @Transactional
     public AdminPointLedgerRow adjust(Long actorSn, AdminPointAdjustRequest req) {

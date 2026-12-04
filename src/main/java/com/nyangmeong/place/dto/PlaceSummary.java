@@ -6,8 +6,8 @@ import lombok.Data;
 
 /**
  * [장소 검색 결과 요약]
- * - distance : 검색 시점 지도 중앙에서의 거리(미터)
- * - plcBkmkSn : 내가 즐겨찾기한 업체면 값
+ * - distance: 검색 시점 지도 중앙에서의 거리(미터)
+ * - plcBkmkSn: 내가 즐겨찾기한 업체면 값
  */
 @Data
 public class PlaceSummary {

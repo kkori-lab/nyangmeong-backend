@@ -10,7 +10,7 @@ import jakarta.validation.constraints.Size;
 
 /**
  * [처방약 수정 요청]
- * - 보낸 항목만 수정 : 수정 결과 종료일 ≥ 시작일 (서비스에서 검증)
+ * - 보낸 항목만 수정, 수정 결과 종료일 ≥ 시작일(서비스에서 검증)
  */
 public record PrescriptionUpdateRequest(
         @Size(max = 40) String mdcnNm,

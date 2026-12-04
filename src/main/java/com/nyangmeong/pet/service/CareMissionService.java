@@ -33,12 +33,9 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [케어미션 서비스]
- * - 출제·자정 정산은 scheduler 배치, 진행 반영은 활동이 일어난 도메인이 부름 (SCR-MYP-020)
- * - 반려동물마다 하루 8개, 합계 60P (※신규 정책) : 등급 조합 (어려움, 보통, 쉬움) = (0,4,4)·(1,2,5)·(2,0,6) 중 후보로 만들 수 있는 것을 무작위로 고름
- * - 어떤 조합도 못 만들면 그날만 등급 가중치 비율로 60P를 나눔
- * - 케어리스트 미션 후보는 health 가 계산해 scheduler 가 넘김 (pet 은 건강기록 테이블을 읽지 않음)
- * - 포인트는 출제 때의 주양육자(DAY_MSN.MBR_SN)에게 적립 (FN-MYP-020-06)
- * - 배점·달성 기준은 출제 때 DAY_MSN에 복사한 값을 씀 : 배점은 CareMission 등급, 달성 기준은 CARE_MSN (FN-ADM-071-03)
+ * - 출제와 자정 정산은 scheduler 배치, 케어리스트 후보는 health가 계산해 넘김
+ * - 반려동물마다 하루 8개, 합계 60P, 등급 조합은 후보로 만들 수 있는 것 중 무작위
+ * - 포인트는 출제 때의 주양육자에게 적립, 배점/달성 기준은 출제 때 DAY_MSN에 복사한 값
  */
 @Service
 @RequiredArgsConstructor
@@ -46,10 +43,10 @@ public class CareMissionService {
 
     static final ZoneId ZONE = ZoneId.of("Asia/Seoul");
 
-    /** 등급 조합 (어려움, 보통, 쉬움) : 합계 모두 60P */
+    /** 등급 조합 (어려움, 보통, 쉬움), 합계 모두 60P */
     static final int[][] COMBOS = { { 0, 4, 4 }, { 1, 2, 5 }, { 2, 0, 6 } };
 
-    /** 케어리스트 기본 항목이 아직 없는 반려동물의 케어리스트 후보 : 기본 항목을 만들 때 보이는 매일 항목과 같음 */
+    /** 케어리스트 기본 항목이 없는 반려동물의 후보, 기본 항목 생성 때 보이는 매일 항목과 같음 */
     static final Set<CareMission> DEFAULT_CARE_LIST = EnumSet.of(CareMission.TOILET_CLEANING,
             CareMission.TOOTH_BRUSHING, CareMission.BRUSHING, CareMission.PLAY);
 
@@ -62,7 +59,7 @@ public class CareMissionService {
     private final PetAuthorizer petAuthorizer;
 
     /**
-     * 그날의 케어미션 목록 조회
+     * 그날의 케어미션 목록
      */
     @Transactional(readOnly = true)
     public List<DailyMissionSummary> search(Long mbrSn, Long petSn, LocalDate msnCrtrYmd) {
@@ -71,8 +68,8 @@ public class CareMissionService {
     }
 
     /**
-     * 반려동물의 그날 케어미션 목록 조회 (읽기 전용)
-     * - 케어리스트의 미션 표시용 : 공동양육자도 보므로 권한은 호출하는 쪽에서 검사 (※신규 정책)
+     * 반려동물의 그날 케어미션 목록 (읽기 전용)
+     * - 권한 검사 없음
      */
     @Transactional(readOnly = true)
     public List<DailyMissionSummary> searchByPet(Long petSn, LocalDate msnCrtrYmd) {
@@ -97,8 +94,7 @@ public class CareMissionService {
 
     /**
      * 반려동물 1마리의 그날 케어미션 출제
-     * - 이미 출제된 날, 주양육 관계가 없는 반려동물은 건너뜀 (배치와 중복 출제 없음)
-     * - 대상 선정·pick 은 issue 와 같음, 방금 등록해 케어리스트 기본 항목이 없으므로 기본 후보를 씀
+     * - 이미 출제된 날이나 주양육 관계가 없으면 건너뜀
      */
     @Transactional
     public void issueFor(Long petSn, LocalDate msnCrtrYmd, boolean observing) {
@@ -149,7 +145,7 @@ public class CareMissionService {
 
     /**
      * 회원 활동의 대표 반려동물 케어미션 반영
-     * - 펫이야기 글·댓글 : 대표 반려동물에게만 출제되므로 회원 기준으로 찾음
+     * - 펫이야기 글/댓글은 대표 반려동물에게만 출제되므로 회원 기준으로 찾음
      */
     @Transactional
     public void reflectRepresentative(Long mbrSn, CareMission mission) {
@@ -189,7 +185,7 @@ public class CareMissionService {
 
     /**
      * 미완료 미션의 정산 포인트
-     * - 진행률만큼 지급 (※신규 정책, FN-MYP-020-05) : 15P 미션 2/3 → 10P, 10P 미션 1/2 → 5P
+     * - 진행률만큼 지급, 15P 미션이 2/3면 10P
      */
     static int settledPoint(int scorPnt, int prgrsNmtm, int achvCrtrNmtm) {
         return scorPnt * Math.min(prgrsNmtm, achvCrtrNmtm) / achvCrtrNmtm;
@@ -214,8 +210,6 @@ public class CareMissionService {
 
     /**
      * 반려동물 1마리의 그날 미션 고르기
-     * - 등급 조합 (어려움, 보통, 쉬움) 중 후보로 만들 수 있는 것을 무작위로 골라 8개, 합계 60P
-     * - 어떤 조합도 못 만들면 후보 전체(최대 8개)를 등급 가중치 비율로 60P 배분
      */
     private List<Picked> pick(Map<CareMission, CareMsn> masters, MissionTargetSummary target, boolean observing,
             Set<CareMission> careListMissions) {
@@ -259,8 +253,8 @@ public class CareMissionService {
     }
 
     /**
-     * 조합을 못 만드는 날 : 후보 전체(최대 8개)에 60P를 등급 가중치 비율로 나눔
-     * - 내림으로 나눈 뒤 남는 포인트는 높은 등급부터(같은 등급은 출제 순서대로) 1P씩 더함
+     * 조합을 못 만드는 날, 후보 전체(최대 8개)에 60P를 등급 가중치 비율로 분배
+     * - 내림으로 나눈 뒤 남는 포인트는 높은 등급부터 1P씩 더함
      */
     private List<Picked> weighted(Map<CareMission, CareMsn> masters, List<CareMsn> all) {
         Collections.shuffle(all);
@@ -295,7 +289,7 @@ public class CareMissionService {
 
     /**
      * 출제 후보 여부
-     * - 케어리스트 미션은 보이는 항목·예정일이 된 항목으로 health 가 가린 후보만, 나머지는 출제 조건만
+     * - 케어리스트 미션은 health가 가린 후보만, 나머지는 출제 조건만 적용
      */
     private static boolean isCandidate(CareMission mission, boolean dog, boolean observing, boolean representative,
             Set<CareMission> careListMissions) {
@@ -307,7 +301,7 @@ public class CareMissionService {
 
     /**
      * 사용 중 미션 마스터
-     * - CareMission 에 없는 행(시드의 옛 미션 등)은 출제하지 않음
+     * - CareMission에 없는 행(시드의 옛 미션 등)은 출제 안 함
      */
     private Map<CareMission, CareMsn> usableMasters() {
         Map<CareMission, CareMsn> masters = new EnumMap<>(CareMission.class);
@@ -322,9 +316,10 @@ public class CareMissionService {
     }
 
     /**
-     * 원장 메모 : {반려동물명} · {미션명}
+     * 원장 메모는 반려동물명과 미션명
      */
     private String memo(Long petSn, CareMsn master) {
         return careMissionMapper.selectPetNm(petSn) + " · " + master.getMsnNm();
     }
 }
+

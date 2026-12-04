@@ -11,7 +11,7 @@ import jakarta.validation.constraints.Size;
 /**
  * [건강기록 대시보드 항목 저장 요청]
  * - PUT /api/members/me/dashboard-widgets
- * - 13개 코드를 보일 순서대로 한 번씩. 모르는·중복·빠진 코드는 서비스가 거절
+ * - 13개 코드를 보일 순서대로 한 번씩, 모르는/중복/빠진 코드는 서비스가 거절
  */
 public record HealthDashboardWidgetSaveRequest(
         @NotEmpty(message = "항목 목록을 입력해 주세요.") List<@NotNull(message = "항목을 입력해 주세요.") @Valid Widget> widgets) {

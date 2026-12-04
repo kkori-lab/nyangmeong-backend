@@ -26,7 +26,7 @@ import com.nyangmeong.global.log.AdminTaskType;
 import com.nyangmeong.global.response.PageQuery;
 
 /**
- * [검사 - 관리자 댓글 조회·삭제]
+ * [검사 - 관리자 댓글 조회/삭제]
  */
 class AdminCommentServiceTest {
 

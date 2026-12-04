@@ -21,8 +21,8 @@ import com.nyangmeong.health.mapper.CareItemMapper;
 import com.nyangmeong.pet.service.CareMissionService;
 
 /**
- * [검사 - 처방약·반복 예방 연동 케어 항목]
- * - 투약 항목은 일상관리, 반복 예방 항목은 정기관리 + 첫 예정일 = 시작일 (FN-HLT-005-03·05)
+ * [검사 - 처방약/반복 예방 연동 케어 항목]
+ * - 투약 항목은 일상관리, 반복 예방 항목은 정기관리, 첫 예정일은 시작일
  */
 class CareItemLinkServiceTest {
 

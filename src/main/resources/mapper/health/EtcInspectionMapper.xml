@@ -101,7 +101,7 @@
     </update>
 
     <update id="deleteByPetSn">
-        /* 반려동물의 기타검사 전체 삭제 (반려동물 삭제, 연결 일정 삭제 여부와 무관) */
+        /* 반려동물의 기타검사 전체 삭제 (반려동물 삭제) */
         UPDATE ETC_INSP E
           JOIN CKUP_RCD C
             ON C.CKUP_RCD_SN = E.CKUP_RCD_SN

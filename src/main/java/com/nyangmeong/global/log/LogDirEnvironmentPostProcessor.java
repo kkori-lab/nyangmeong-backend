@@ -12,10 +12,9 @@ import com.nyangmeong.global.file.FileRootResolver;
 
 /**
  * [로그 폴더 결정]
- * - logback-spring.xml 의 LOG_DIR 은 app.log.dir 을 읽는다. logback 이 뜨기 전에 값을 채워야 해서 EnvironmentPostProcessor 로 둔다
- * - app.log.dir 을 적었으면 그 값, 비었으면 파일 저장 루트와 같은 규칙 : Windows = 드라이브 루트 아래 home/ggorilab/logs, Mac = /Users/Shared/ggorilab/logs
- * - prod 이거나 그 밖의 OS 는 지정하라는 오류 (운영은 application-prod.properties 에 적는다)
- * - META-INF/spring.factories 에 등록한다
+ * - logback-spring.xml의 LOG_DIR은 app.log.dir을 읽음, logback이 뜨기 전에 값을 채워야 해서 EnvironmentPostProcessor로 둠
+ * - app.log.dir이 비면 파일 저장 루트와 같은 규칙, prod이거나 그 밖의 OS는 지정 필수
+ * - META-INF/spring.factories에 등록
  */
 public class LogDirEnvironmentPostProcessor implements EnvironmentPostProcessor {
 

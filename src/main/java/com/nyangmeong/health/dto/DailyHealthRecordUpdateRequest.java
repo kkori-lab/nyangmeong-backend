@@ -10,7 +10,7 @@ import jakarta.validation.constraints.Size;
 
 /**
  * [일상 건강기록 수정 요청]
- * - 보낸 값만 수정 (FN-HLT-002-13 인라인 편집)
+ * - 보낸 값만 수정
  */
 public record DailyHealthRecordUpdateRequest(
         LocalDateTime rcdDt,

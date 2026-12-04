@@ -41,7 +41,7 @@ import com.nyangmeong.global.setting.SystemSettingService;
 import com.nyangmeong.global.validation.ProfanityFilter;
 
 /**
- * [검사 - 관리자 노출 콘텐츠 (SCR-ADM-023)]
+ * [검사 - 관리자 노출 콘텐츠]
  */
 class AdminExposureServiceTest {
 
@@ -96,7 +96,7 @@ class AdminExposureServiceTest {
                 code);
     }
 
-    // ---------- 건강팁 현황 (01·03) ----------
+    /** 건강팁 현황 (01, 03) */
 
     @Test
     void 지정_2번_자리_뒤로_빈_자리를_자동_선정_글로_채운다() {
@@ -158,7 +158,7 @@ class AdminExposureServiceTest {
         assertThat(postService.getHealthTips()).extracting(PostSummary::getPstSn).containsExactly(10L, 20L);
     }
 
-    // ---------- 지정·해제 (02) ----------
+    /** 지정/해제 (02) */
 
     @Test
     void 지정은_같은_자리의_기존_지정을_풀고_감사_로그를_남긴다() {
@@ -215,7 +215,7 @@ class AdminExposureServiceTest {
                 any(), any());
     }
 
-    // ---------- 오늘의 한마디 (04·05) ----------
+    /** 오늘의 한마디 (04, 05) */
 
     @Test
     void 목록의_오늘_문구는_같은_문구의_후보_번호를_붙인다() {
@@ -327,7 +327,7 @@ class AdminExposureServiceTest {
         assertThat(service.selectTodayPhrase(LocalDate.of(2026, 11, 4))).isFalse();
     }
 
-    // ---------- AI 코멘트 (06) ----------
+    /** AI 코멘트 (06) */
 
     @Test
     void 없는_코멘트_사용_여부_변경은_404() {

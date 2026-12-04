@@ -18,9 +18,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 
 /**
- * [메인 건강 지표 컨트롤러]
- * - SCR-HLT-002 메인 건강 지표 조회 (FN-MAN-005·006, docs/api/health.md)
- */
+ * [메인 건강 지표 컨트롤러] */
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/pets/{petSn}/health-indicators")

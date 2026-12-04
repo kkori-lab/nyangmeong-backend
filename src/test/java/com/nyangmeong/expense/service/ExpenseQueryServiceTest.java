@@ -32,7 +32,7 @@ import com.nyangmeong.pet.dto.PetSummary;
 import com.nyangmeong.pet.service.PetService;
 
 /**
- * [검사 - 가계부 월 통계·목록·합계·월 피커·필터 반려동물]
+ * [검사 - 가계부 월 통계/목록/합계/월 피커/필터 반려동물]
  */
 class ExpenseQueryServiceTest {
 

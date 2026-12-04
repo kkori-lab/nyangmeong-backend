@@ -44,7 +44,7 @@ import com.nyangmeong.global.security.jwt.JwtTokenProvider;
 import com.nyangmeong.global.security.jwt.TokenCookies;
 
 /**
- * [검사 - 영수증 원본 저장·결과 보고 내부 API] (FN-AIM-008-09·010-01·013-04·08)
+ * [검사 - 영수증 원본 저장/결과 보고 내부 API] (FN-AIM-008-09, 010-01, 013-04, 013-08)
  */
 @WebMvcTest(controllers = ReceiptInternalController.class)
 @Import({SecurityConfig.class, JwtTokenProvider.class, JwtProperties.class, TokenCookies.class,

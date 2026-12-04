@@ -24,7 +24,6 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [관리자 댓글 컨트롤러]
- * - SCR-ADM-020 (FN-ADM-020-06)
  */
 @RestController
 @RequiredArgsConstructor

@@ -20,7 +20,6 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [자주 묻는 질문 컨트롤러]
- * - SCR-CSC-002 목록
  */
 @RestController
 @RequiredArgsConstructor

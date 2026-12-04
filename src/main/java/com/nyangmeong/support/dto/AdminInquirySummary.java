@@ -6,8 +6,8 @@ import lombok.Data;
 
 /**
  * [관리자 1:1 문의 목록 항목]
- * - GET /api/admin/inquiries (FN-ADM-042-01)
- * - inqryCtgr 는 조회 뒤 서비스가 유형으로 채움
+ * - GET /api/admin/inquiries
+ * - inqryCtgr는 조회 뒤 서비스가 유형으로 채움
  */
 @Data
 public class AdminInquirySummary {

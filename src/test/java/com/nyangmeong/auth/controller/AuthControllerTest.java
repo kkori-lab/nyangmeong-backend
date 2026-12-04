@@ -37,7 +37,7 @@ import com.nyangmeong.global.security.jwt.TokenCookies;
 import com.nyangmeong.global.security.session.LoginSessionManager;
 
 /**
- * [검사 - GET /api/auth/me, POST /api/auth/refresh·logout]
+ * [검사 - GET /api/auth/me, POST /api/auth/refresh/logout]
  */
 @WebMvcTest(controllers = AuthController.class)
 @Import({AuthService.class, FieldCryptoService.class, CryptoProperties.class, SecurityConfig.class,

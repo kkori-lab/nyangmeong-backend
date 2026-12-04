@@ -23,8 +23,8 @@ import com.nyangmeong.member.dto.MemberSnsLinkRequest;
 
 /**
  * [검사 - SNS 계정 연동 서비스]
- * - 제공자 프로필의 계정 ID로 연동을 부르고, 모르는 제공자나 제공자 실패는 연동을 부르지 않는다
- * - 제공자 호출은 가짜 클라이언트(fake-이름 코드)로 대신한다
+ * - 제공자 프로필의 계정 ID로 연동을 부르고, 모르는 제공자나 제공자 실패는 연동을 안 부름
+ * - 제공자 호출은 가짜 클라이언트(fake-이름 코드)로 대신
  */
 class MemberSnsLinkServiceTest {
 

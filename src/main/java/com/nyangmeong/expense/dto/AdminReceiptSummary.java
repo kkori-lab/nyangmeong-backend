@@ -4,9 +4,9 @@ import lombok.Data;
 
 /**
  * [관리자 영수증 OCR 건수 묶음]
- * - 현재 상태 기준. 기간·출처만 걸고 상태 필터와 무관
- * - scsCnt : 인식성공·부분인식·저장완료, failCnt : 인식실패, prcsCnt : 분석중, errCnt : 일시오류
- * - 취소는 totCnt 에만 들어간다
+ * - 현재 상태로 셈, 기간/출처만 걸고 상태 필터는 안 걸림
+ * - scsCnt 인식성공/부분인식/저장완료, failCnt 인식실패, prcsCnt 분석중, errCnt 일시오류
+ * - 취소는 totCnt에만 포함
  */
 @Data
 public class AdminReceiptSummary {

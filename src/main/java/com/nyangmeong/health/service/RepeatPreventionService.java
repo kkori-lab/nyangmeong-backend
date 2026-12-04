@@ -28,8 +28,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [반복 예방 관리 서비스]
- * - 반복 예방 목록·등록·해지 (SCR-HLT-005, FN-HLT-005-05)
- * - 등록 시 정기관리 케어 항목 자동 추가, 해지 시 삭제 : 완료 기록 유지
+ * - 등록 시 정기관리 케어 항목 자동 추가, 해지 시 삭제 (완료 기록 유지)
  */
 @Service
 @RequiredArgsConstructor
@@ -119,7 +118,7 @@ public class RepeatPreventionService {
     }
 
     /**
-     * fields는 400 data에 담을 칸 이름
+     * fields는 오류 응답에 담을 필드 이름
      */
     private CustomException invalid(String... fields) {
         return new CustomException(ErrorCode.INVALID_INPUT_VALUE, fields);

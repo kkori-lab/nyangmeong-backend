@@ -6,7 +6,7 @@ import lombok.Data;
 
 /**
  * [관리자 캐릭터 생성 작업 목록 항목]
- * - 결과 이미지·원본 사진은 주지 않는다 (결정 26)
+ * - 결과 이미지/원본 사진은 안 내림
  */
 @Data
 public class AdminCharacterJobRow {

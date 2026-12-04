@@ -19,7 +19,7 @@ import com.nyangmeong.community.dto.NewsSummary;
 public interface NewsMapper {
 
     /**
-     * 뉴스 목록 조회 (카테고리·제목/내용 검색, 최신순)
+     * 뉴스 목록 조회 (카테고리, 제목/내용 검색, 최신순)
      */
     List<NewsSummary> selectList(@Param("newsClsfCd") String newsClsfCd, @Param("keyword") String keyword);
 
@@ -39,38 +39,38 @@ public interface NewsMapper {
     List<NewsKeyword> selectKeywords();
 
     /**
-     * 뉴스 제외 키워드 조회 : 행마다 쉼표로 구분한 키워드
+     * 뉴스 제외 키워드 조회 (행마다 쉼표로 구분한 키워드)
      */
     List<String> selectExcludeKeywords();
 
     /**
-     * 중복 판정용 최근 기사 조회 (숨긴 기사 포함, 제목·요약만)
+     * 중복 판정용 최근 기사 조회 (숨긴 기사 포함, 제목/요약만)
      */
     List<News> selectRecentNews(@Param("since") LocalDateTime since);
 
     /**
-     * 제목·요약·언론사명에 HTML 엔티티가 든 수집 기사 조회 (숨긴 기사 포함)
+     * 제목/요약/언론사명에 HTML 엔티티가 든 수집 기사 조회 (숨긴 기사 포함)
      */
     List<News> selectEscapedNews();
 
     /**
-     * 엔티티를 푼 제목·요약·언론사명으로 수정
+     * 엔티티를 푼 제목/요약/언론사명으로 수정
      */
     int updateUnescaped(News news);
 
     /**
-     * 수집한 뉴스 등록 : 건너뛴 기사는 0
+     * 수집한 뉴스 등록 (건너뛴 기사는 0)
      */
     int insert(News news);
 
     /**
-     * 관리자 뉴스 목록 조회 (출처·카테고리 필터, 숨긴 기사 포함, 등록 최신순)
+     * 관리자 뉴스 목록 조회 (출처/카테고리 필터, 숨긴 기사 포함, 등록 최신순)
      */
     List<AdminNewsSummary> selectAdminList(@Param("newsSrcCd") String newsSrcCd,
             @Param("newsClsfCd") String newsClsfCd);
 
     /**
-     * 뉴스 한 건 조회 (사용 여부 무관)
+     * 뉴스 한 건 조회 (사용 안 함 포함)
      */
     News selectById(@Param("newsSn") Long newsSn);
 
@@ -80,7 +80,7 @@ public interface NewsMapper {
     int insertAdmin(News news);
 
     /**
-     * 관리자 뉴스 수정 : null 이 아닌 칸만
+     * 관리자 뉴스 수정 (null 이 아닌 칸만)
      */
     int updateAdmin(News news);
 
@@ -100,7 +100,7 @@ public interface NewsMapper {
     boolean existsKeyword(@Param("mpngCd") String mpngCd, @Param("kwrdCn") String kwrdCn);
 
     /**
-     * 새 키워드의 정렬 순서 : 그 카테고리 기존 행과 같은 값, 없으면 뉴스 분류 최대 + 10
+     * 새 키워드의 정렬 순서 (그 카테고리 기존 행과 같은 값, 없으면 뉴스 분류 최대 + 10)
      */
     Integer selectKeywordSortSeq(@Param("mpngCd") String mpngCd);
 

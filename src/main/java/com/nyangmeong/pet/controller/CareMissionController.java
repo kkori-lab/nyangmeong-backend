@@ -23,7 +23,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [케어미션 컨트롤러]
- * - 반려동물별 그날의 케어미션, 주양육자만 (FN-MYP-020-03·04), msnCrtrYmd 없으면 오늘
+ * - 주양육자만 조회, msnCrtrYmd 없으면 오늘
  */
 @RestController
 @RequiredArgsConstructor

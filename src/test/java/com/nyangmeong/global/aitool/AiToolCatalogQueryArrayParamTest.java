@@ -34,8 +34,8 @@ import com.nyangmeong.global.security.jwt.TokenCookies;
 
 /**
  * [검사 - /internal/ai/tools 쿼리 배열 칸]
- * - @RequestParam List<Long>·List<Integer> -> 쿼리 array + itemType, 필수면 minItems 1
- * - 그 밖의 목록 쿼리 칸(List<String>)이 있는 도구는 뺀다
+ * - @RequestParam List<Long>/List<Integer>는 쿼리 array + itemType, 필수면 minItems 1
+ * - 그 밖의 목록 쿼리 칸(List<String>)이 있는 도구는 뺌
  */
 @WebMvcTest(controllers = AiToolCatalogController.class)
 @Import({SecurityConfig.class, JwtTokenProvider.class, JwtProperties.class, TokenCookies.class,

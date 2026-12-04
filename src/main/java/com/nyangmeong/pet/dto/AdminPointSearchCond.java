@@ -8,7 +8,7 @@ import lombok.Data;
 
 /**
  * [관리자 포인트 원장 검색 조건]
- * - SCR-ADM-072, 조건은 모두 선택. 기간은 양 끝 날짜 포함
+ * - 조건은 모두 선택, 기간은 양 끝 날짜 포함
  */
 @Data
 public class AdminPointSearchCond {

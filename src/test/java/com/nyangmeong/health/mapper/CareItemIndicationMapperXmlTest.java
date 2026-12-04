@@ -11,8 +11,8 @@ import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
 
 /**
- * [검사 - 케어리스트 표시 여부·완료 시각 SQL] (※신규 정책)
- * - DB에 붙지 않고 SQL 문장만 확인 (docs/convention/test.md)
+ * [검사 - 케어리스트 표시 여부/완료 시각 SQL]
+ * - DB 없이 SQL 문장만 확인
  */
 class CareItemIndicationMapperXmlTest {
 

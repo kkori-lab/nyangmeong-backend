@@ -44,7 +44,7 @@ import com.nyangmeong.member.mapper.EmailCertificationMapper;
 
 /**
  * [검사 - 이메일 인증 서비스]
- * - 발송 제한(간격·횟수)·재전송 무효화·확인 실패 누적·가입 때 인증 검사
+ * - 발송 제한(간격/횟수), 재전송 무효화, 확인 실패 누적, 가입 때 인증 검사
  */
 class EmailCertificationServiceTest {
 
@@ -63,7 +63,7 @@ class EmailCertificationServiceTest {
             eventPublisher, properties, passwordEncoder, loginSessionManager, mailDomainChecker);
 
     {
-        /** 아래 기존 검사는 5번 틀리면 무효화하는 설정을 전제로 한다. 기본값(1) 검사는 따로 둔다 */
+        /** 아래 기존 검사는 5번 틀리면 무효화하는 설정이 전제, 기본값(1) 검사는 따로 둠 */
         properties.setFailLimit(5);
         when(mailDomainChecker.isReceivable(anyString())).thenReturn(true);
     }
@@ -595,7 +595,7 @@ class EmailCertificationServiceTest {
         return cert;
     }
 
-    /** 재설정 대상 회원 12번과 토큰이 발급된 인증 3번을 준비한다 */
+    /** 재설정 대상 회원 12번과 토큰이 발급된 인증 3번 준비 */
     private void readyReset() {
         when(mapper.selectBySn(3L)).thenReturn(issuedResetCert());
         when(memberService.resolvePasswordResetAccount(emailHmac))

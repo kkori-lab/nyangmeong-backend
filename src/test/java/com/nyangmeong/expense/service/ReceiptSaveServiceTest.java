@@ -44,7 +44,7 @@ import com.nyangmeong.health.service.CheckupService;
 import com.nyangmeong.health.service.PrescriptionService;
 
 /**
- * [검사 - 영수증 확인 후 저장·저장 전 확인]
+ * [검사 - 영수증 확인 후 저장/저장 전 확인]
  */
 class ReceiptSaveServiceTest {
 

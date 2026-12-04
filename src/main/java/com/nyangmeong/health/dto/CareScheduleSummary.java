@@ -6,7 +6,7 @@ import lombok.Data;
 
 /**
  * [일정 목록 행]
- * - 월간 캘린더·날짜 상세·다가오는 일정 (FN-HLT-003-29·31·40)
+ * - 월간 캘린더, 날짜 상세, 다가오는 일정
  */
 @Data
 public class CareScheduleSummary {
@@ -37,6 +37,6 @@ public class CareScheduleSummary {
     private String cldrBadgeColrCd;
     /** 연결 검진기록 수 */
     private Integer ckupRcdCnt;
-    /** 연결 검진기록일련번호 (1건일 때만, 0건·2건 이상이면 null) */
+    /** 연결 검진기록일련번호 (1건일 때만, 아니면 null) */
     private Long ckupRcdSn;
 }

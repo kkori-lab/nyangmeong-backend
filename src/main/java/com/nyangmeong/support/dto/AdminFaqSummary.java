@@ -6,7 +6,7 @@ import lombok.Data;
 
 /**
  * [관리자 FAQ 목록 항목]
- * - GET /api/admin/faqs (FN-ADM-041-01)
+ * - GET /api/admin/faqs
  */
 @Data
 public class AdminFaqSummary {

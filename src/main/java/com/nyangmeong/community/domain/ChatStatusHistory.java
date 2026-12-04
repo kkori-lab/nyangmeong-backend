@@ -5,8 +5,8 @@ import java.time.LocalDateTime;
 import lombok.Data;
 
 /**
- * [채팅방·참여자 상태 이력 VO]
- * - OTO_CHAT_ROOM_STTS_HSTRY, CHAT_PRTPNT_STTS_HSTRY 가 같은 모양, refSn 은 대상 일련번호(채팅방 또는 참여자)
+ * [채팅방/참여자 상태 이력 VO]
+ * - OTO_CHAT_ROOM_STTS_HSTRY, CHAT_PRTPNT_STTS_HSTRY 가 같은 모양, refSn 은 채팅방 또는 참여자 일련번호
  */
 @Data
 public class ChatStatusHistory {

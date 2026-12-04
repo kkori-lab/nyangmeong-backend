@@ -6,9 +6,7 @@ import java.time.LocalDateTime;
 import lombok.Data;
 
 /**
- * [일상 건강기록 목록 응답]
- * - 그래프·오늘의 기록·날짜별 표·최신 체중 (FN-HLT-002-09·10·12·13)
- */
+ * [일상 건강기록 목록 응답] */
 @Data
 public class DailyHealthRecordSummary {
 

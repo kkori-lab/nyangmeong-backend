@@ -12,7 +12,7 @@ import org.w3c.dom.NodeList;
 
 /**
  * [검사 - 반려동물 삭제 시 공동양육 자동 해제 매퍼 XML]
- * - DB에 붙지 않고 SQL 문장만 확인 (docs/convention/test.md)
+ * - DB 없이 SQL 문장만 확인
  * - 연동 중인 공동양육 관계만 고르는 조회, 연동 중인 행만 해제하는 갱신 (FN-MYP-002-08)
  */
 class PetMapperXmlTest {

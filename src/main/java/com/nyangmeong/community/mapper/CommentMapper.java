@@ -17,7 +17,7 @@ import com.nyangmeong.community.dto.CommentSummary;
 public interface CommentMapper {
 
     /**
-     * 댓글·대댓글 목록 조회 (삭제된 댓글 포함)
+     * 댓글/대댓글 목록 조회 (삭제된 댓글 포함)
      */
     List<CommentSummary> selectList(@Param("pstSn") Long pstSn, @Param("mbrSn") Long mbrSn);
 

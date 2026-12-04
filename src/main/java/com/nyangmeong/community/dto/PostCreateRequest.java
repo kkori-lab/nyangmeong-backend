@@ -9,7 +9,7 @@ import jakarta.validation.constraints.Size;
 
 /**
  * [펫이야기 게시글 작성 요청]
- * - multipart/form-data, 이미지 최대 10장 (FN-CMU-001-14)
+ * - multipart/form-data, 이미지 최대 10장
  */
 public record PostCreateRequest(
         @NotBlank String bbsCd,

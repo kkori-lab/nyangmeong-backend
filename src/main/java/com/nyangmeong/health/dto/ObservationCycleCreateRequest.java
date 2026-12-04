@@ -13,7 +13,7 @@ import jakarta.validation.constraints.Size;
 
 /**
  * [관찰 회차 추가 요청]
- * - multipart/form-data : 종료된 항목은 추가 불가 (FN-HLT-002-20~25·32)
+ * - multipart/form-data, 종료된 항목은 추가 불가
  */
 public record ObservationCycleCreateRequest(
         @NotNull Long obsrvArtclSn,

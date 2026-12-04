@@ -26,8 +26,8 @@ import com.nyangmeong.global.error.ErrorCode;
 import com.nyangmeong.global.security.crypto.FieldCryptoService;
 
 /**
- * [검사 - AI 대화 요약 저장·상세 조회]
- * - 방마다 한 행, 경계선이 커질 때만 바뀌는 것은 SQL이 하고 여기서는 호출과 검사만 본다
+ * [검사 - AI 대화 요약 저장/상세 조회]
+ * - 방마다 한 행, 경계선이 커질 때만 바뀌는 것은 SQL이 하고 여기서는 호출과 검사만 봄
  */
 class AiConversationSmryServiceTest {
 

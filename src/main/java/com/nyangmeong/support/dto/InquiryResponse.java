@@ -7,7 +7,7 @@ import com.nyangmeong.support.domain.Inquiry;
 
 /**
  * [1:1 문의 응답]
- * - 상세·작성·수정 공통, 답변 전에는 ansCn·ansDt 없음
+ * - 상세/작성/수정 공통, 답변 전에는 ansCn/ansDt 없음
  */
 public record InquiryResponse(
         Long otoInqrySn,

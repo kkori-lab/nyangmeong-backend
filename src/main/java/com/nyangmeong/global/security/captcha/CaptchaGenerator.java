@@ -21,8 +21,8 @@ import com.nyangmeong.global.error.ErrorCode;
 
 /**
  * [보안코드(캡챠) 생성기]
- * - 영문 대문자·숫자가 각각 1개 이상인 6글자, PNG data URI 로 그린다
- * - 헷갈리는 글자(O/0, I/1)도 명세가 허용하는 A~Z, 0~9 를 그대로 쓴다
+ * - 영문 대문자/숫자가 각각 1개 이상인 6글자, PNG data URI로 그림
+ * - 헷갈리는 글자(O/0, I/1)도 명세가 허용하는 A~Z, 0~9를 그대로 씀
  */
 @Component
 public class CaptchaGenerator {
@@ -48,7 +48,7 @@ public class CaptchaGenerator {
         return new Captcha(code, "data:image/png;base64," + Base64.getEncoder().encodeToString(draw(code)));
     }
 
-    /** 영문·숫자를 각각 1개 이상 넣고 섞는다 */
+    /** 영문/숫자를 각각 1개 이상 넣고 섞는다 */
     String newCode() {
         char[] chars = new char[CODE_LENGTH];
         chars[0] = LETTERS.charAt(random.nextInt(LETTERS.length()));

@@ -40,9 +40,8 @@ import com.nyangmeong.pet.service.PetService;
 import com.nyangmeong.pet.service.PointService;
 
 /**
- * [검사 - 수정 AI 도구의 서비스 검사 400 칸 이름]
- * - draft_checkup_update·draft_prescription_update·draft_etc_inspection_update·draft_inspection_value_update·
- *   draft_daily_health_record_update : 서비스가 거절한 칸을 data의 field로 알림
+ * [수정 AI 도구의 서비스 검사 거절 칸 이름]
+ * - 서비스가 거절한 칸을 data의 field로 알림
  */
 class HealthUpdateFieldErrorTest {
 
@@ -60,7 +59,7 @@ class HealthUpdateFieldErrorTest {
         assertThat(e.getFields()).containsExactly(fields);
     }
 
-    // 검진기록
+    /** 검진기록 */
 
     private CheckupService checkupWithRecord(CheckupMapper checkupMapper, CareScheduleMapper careScheduleMapper) {
         CheckupResponse current = new CheckupResponse();
@@ -89,7 +88,7 @@ class HealthUpdateFieldErrorTest {
                 "ckupTypeCd");
     }
 
-    // 처방약
+    /** 처방약 */
 
     private PrescriptionService prescriptionService() {
         Prescription prescription = new Prescription();
@@ -126,7 +125,7 @@ class HealthUpdateFieldErrorTest {
                 "mdcnEndYmd");
     }
 
-    // 기타검사
+    /** 기타검사 */
 
     private EtcInspectionService etcInspectionService() {
         EtcInspection inspection = new EtcInspection();
@@ -145,7 +144,7 @@ class HealthUpdateFieldErrorTest {
                 "inspRsltCn");
     }
 
-    // 검사 수치
+    /** 검사 수치 */
 
     private InspectionValueService inspectionValueService() {
         InspectionValue value = new InspectionValue();
@@ -172,7 +171,7 @@ class HealthUpdateFieldErrorTest {
                 new RefRange(BigDecimal.TEN, BigDecimal.ONE), null)), "refRange");
     }
 
-    // 일상 건강기록
+    /** 일상 건강기록 */
 
     private DailyHealthRecordService dailyHealthRecordService(DailyRecordIndicator indicator) {
         DailyHealthRecord record = new DailyHealthRecord();

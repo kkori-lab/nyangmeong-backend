@@ -6,9 +6,8 @@ import jakarta.validation.constraints.Size;
 
 /**
  * [관리자 FAQ 수정 요청]
- * - PATCH /api/admin/faqs/{faqSn} (FN-ADM-041-02·03)
- * - 모두 선택, 보내지 않은 값(null)은 그대로
- * - useYn=false 면 비노출 (삭제 API 없음)
+ * - PATCH /api/admin/faqs/{faqSn}, 모두 선택, 보내지 않은 값(null)은 그대로
+ * - useYn=false면 비노출 (삭제 API 없음)
  */
 public record AdminFaqUpdateRequest(
         @Pattern(regexp = ".*\\S.*", flags = Pattern.Flag.DOTALL, message = "카테고리를 선택해 주세요.") String faqClsfCd,

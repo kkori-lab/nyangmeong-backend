@@ -19,9 +19,8 @@ import tools.jackson.databind.ObjectMapper;
 
 /**
  * [영수증 OCR 분석 결과]
- * - 분석은 Python AI 서버, 추출 0건 -> 인식 실패, 일부 -> 부분 인식, 실패해도 원본 유지 (FN-AIM-010-05·06)
- * - 결과 다시 열기 : 저장된 OCR 응답 그대로 (FN-AIM-013-06)
- * - Python AI 서버 분석 결과 보고 -> 상태 판정·반영 (FN-AIM-010-01·013-04)
+ * - 분석은 Python AI 서버, 추출 0건은 인식 실패, 일부는 부분 인식, 실패해도 원본 유지
+ * - 결과 다시 열기는 저장된 OCR 응답 그대로
  */
 @Component
 @RequiredArgsConstructor
@@ -35,7 +34,7 @@ public class ReceiptAnalyzer {
             ReceiptStatus.SAVED);
 
     /**
-     * 분석 결과 다시 열기 : 저장된 OCR 응답 그대로
+     * 분석 결과 다시 열기, 저장된 OCR 응답 그대로
      */
     public ReceiptResultResponse getResult(Long mbrSn, Long recptSn, Long petSn) {
         Receipt receipt = receiptService.get(mbrSn, recptSn, petSn);
@@ -48,8 +47,8 @@ public class ReceiptAnalyzer {
     }
 
     /**
-     * Python AI 서버의 분석 결과·상태 반영
-     * - RECOGNIZED -> OCR 응답으로 인식성공·부분인식·인식실패 판정, ocr 없으면 400
+     * Python AI 서버의 분석 결과/상태 반영
+     * - RECOGNIZED는 OCR 응답으로 인식성공/부분인식/인식실패 판정, ocr 없으면 거절
      */
     public ReceiptReportResponse report(Long mbrSn, Long recptSn, ReceiptOcrResult result, ReceiptOcrResponse ocr) {
         if (result == ReceiptOcrResult.RECOGNIZED && ocr == null) {

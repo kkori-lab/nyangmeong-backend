@@ -20,7 +20,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [신고 컨트롤러]
- * - 게시글·댓글·채팅 상대 신고, 펫이야기·실종센터·펫돌봄·채팅 공통
+ * - 게시글, 댓글, 채팅 상대 신고 (모든 게시판 공통)
  */
 @RestController
 @RequiredArgsConstructor

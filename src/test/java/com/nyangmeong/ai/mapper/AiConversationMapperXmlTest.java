@@ -12,8 +12,8 @@ import org.w3c.dom.NodeList;
 
 /**
  * [검사 - AI 대화 매퍼 XML 조건]
- * - DB에 붙지 않고 SQL 문장만 확인 (docs/convention/test.md)
- * - 본인 대화만 다루는 조건과 정렬, 잠금 조회 (FN-AIM-011-09·13)
+ * - DB 없이 SQL 문장만 확인
+ * - 본인 대화만 다루는 조건과 정렬, 잠금 조회 (FN-AIM-011-09, 011-13)
  */
 class AiConversationMapperXmlTest {
 

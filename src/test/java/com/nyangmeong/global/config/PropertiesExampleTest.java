@@ -12,9 +12,9 @@ import java.util.Properties;
 import org.junit.jupiter.api.Test;
 
 /**
- * [검사 - 설정 예시 파일·운영 설정]
+ * [검사 - 설정 예시 파일/운영 설정]
  * - Spring Boot 는 .properties 를 ISO-8859-1 로 읽어 한글 값이 깨진다(예: 뉴스 검색어가 깨져 수집이 오류 없이 0건)
- * - 예시를 복사해 쓰므로 주석·빈 줄이 아닌 줄에 ASCII 밖 문자를 두지 않는다
+ * - 예시를 복사해 쓰므로 주석/빈 줄이 아닌 줄에 ASCII 밖 문자 금지
  */
 class PropertiesExampleTest {
 

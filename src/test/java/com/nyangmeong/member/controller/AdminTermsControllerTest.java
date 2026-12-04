@@ -34,7 +34,7 @@ import com.nyangmeong.member.service.AdminTermsService;
 
 /**
  * [검사 - 관리자 약관 버전 이력 API]
- * - 실제 AdminTermsService로 종류 키 누락·공백이 400 INVALID_INPUT_VALUE인지 본다
+ * - 실제 AdminTermsService로 종류 키 누락/공백이 INVALID_INPUT_VALUE인지 확인
  */
 @WebMvcTest(controllers = AdminTermsController.class)
 @Import({AdminTermsService.class, SecurityConfig.class, JwtTokenProvider.class, JwtProperties.class,

@@ -46,8 +46,8 @@ import com.nyangmeong.health.service.RepeatPreventionService;
 
 /**
  * [검사 - 건강 도메인 AI 도구 목록]
- * - 실제 건강 컨트롤러의 @AiTool이 빠짐없이 실리는지 (READ 16 + CARD 30)
- * - 반려동물 1마리 일정 목록은 도구가 아님 : 회원 단위 list_my_care_schedules 가 대신 (MyCareScheduleAiToolCatalogTest)
+ * - 건강 컨트롤러의 @AiTool이 빠짐없이 실리는지 (READ 16 + CARD 30)
+ * - 반려동물 1마리 일정 목록은 도구가 아님, 회원 단위 list_my_care_schedules가 대신
  */
 @WebMvcTest(controllers = {AiToolCatalogController.class, CareScheduleController.class, CareItemController.class,
         DailyHealthRecordController.class, CheckupController.class, CheckupAttachmentController.class,

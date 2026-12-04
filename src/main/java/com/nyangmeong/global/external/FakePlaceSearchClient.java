@@ -10,8 +10,8 @@ import org.springframework.stereotype.Component;
 
 /**
  * [가짜 장소 검색]
- * - 카카오 로컬 API 연결 전 개발용 : 전주 고정 업체를 검색어·범위로 거름
- * - 검색어는 공백으로 나눈 단어가 이름·카테고리·주소에 모두 들어 있어야 일치
+ * - 카카오 로컬 API 연결 전 개발용 : 전주 고정 업체를 검색어/범위로 거름
+ * - 검색어는 공백으로 나눈 단어가 이름/카테고리/주소에 모두 들어 있어야 일치
  */
 @Component
 @ConditionalOnExpression("!'${app.kakao-local.client:fake}'.equals('kakao')")

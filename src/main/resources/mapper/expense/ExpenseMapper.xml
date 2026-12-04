@@ -50,7 +50,7 @@
         <result column="RECPT_SN"       property="recptSn" />
     </resultMap>
 
-    <!-- 삭제된 반려동물도 이름을 보여 주므로 PET 조인에 DEL_YN 조건을 두지 않음 (FN-MYP-030-02·03·05·06·12) -->
+    <!-- 삭제된 반려동물도 이름을 보여 주므로 PET 조인에 DEL_YN 조건 안 둠 (FN-MYP-030-02, 03, 05, 06, 12) -->
     <sql id="expenseSummaryColumns">
         E.EXPND_SN
              , E.EXPND_YMD

@@ -28,9 +28,8 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [영수증 확인 후 저장 컨트롤러]
- * - 영수증 인식 결과 확인 모달의 저장 전 확인·일괄 저장 (SCR-AIM-008, 화면은 SCR-HLT-002)
- * - 같은 멱등 요청 ID 의 재전송은 201 이 아니라 200 으로 같은 결과를 돌려준다
- * - 영수증 인식 실패 뒤 [직접 입력] 검진기록 등록 (SCR-HLT-002 FN-HLT-002-31)
+ * - 같은 멱등 요청 ID의 재전송은 200으로 같은 결과
+ * - 인식 실패 뒤 [직접 입력] 검진기록 등록 포함
  */
 @RestController
 @RequiredArgsConstructor

@@ -17,7 +17,7 @@ public interface LoginAttemptMapper {
     LoginAttempt selectByIdHmac(String lgnIdHmac);
 
     /**
-     * 인증 실패 누적 : 행이 없으면 만들고, 제한 횟수에 닿으면 보안코드 요구로 바꾸며, 쓴 보안코드는 비운다
+     * 인증 실패 누적, 행이 없으면 만들고 제한 횟수에 닿으면 보안코드 요구로 바꾸며 쓴 보안코드는 비움
      */
     int upsertFailure(@Param("lgnIdHmac") String lgnIdHmac, @Param("failLimit") int failLimit);
 
@@ -27,7 +27,7 @@ public interface LoginAttemptMapper {
     int updateCaptchaHash(@Param("lgnIdHmac") String lgnIdHmac, @Param("scrtyCdHash") String scrtyCdHash);
 
     /**
-     * 보안코드 해시 비움 (한 번 쓴 코드는 다시 쓸 수 없다)
+     * 보안코드 해시 비움 (한 번 쓴 코드는 재사용 불가)
      */
     int clearCaptchaHash(String lgnIdHmac);
 

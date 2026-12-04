@@ -13,8 +13,7 @@ import org.w3c.dom.NodeList;
 
 /**
  * [검사 - 검진기록 매퍼 XML 조건]
- * - DB에 붙지 않고 SQL 문장만 확인 (docs/convention/test.md)
- * - 연도·종류 필터·삭제 상태 제외·삭제된 일정 표시·병원 일정만 (FN-HLT-002-05·06·14)
+ * - DB에 붙지 않고 SQL 문장만 확인 * - 연도/종류 필터, 삭제 상태 제외, 삭제된 일정 표시, 병원 일정만 확인
  */
 class CheckupMapperXmlTest {
 
@@ -152,3 +151,4 @@ class CheckupMapperXmlTest {
                 .contains("AND DEL_YN = 'N'");
     }
 }
+

@@ -45,9 +45,9 @@ import com.nyangmeong.health.service.PrescriptionService;
 import com.nyangmeong.health.service.RepeatPreventionService;
 
 /**
- * [검사 - 건강 도메인 AI 수정·삭제 도구]
- * - 수정 6개는 PATCH 본문 칸·코드와 함께, 삭제 9개는 DELETE에 경로 칸만 실리는지
- * - 도구 목록이 싣지 못하는 칸(@AiExclude)은 그 칸만 빠지고 도구는 실린다
+ * [검사 - 건강 도메인 AI 수정/삭제 도구]
+ * - 수정 6개는 PATCH 본문 칸/코드와 함께, 삭제 9개는 DELETE에 경로 칸만 실리는지
+ * - 도구 목록이 싣지 못하는 칸(@AiExclude)은 그 칸만 빠지고 도구는 실림
  */
 @WebMvcTest(controllers = {AiToolCatalogController.class, CareScheduleController.class, CareItemController.class,
         DailyHealthRecordController.class, CheckupController.class, CheckupAttachmentController.class,

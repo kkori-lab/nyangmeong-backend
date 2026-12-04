@@ -36,7 +36,7 @@ import com.nyangmeong.place.service.PlaceService;
 
 /**
  * [검사 - 플레이스 AI 즐겨찾기 저장 카드 도구]
- * - draft_place_bookmark : POST 본문 plcSn 하나, 규칙 없음
+ * - draft_place_bookmark: POST 본문 plcSn 하나, 규칙 없음
  */
 @WebMvcTest(controllers = {AiToolCatalogController.class, PlaceController.class, PlaceBookmarkController.class})
 @Import({SecurityConfig.class, JwtTokenProvider.class, JwtProperties.class, TokenCookies.class,

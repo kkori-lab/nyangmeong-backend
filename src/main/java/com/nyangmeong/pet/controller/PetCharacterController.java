@@ -24,8 +24,8 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [반려동물 캐릭터 컨트롤러]
- * - /pets/{petSn} 아래 캐릭터 이미지 (SCR-MYP-010, MYP-001·002 얼굴 원형)
- * - 이미지는 파일 자체 응답 (docs/convention/api.md 보호 파일 다운로드)
+ * - /pets/{petSn} 아래 캐릭터 이미지
+ * - 이미지는 파일 자체 응답
  */
 @RestController
 @RequiredArgsConstructor

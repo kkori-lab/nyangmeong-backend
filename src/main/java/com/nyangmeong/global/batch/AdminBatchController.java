@@ -20,7 +20,6 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [관리자 배치 현황 컨트롤러]
- * - SCR-ADM-111 (FN-ADM-111-01·02·03)
  */
 @RestController
 @RequiredArgsConstructor

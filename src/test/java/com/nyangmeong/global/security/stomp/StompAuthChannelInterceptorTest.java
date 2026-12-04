@@ -23,8 +23,8 @@ import com.nyangmeong.global.security.domain.LoginMember;
 import static org.mockito.Mockito.when;
 
 /**
- * [검사 - 채팅 WebSocket 연결·프레임 검사]
- * - 인증된 사용자만 연결하고, 구독은 내 개인 큐만, 보내기는 보는 방 알림만
+ * [검사 - 채팅 WebSocket 연결/프레임 검사]
+ * - 인증된 사용자만 연결하고, 구독은 내 개인 큐만, 보내기는 보는 방 알림만 허용
  */
 class StompAuthChannelInterceptorTest {
 
@@ -107,3 +107,4 @@ class StompAuthChannelInterceptorTest {
         assertThat(handler.determineUser(request, mock(WebSocketHandler.class), Map.of())).isNull();
     }
 }
+

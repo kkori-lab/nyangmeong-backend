@@ -38,7 +38,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [관리자 펫뉴스 컨트롤러]
- * - SCR-ADM-050 (FN-ADM-050-01·02·03·05), 뉴스 수집 실행(07)은 POST /api/admin/batches/SYSC0028/run
+ * - 뉴스 수집 실행은 POST /api/admin/batches/SYSC0028/run
  */
 @RestController
 @RequiredArgsConstructor

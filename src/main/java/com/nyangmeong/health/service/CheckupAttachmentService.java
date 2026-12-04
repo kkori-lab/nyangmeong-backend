@@ -34,7 +34,6 @@ import lombok.extern.slf4j.Slf4j;
 
 /**
  * [검진기록 첨부 서비스]
- * - 첨부 자료 목록·등록·교체·삭제 (SCR-HLT-005, FN-HLT-005-01)
  * - PDF 분석은 화면이 Python(POST /ai/checkups/lab-results)으로 직접 요청
  */
 @Slf4j
@@ -101,7 +100,7 @@ public class CheckupAttachmentService {
     }
 
     /**
-     * 검진기록 첨부 수정 (파일 1건 교체·유형 변경)
+     * 검진기록 첨부 수정 (파일 1건 교체/유형 변경)
      */
     @Transactional
     public CheckupAttachmentResponse update(Long mbrSn, Long petSn, Long ckupRcdAtchSn,
@@ -133,8 +132,8 @@ public class CheckupAttachmentService {
     }
 
     /**
-     * 첨부 유형 검증·반영
-     * - 영상 사진만 영상 종류·촬영 부위 저장 (CK_CKUP_RCD_ATCH_IMG_PAIR)
+     * 첨부 유형 검증/반영
+     * - 영상 사진만 영상 종류/촬영 부위 저장 (CK_CKUP_RCD_ATCH_IMG_PAIR)
      */
     private void applyType(CheckupAttachment attachment, String atchTypeCd, String imgKndCd, String shtRegnCd) {
         AttachmentType type = AttachmentType.of(atchTypeCd).orElseThrow(this::invalid);
