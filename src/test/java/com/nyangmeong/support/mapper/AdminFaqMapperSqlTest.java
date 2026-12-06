@@ -15,7 +15,7 @@ import com.nyangmeong.support.domain.Faq;
 
 /**
  * [검사 - 관리자 FAQ SQL]
- * - DB 없이 Mapper XML 에서 만들어지는 SQL 의 조건·정렬만 확인
+ * - DB 없이 SQL 조건/정렬만 확인
  */
 class AdminFaqMapperSqlTest {
 

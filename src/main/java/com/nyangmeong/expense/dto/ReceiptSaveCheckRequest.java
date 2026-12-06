@@ -10,7 +10,7 @@ import jakarta.validation.constraints.PositiveOrZero;
 
 /**
  * [영수증 저장 전 확인 요청]
- * - 가계부 중복(FN-AIM-009-23)·가까운 예정 일정(FN-HLT-002-46) 확인용. 저장하지 않는다
+ * - 가계부 중복, 가까운 예정 일정 확인용 (저장 안 함)
  */
 public record ReceiptSaveCheckRequest(
         @NotNull LocalDate ckupYmd,

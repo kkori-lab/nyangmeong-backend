@@ -29,7 +29,7 @@ import com.sun.net.httpserver.HttpServer;
 
 /**
  * [검사 - 카카오 로컬 좌표 → 행정구역코드 변환]
- * - JDK 내장 HTTP 서버를 카카오 대신 띄워 요청 주소·헤더, 행정동 우선 선택, 오류 처리, 호출 로그를 확인
+ * - JDK 내장 HTTP 서버를 카카오 대신 띄워 요청 주소/헤더, 행정동 우선 선택, 오류, 호출 로그 확인
  */
 class KakaoRegionResolverTest {
 

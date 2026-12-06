@@ -6,7 +6,7 @@ import lombok.Data;
 
 /**
  * [건강기록 대시보드 항목 요약]
- * - GET·PUT /api/members/me/dashboard-widgets 의 widgets 한 행, 보일 순서대로
+ * - widgets 한 행, 보일 순서대로
  */
 @Data
 public class HealthDashboardWidgetSummary {
@@ -19,7 +19,7 @@ public class HealthDashboardWidgetSummary {
     private boolean indctYn;
     /** 정렬순서 */
     private Integer sortSeq;
-    /** 저장된 행 여부 : 응답에는 싣지 않고 savedYn 계산에만 씀 */
+    /** 저장된 행 여부 (응답엔 안 싣고 savedYn 계산에만 씀) */
     @JsonIgnore
     private boolean savedYn;
 }

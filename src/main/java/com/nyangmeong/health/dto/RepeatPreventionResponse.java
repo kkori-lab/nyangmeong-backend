@@ -6,7 +6,7 @@ import com.nyangmeong.health.domain.RepeatPrevention;
 
 /**
  * [반복 예방 응답]
- * - nxtmPrnmntYmd : 자동 추가한 케어 항목의 다음 예정일
+ * - nxtmPrnmntYmd: 자동 추가한 케어 항목의 다음 예정일
  */
 public record RepeatPreventionResponse(
         Long reptPrvntMngSn,

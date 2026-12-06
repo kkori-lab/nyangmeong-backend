@@ -5,7 +5,7 @@ import java.math.BigDecimal;
 /**
  * [반려견 크기]
  * - 소형 10kg 미만, 중형 10kg 이상 25kg 미만, 대형 25kg 이상
- * - RCRT_PET_KND.PET_BDWG 에는 크기별 대표 체중을 저장 (docs/api/issues.md 커뮤니티 11번)
+ * - RCRT_PET_KND.PET_BDWG 에는 크기별 대표 체중을 저장
  */
 public enum PetSize {
     SMALL("SMALL", new BigDecimal("5"), BigDecimal.ZERO, new BigDecimal("10")),

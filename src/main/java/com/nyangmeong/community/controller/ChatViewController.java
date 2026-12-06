@@ -13,8 +13,8 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [채팅방 보는 중 알림 컨트롤러]
- * - STOMP /app/chat/view : 연결(세션)이 지금 보는 방을 알림, otoChatRoomSn 이 null 이면 해제
- * - 상대가 그 방을 보는 중이면 거래 상태 알림을 만들지 않는다(FN-COM-004-14)
+ * - STOMP /app/chat/view, otoChatRoomSn 이 null 이면 해제
+ * - 상대가 그 방을 보는 중이면 거래 상태 알림 안 만듦 (FN-COM-004-14)
  */
 @Controller
 @RequiredArgsConstructor

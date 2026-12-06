@@ -17,7 +17,7 @@ import com.nyangmeong.global.security.domain.LoginMember;
 
 /**
  * [검사 - 운영 설정 거래완료 숨김 기준 일수]
- * - 조회 응답의 community 묶음에 담기는지, 수정하면 감사 로그에 이전·이후 값이 남는지
+ * - 조회 응답의 community 묶음에 담기는지, 수정하면 감사 로그에 이전/이후 값이 남는지
  */
 class AdminSettingHideDaysTest {
 

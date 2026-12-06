@@ -8,7 +8,7 @@ import lombok.Data;
 /**
  * [보낸 초대 목록 항목]
  * - GET /caregiver-invitations, 이메일은 서비스에서 복호화
- * - rcvrJoined : 발송 때 가입 회원 (인앱 알림) 여부
+ * - rcvrJoined는 발송 때 가입 회원 (인앱 알림) 여부
  */
 @Data
 public class CaregiverInvitationSummary {

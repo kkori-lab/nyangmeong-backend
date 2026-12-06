@@ -47,7 +47,7 @@ import com.nyangmeong.support.dto.InquiryUpdateRequest;
 import com.nyangmeong.support.mapper.InquiryMapper;
 
 /**
- * [검사 - 1:1 문의 목록·작성·상세·수정·답변]
+ * [검사 - 1:1 문의 목록/작성/상세/수정/답변]
  */
 class InquiryServiceTest {
 
@@ -312,7 +312,7 @@ class InquiryServiceTest {
     @Test
     void 첨부_이미지는_그_문의의_첨부가_아니거나_삭제된_첨부면_404() {
         when(inquiryMapper.selectInquiry(INQ)).thenReturn(inquiry(MBR, InquiryStatus.RECEIVED));
-        /** 삭제된 첨부는 selectPhotos 에서 빠진다 : 다른 문의의 첨부(500)도 목록에 없다 */
+        /** 삭제된 첨부는 selectPhotos에서 빠짐, 다른 문의의 첨부(500)도 목록에 없음 */
         when(inquiryMapper.selectPhotos(INQ)).thenReturn(List.of(photo(101L, 0)));
 
         assertThatThrownBy(() -> service.getImage(MBR, INQ, 500L)).isInstanceOfSatisfying(CustomException.class,

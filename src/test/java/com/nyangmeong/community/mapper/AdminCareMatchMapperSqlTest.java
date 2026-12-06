@@ -13,7 +13,7 @@ import org.junit.jupiter.api.Test;
 
 /**
  * [검사 - 관리자 펫돌봄 거래 SQL]
- * - DB 없이 Mapper XML 에서 만들어지는 SQL 의 상태 조건·정렬, 채팅 메시지 미조회만 확인
+ * - DB 없이 SQL의 상태 조건/정렬, 채팅 메시지 미조회만 확인
  */
 class AdminCareMatchMapperSqlTest {
 
@@ -22,7 +22,7 @@ class AdminCareMatchMapperSqlTest {
     @BeforeAll
     static void loadMappers() throws Exception {
         configuration = new Configuration();
-        // 작성자 표시 공통 조각(MemberDisplay)을 먼저 불러와야 include 가 풀린다
+        /** MemberDisplay 조각을 먼저 불러와야 include가 풀림 */
         String displayPath = "mapper/global/MemberDisplay.xml";
         try (InputStream in = AdminCareMatchMapperSqlTest.class.getResourceAsStream("/" + displayPath)) {
             new XMLMapperBuilder(in, configuration, displayPath, configuration.getSqlFragments()).parse();

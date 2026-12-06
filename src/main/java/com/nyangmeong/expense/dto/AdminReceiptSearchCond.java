@@ -8,8 +8,8 @@ import lombok.Data;
 
 /**
  * [관리자 영수증 OCR 현황 검색 조건]
- * - SCR-ADM-082, 조건은 모두 선택. 기간은 등록일 양 끝 날짜 포함
- * - 건수 묶음(summary)은 기간·출처만, 목록은 상태까지 건다
+ * - 조건은 모두 선택, 기간은 등록일 양 끝 날짜 포함
+ * - 건수 묶음(summary)은 기간/출처만, 목록은 상태까지 검색
  */
 @Data
 public class AdminReceiptSearchCond {

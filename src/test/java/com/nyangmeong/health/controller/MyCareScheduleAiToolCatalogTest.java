@@ -36,8 +36,8 @@ import com.nyangmeong.global.security.jwt.TokenCookies;
 import com.nyangmeong.health.service.CareScheduleService;
 
 /**
- * [검사 - 회원 단위 일정 AI 도구]
- * - 일정 목록 도구는 회원 단위 list_my_care_schedules 하나만 실리는지 (반려동물 1마리 목록 list_care_schedules 는 뺌)
+ * [회원 단위 일정 AI 도구]
+ * - 일정 목록 도구는 list_my_care_schedules 하나만 (list_care_schedules 는 뺌)
  */
 @WebMvcTest(controllers = {AiToolCatalogController.class, CareScheduleController.class,
         MyCareScheduleController.class})

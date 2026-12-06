@@ -39,16 +39,15 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [검진기록 서비스]
- * - SCR-HLT-002 검진기록 목록·직접 등록·수정·삭제
- * - 검진기록은 같은 반려동물·같은 날짜 병원 일정에 연결하고 없으면 일정을 만든다
- * - 영수증 저장(expense)은 영수증 번호만 값으로 넘긴다. 영수증 소유·상태는 호출하는 쪽에서 검사
+ * - 검진기록은 같은 반려동물/같은 날짜 병원 일정에 연결, 없으면 일정 생성
+ * - 영수증 소유/상태 검사 없음
  */
 @Service
 @RequiredArgsConstructor
 public class CheckupService {
 
     private static final int PAGE_SIZE = 10;
-    /** [옮겨 연결하기] 대상 일정의 검진일 앞뒤 허용 일수 */
+    /** 옮겨 연결 허용 일수, 검진일 앞뒤 */
     private static final int NEARBY_DAYS = 7;
 
     private final CheckupMapper checkupMapper;
@@ -70,7 +69,6 @@ public class CheckupService {
 
     /**
      * 반려동물의 완료 상태 검진기록 전체 조회 (검진일 최신순)
-     * - 종합 건강기록의 첨부·검사 수치·처방약·반복 예방 전체 조회용 (FN-HLT-011)
      */
     @Transactional(readOnly = true)
     public List<CheckupSummary> searchAllCompleted(Long mbrSn, Long petSn) {
@@ -90,7 +88,7 @@ public class CheckupService {
 
     /**
      * 반려동물의 완료 상태 검진기록 여부
-     * - 첨부·처방약 등 하위 기록 소유 확인용 : 반려동물 권한은 호출하는 쪽에서 검사
+     * - 하위 기록 소유 확인용, 권한 검사 없음
      */
     @Transactional(readOnly = true)
     public boolean existsCheckup(Long petSn, Long ckupRcdSn) {
@@ -111,7 +109,7 @@ public class CheckupService {
 
     /**
      * 검진기록 직접 등록 (영수증 연결)
-     * - 영수증 인식 실패·일시 오류 뒤 [직접 입력]으로 연 경우 recptSn 을 연결한다. 없으면 연결 없음 (FN-HLT-002-31)
+     * - recptSn 이 없으면 영수증 연결 없음
      */
     @Transactional
     public CheckupResponse create(Long mbrSn, Long petSn, CheckupCreateRequest req, Long recptSn) {
@@ -122,7 +120,7 @@ public class CheckupService {
 
     /**
      * 영수증 확인 후 저장의 검진기록 등록 (출처 영수증)
-     * - 처방약은 호출하는 쪽이 PrescriptionService 로 따로 등록한다 (FN-HLT-002-45)
+     * - 처방약은 호출하는 쪽에서 따로 등록
      */
     @Transactional
     public CheckupResponse createFromReceipt(Long mbrSn, Long petSn, ReceiptCheckupCommand command) {
@@ -132,7 +130,7 @@ public class CheckupService {
 
     /**
      * 영수증으로 만든 완료 상태 검진기록 목록 (같은 요청 재전송 응답용)
-     * - 영수증 소유는 호출하는 쪽에서 검사
+     * - 영수증 소유 검사 없음
      */
     @Transactional(readOnly = true)
     public List<ReceiptCheckupSummary> findReceiptCheckups(Long recptSn) {
@@ -141,7 +139,7 @@ public class CheckupService {
 
     /**
      * 같은 날짜 병원 일정 존재 여부
-     * - 반려동물 권한은 호출하는 쪽에서 검사
+     * - 권한 검사 없음
      */
     @Transactional(readOnly = true)
     public boolean existsHospitalSchedule(Long petSn, LocalDate ymd) {
@@ -149,8 +147,8 @@ public class CheckupService {
     }
 
     /**
-     * 검진일 앞뒤 7일 안의 검진기록 미연결 병원 일정 중 가장 가까운 1건 (FN-HLT-002-46)
-     * - 반려동물 권한은 호출하는 쪽에서 검사
+     * 검진일 앞뒤 7일 안의 검진기록 미연결 병원 일정 중 가장 가까운 1건
+     * - 권한 검사 없음
      */
     @Transactional(readOnly = true)
     public Optional<NearbyScheduleSummary> findNearestUnlinkedSchedule(Long petSn, LocalDate ymd) {
@@ -182,7 +180,7 @@ public class CheckupService {
         record.setCkupCn(req.ckupCn() != null ? emptyToNull(req.ckupCn()) : current.getCkupCn());
         record.setCkupMemoCn(req.ckupMemoCn() != null ? emptyToNull(req.ckupMemoCn()) : current.getCkupMemoCn());
         checkupMapper.updateCheckup(record, actorId);
-        /** 검진일·반려동물은 연결 일정 수정에서만 바꾸고, 병원명·검진유형이 바뀌면 연결 일정에도 반영 (※신규 정책) */
+        /** 검진일/반려동물은 여기서 안 바꿈, 병원명/검진유형은 연결 일정에도 반영 */
         if (!hsptlNm.equals(current.getHsptlNm()) || !ckupTypeCd.equals(current.getCkupTypeCd())) {
             careScheduleMapper.updateScheduleHospital(record.getSchdlSn(), hsptlNm, ckupTypeCd, actorId);
         }
@@ -217,7 +215,7 @@ public class CheckupService {
     }
 
     /**
-     * 같은 날짜 병원 일정(먼저 등록된 것)을 찾고 없으면 새로 만든다
+     * 같은 날짜 병원 일정(먼저 등록된 것) 재사용, 없으면 생성
      */
     private Long findOrCreateSchedule(Long petSn, LocalDate ymd, String ckupTypeCd, String hsptlNm, String actorId) {
         Long schdlSn = checkupMapper.selectHospitalScheduleSn(petSn, ymd, ScheduleKind.HOSPITAL.getCode());
@@ -239,7 +237,7 @@ public class CheckupService {
     }
 
     /**
-     * 검진기록 등록 공통 : 일정 연결·생성, 완료 상태 이력
+     * 검진기록 등록 공통, 일정 연결/생성과 완료 상태 이력
      */
     private Long insert(Long mbrSn, Long petSn, ReceiptCheckupCommand command, CheckupSource source) {
         petAuthorizer.checkCaregiver(mbrSn, petSn);
@@ -268,22 +266,22 @@ public class CheckupService {
         record.setMdfrId(actorId);
         checkupMapper.insertCheckup(record);
         checkupMapper.insertStatusHistory(record.getCkupRcdSn(), mbrSn, null, CheckupStatus.COMPLETED.getCode());
-        /** 이미 있던 일정에 연결돼도 일정의 병원명·검진유형을 검진기록 값으로 맞춤 (※신규 정책) */
+        /** 기존 일정에 연결해도 병원명/검진유형은 검진기록 값으로 맞춤 */
         careScheduleMapper.updateScheduleHospital(schdlSn, hsptlNm, command.ckupTypeCd(), actorId);
-        /** 검진기록 등록 포인트 : 기간·중복은 PointService 가 판단. 수정에서는 주지 않는다 (FN-MYP-020-08) */
+        /** FN-MYP-020-08 포인트는 등록 때만, 기간/중복은 PointService 판단 */
         pointService.earnCheckupPoint(petSn, command.ckupYmd());
         return record.getCkupRcdSn();
     }
 
     /**
-     * 400 data에 담을 칸 이름 : 직접 등록만 요청 칸 이름과 같다. 영수증 저장은 칸 이름(pets[i]…)이 달라 비운다
+     * 400 data 칸 이름, 영수증 저장은 칸 이름이 달라 비움
      */
     private static String[] directField(CheckupSource source, String field) {
         return source == CheckupSource.DIRECT ? new String[] {field} : new String[0];
     }
 
     /**
-     * [옮겨 연결하기] 대상 일정 검사 후 일정 날짜를 검진일로 옮긴다 (시각 유지)
+     * 대상 일정 검사 뒤 일정 날짜를 검진일로 이동, 시각 유지
      */
     private Long moveAndLinkSchedule(Long petSn, Long schdlSn, LocalDate ymd, String actorId, String... fields) {
         Schedule schedule = movableSchedule(petSn, schdlSn, ymd);
@@ -298,8 +296,8 @@ public class CheckupService {
     }
 
     /**
-     * [옮겨 연결하기] 대상 일정인지 : 같은 반려동물의 병원 일정, 완료 검진에 연결 안 됨, 검진일과 7일 이내
-     * - 영수증 확인 후 저장이 저장 전에 칸 이름(pets[i].schdlSn)으로 400을 내려고 쓴다
+     * 같은 반려동물의 병원 일정, 완료 검진에 연결 안 됨, 검진일과 7일 이내
+     * - 영수증 저장이 저장 전에 400을 내려고 사용
      */
     @Transactional(readOnly = true)
     public boolean isMovableSchedule(Long petSn, Long schdlSn, LocalDate ymd) {
@@ -318,7 +316,7 @@ public class CheckupService {
     }
 
     /**
-     * 검진유형 코드 검사 : fields는 400 data에 담을 칸 이름
+     * 검진유형 코드 검사, fields는 400 data 칸 이름
      */
     private void checkType(String ckupTypeCd, String... fields) {
         if (!careScheduleMapper.existsChildCode(HealthCodeGroup.CHECKUP_TYPE.getCode(), ckupTypeCd)) {

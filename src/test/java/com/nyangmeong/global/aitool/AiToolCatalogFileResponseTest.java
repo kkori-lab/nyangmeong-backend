@@ -40,8 +40,8 @@ import com.nyangmeong.global.security.jwt.TokenCookies;
 /**
  * [검사 - 도구 목록 응답 종류 response]
  * - ResponseEntity<byte[]>를 돌려주는 도구만 response "file"
- * - JSON(ApiResponse·Void)을 돌려주는 도구는 response 키가 없다
- * - 실제 공용 파일 GET(FileController)도 get_shared_file 로 실린다
+ * - JSON(ApiResponse/Void)을 돌려주는 도구는 response 키가 없음
+ * - 실제 공용 파일 GET(FileController)도 get_shared_file로 실림
  */
 @WebMvcTest(controllers = {AiToolCatalogController.class, FileController.class})
 @Import({SecurityConfig.class, JwtTokenProvider.class, JwtProperties.class, TokenCookies.class,

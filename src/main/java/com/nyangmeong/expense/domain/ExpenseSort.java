@@ -7,7 +7,7 @@ import com.nyangmeong.global.error.ErrorCode;
 
 /**
  * [지출 목록 정렬]
- * - latest : 최신순(기본), amount : 금액 큰 순 (FN-MYP-030-11)
+ * - latest 최신순(기본), amount 금액 큰 순
  */
 public enum ExpenseSort {
     LATEST("latest"),
@@ -28,7 +28,7 @@ public enum ExpenseSort {
     }
 
     /**
-     * 요청값으로 정렬 찾기 : 비우면 최신순, 없는 값이면 400
+     * 요청값으로 정렬 찾기, 비우면 최신순
      */
     public static ExpenseSort from(String code) {
         if (code == null || code.isBlank()) {

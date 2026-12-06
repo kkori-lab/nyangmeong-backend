@@ -8,7 +8,7 @@ import lombok.Data;
 
 /**
  * [관리자 계정 목록 한 줄]
- * - SCR-ADM-113, 이메일은 마스킹 값만 응답한다
+ * - 이메일은 마스킹 값만 응답
  */
 @Data
 public class AdminAccountSummary {

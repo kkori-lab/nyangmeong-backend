@@ -5,7 +5,7 @@ import jakarta.validation.constraints.Size;
 
 /**
  * [관리자 신고 처리 완료 요청]
- * - suspnDayCnt·suspnRsn : 조치가 작성자 정지일 때만, suspnDayCnt 가 null 이면 영구 정지
+ * - suspnDayCnt/suspnRsn은 작성자 정지 조치일 때만, suspnDayCnt null이면 영구 정지
  */
 public record AdminReportCompleteRequest(
         @NotBlank(message = "조치를 선택해 주세요.") String dclrActnCd,

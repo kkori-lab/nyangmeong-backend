@@ -9,9 +9,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
 /**
- * [처방약 복용 종료 배치 (FN-HLT-005-03)]
- * - 매일 00:00 KST : 복용 종료일이 지난 복용중 처방약 종료 + 투약 케어 항목 삭제
- * - health 안에서 끝나는 배치라 scheduler 가 아닌 이 도메인에 둠 (docs/convention/architecture.md)
+ * [처방약 복용 종료 배치]
+ * - 매일 00:00 KST, 복용 종료일이 지난 복용중 처방약 종료 + 투약 케어 항목 삭제
  */
 @Slf4j
 @Component

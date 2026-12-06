@@ -31,8 +31,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [관리자 1:1 문의 컨트롤러]
- * - SCR-ADM-042 (FN-ADM-042-01~08)
- * - 유형·상태 선택지는 GET /api/common-codes?prntComCd=CSCG02·CSCG03
+ * - 유형/상태 선택지는 GET /api/common-codes?prntComCd=CSCG02, CSCG03
  */
 @RestController
 @RequiredArgsConstructor

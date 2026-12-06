@@ -43,7 +43,7 @@ import com.nyangmeong.notification.dto.NotificationSummary;
 import com.nyangmeong.notification.mapper.NotificationMapper;
 
 /**
- * [검사 - 알림 생성·수신 설정·목록·읽음]
+ * [검사 - 알림 생성/수신 설정/목록/읽음]
  */
 class NotificationServiceTest {
 
@@ -372,7 +372,7 @@ class NotificationServiceTest {
         assertThat(saved.getCmntNotiRcptnYn()).isEqualTo("N");
         assertThat(saved.getLostExpryNotiRcptnYn()).isEqualTo("Y");
         assertThat(saved.getExpndLimNotiRcptnYn()).isEqualTo("Y");
-        /** 항상 받는 알림·한도 금액은 저장 대상이 아님 (FN-COM-008-09·11·12) */
+        /** 항상 받는 알림/한도 금액은 저장 대상이 아님 (FN-COM-008-09, 011, 012) */
         assertThat(saved.getCharCrtNotiRcptnYn()).isNull();
         assertThat(saved.getMmExpndLimAmt()).isNull();
     }
@@ -427,5 +427,20 @@ class NotificationServiceTest {
 
         assertThat(response.count()).isEqualTo(3);
         verify(notificationMapper).updateReadAll(1L);
+    }
+
+    @Test
+    void 경로로_숨기면_회원과_경로를_그대로_Mapper에_넘기고_바꾼_건수를_돌려준다() {
+        when(notificationMapper.updateHideByMvmnPath(7L, "/mypage/invitations/9")).thenReturn(2);
+
+        assertThat(notificationService.hideByPath(7L, "/mypage/invitations/9")).isEqualTo(2);
+        verify(notificationMapper).updateHideByMvmnPath(7L, "/mypage/invitations/9");
+    }
+
+    @Test
+    void 숨길_알림이_없어도_성공한다() {
+        when(notificationMapper.updateHideByMvmnPath(7L, "/mypage/invitations/9")).thenReturn(0);
+
+        assertThat(notificationService.hideByPath(7L, "/mypage/invitations/9")).isZero();
     }
 }

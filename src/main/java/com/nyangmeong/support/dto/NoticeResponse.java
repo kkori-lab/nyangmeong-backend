@@ -6,7 +6,7 @@ import com.nyangmeong.support.domain.Notice;
 
 /**
  * [공지사항 상세 응답]
- * - GET /api/notices/{ntcMttrSn} (FN-CSC-001-05)
+ * - GET /api/notices/{ntcMttrSn}
  */
 public record NoticeResponse(
         Long ntcMttrSn,

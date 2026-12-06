@@ -33,8 +33,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [펫돌봄 채팅방 컨트롤러]
- * - SCR-CMU-004 채팅하기, 새 방은 201 기존 방은 200
- * - SCR-CMU-005 채팅 목록·방 조회·읽음·나가기·사진 보기
+ * - 채팅하기는 기존 방이 있으면 그 방 반환
  */
 @RestController
 @RequiredArgsConstructor

@@ -34,8 +34,8 @@ import com.nyangmeong.health.dto.PrescriptionUpdateRequest;
 import com.nyangmeong.health.mapper.PrescriptionMapper;
 
 /**
- * [검사 - 처방약·투약 항목 연동]
- * - 복용중 + 주기 체크 ON만 투약 항목 유지 (FN-HLT-005-03)
+ * [검사 - 처방약/투약 항목 연동]
+ * - 복용중이고 주기 체크 ON일 때만 투약 항목 유지
  */
 class PrescriptionServiceTest {
 

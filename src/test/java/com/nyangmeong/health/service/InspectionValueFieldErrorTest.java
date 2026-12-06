@@ -22,7 +22,7 @@ import com.nyangmeong.health.mapper.InspectionValueMapper;
 
 /**
  * [검사 - 검사 수치 저장 서비스 검사의 칸 이름]
- * - AI 도구 draft_inspection_values : 거절한 행을 values[i].<칸>으로 알림
+ * - AI 도구 draft_inspection_values, 거절한 행을 values[i].<칸>으로 알림
  */
 class InspectionValueFieldErrorTest {
 

@@ -34,7 +34,7 @@ import com.nyangmeong.global.file.FileOwner;
 import com.nyangmeong.global.file.FileStore;
 
 /**
- * [검사 - 영수증 업로드·분석 종료]
+ * [검사 - 영수증 업로드/분석 종료]
  */
 class ReceiptServiceTest {
 

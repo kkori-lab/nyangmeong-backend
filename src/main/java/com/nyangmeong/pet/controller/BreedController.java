@@ -20,7 +20,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [품종 컨트롤러]
- * - 반려동물 구분별 품종 마스터 (FN-CMU-002-13)
+ * - 반려동물 구분별 품종 마스터
  */
 @RestController
 @RequiredArgsConstructor

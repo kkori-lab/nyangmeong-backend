@@ -10,7 +10,7 @@ import lombok.Data;
 
 /**
  * [일정 목록 검색 조건]
- * - size: 다가오는 일정처럼 앞 N건만 필요할 때 (FN-HLT-003-40)
+ * - size는 다가오는 일정처럼 앞 N건만 필요할 때
  */
 @Data
 public class CareScheduleSearchCond {

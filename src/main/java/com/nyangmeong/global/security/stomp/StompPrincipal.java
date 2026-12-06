@@ -4,7 +4,7 @@ import java.security.Principal;
 
 /**
  * [STOMP 연결 사용자]
- * - name 은 MBR_SN, convertAndSendToUser 의 사용자 식별자로 쓴다 -> 같은 회원의 모든 기기 연결로 전달
+ * - name은 MBR_SN, convertAndSendToUser의 사용자 식별자라 같은 회원의 모든 기기 연결로 전달
  */
 public record StompPrincipal(String name) implements Principal {
 

@@ -5,7 +5,7 @@ import java.util.Optional;
 
 /**
  * [케어 구역 코드]
- * - HLTG13 (CARE_ARTCL.CARE_ZONE_CD) : 일상관리 = 매일, 정기관리 = 주기
+ * - HLTG13 (CARE_ARTCL.CARE_ZONE_CD), 일상관리 = 매일, 정기관리 = 주기
  */
 public enum CareZone {
     DAILY("HLTC0036"),

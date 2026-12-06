@@ -32,7 +32,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [기타검사 컨트롤러]
- * - SCR-HLT-005 기타검사 목록·입력·수정·삭제 (docs/api/health.md)
+ * - 기타검사 목록/입력/수정/삭제
  */
 @RestController
 @RequiredArgsConstructor

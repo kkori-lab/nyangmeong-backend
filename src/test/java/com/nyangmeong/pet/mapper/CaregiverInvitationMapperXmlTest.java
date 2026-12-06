@@ -12,8 +12,8 @@ import org.w3c.dom.NodeList;
 
 /**
  * [검사 - 공동양육 초대 대상 반려동물 매퍼 XML]
- * - DB에 붙지 않고 SQL 문장만 확인 (docs/convention/test.md)
- * - 수락 카드·보낸 초대 목록의 반려동물에 품종명이 따라오는지 (SCR-MYP-005, FN-MYP-005-05)
+ * - DB 없이 SQL 문장만 확인
+ * - 수락 카드/보낸 초대 목록의 반려동물에 품종명이 따라오는지 (FN-MYP-005-05)
  */
 class CaregiverInvitationMapperXmlTest {
 

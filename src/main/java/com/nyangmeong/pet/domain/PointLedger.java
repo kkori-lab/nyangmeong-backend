@@ -6,7 +6,7 @@ import lombok.Data;
 
 /**
  * [포인트원장 VO]
- * - PNT_GNLGR 1:1, DLNG_PNT는 적립 양수·사용 음수
+ * - PNT_GNLGR 1:1, DLNG_PNT는 적립 양수/사용 음수
  */
 @Data
 public class PointLedger {

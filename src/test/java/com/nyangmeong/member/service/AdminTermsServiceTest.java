@@ -27,7 +27,7 @@ import com.nyangmeong.member.dto.AdminTermsDetail;
 import com.nyangmeong.member.mapper.TermsMapper;
 
 /**
- * [검사 - 관리자 약관 목록·이력·상세·새 버전 등록]
+ * [검사 - 관리자 약관 목록/이력/상세/새 버전 등록]
  */
 class AdminTermsServiceTest {
 

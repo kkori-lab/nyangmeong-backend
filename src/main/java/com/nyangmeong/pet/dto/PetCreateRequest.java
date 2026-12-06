@@ -17,10 +17,9 @@ import jakarta.validation.constraints.Size;
 
 /**
  * [반려동물 등록 요청]
- * - 품종은 vrtySn·vrtyDrctInptNm 중 하나, 털색 직접 입력이면 colrDrctInptNm 필수 (서비스에서 검사)
- * - petBdwg·goalBdwg·minBdwg·maxBdwg : 소수 둘째 자리까지, 200kg 이하
- * - bdwgRngDrctInptYn : 'Y' 직접 입력(minBdwg·maxBdwg 필수), 'N' 자동 계산(두 값은 무시), 안 보내면 'Y'
- * - @AiOneOf·@AiRequiredIf : AI 매니저 도구 목록에 같은 규칙 표시
+ * - 품종은 vrtySn/vrtyDrctInptNm 중 하나, 털색 직접 입력이면 colrDrctInptNm 필수
+ * - bdwgRngDrctInptYn 'Y'는 직접 입력(minBdwg/maxBdwg 필수), 'N'은 자동 계산, 안 보내면 'Y'
+ * - @AiOneOf/@AiRequiredIf는 AI 매니저 도구 목록에 같은 규칙 표시
  */
 @AiOneOf({"vrtySn", "vrtyDrctInptNm"})
 @AiRequiredIf(field = "colrDrctInptNm", when = "colrCd", equals = "PETC0017")

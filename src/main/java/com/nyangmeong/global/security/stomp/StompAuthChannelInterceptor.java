@@ -9,8 +9,8 @@ import org.springframework.messaging.support.ChannelInterceptor;
 
 /**
  * [STOMP 수신 프레임 검사]
- * - CONNECT : 인증된 사용자만
- * - SUBSCRIBE : 내 개인 큐(/user/queue/chat)만 -> 남의 큐나 다른 목적지는 구독 불가
+ * - CONNECT : 인증된 사용자만 허용
+ * - SUBSCRIBE는 내 개인 큐(/user/queue/chat)만 허용, 남의 큐나 다른 목적지는 구독 불가
  * - SEND : 보는 방 알림(/app/chat/view)만
  */
 public class StompAuthChannelInterceptor implements ChannelInterceptor {
@@ -47,3 +47,4 @@ public class StompAuthChannelInterceptor implements ChannelInterceptor {
         return message;
     }
 }
+

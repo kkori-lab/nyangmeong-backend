@@ -38,8 +38,6 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [관리자 회원 컨트롤러]
- * - SCR-ADM-010 (FN-ADM-010-01~03), SCR-ADM-012 (FN-ADM-012-01·03), SCR-ADM-013 (FN-ADM-013-01)
- * - SCR-ADM-011 (FN-ADM-011-01·03·05), SCR-ADM-113 (FN-ADM-113-01~03)
  */
 @RestController
 @RequiredArgsConstructor

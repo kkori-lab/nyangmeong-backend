@@ -28,14 +28,13 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [관리자 영수증 OCR 현황 서비스]
- * - SCR-ADM-082 (FN-ADM-082-01) 건수 묶음·목록·원본 이미지
- * - 분석 결과 내용은 주지 않는다 (결정 26)
+ * - 분석 결과 내용(OCR 응답)은 안 줌
  */
 @Service
 @RequiredArgsConstructor
 public class AdminReceiptService {
 
-    /** 성공으로 세는 상태 : 인식성공·부분인식·저장완료 */
+    /** 성공으로 세는 상태: 인식성공/부분인식/저장완료 */
     private static final List<String> SUCCESS_CDS = List.of(ReceiptStatus.RECOGNIZED.getCode(),
             ReceiptStatus.PARTIAL.getCode(), ReceiptStatus.SAVED.getCode());
 
@@ -98,7 +97,7 @@ public class AdminReceiptService {
     }
 
     /**
-     * 관리자 대시보드 일별 OCR 요청 수 조회 (fromDt 이상 toDt 미만)
+     * 관리자 대시보드 일별 OCR 요청 수 (fromDt 이상 toDt 미만)
      */
     @Transactional(readOnly = true)
     public List<AdminDailyOcrRequestSummary> getDailyRequestCounts(LocalDateTime fromDt, LocalDateTime toDt) {

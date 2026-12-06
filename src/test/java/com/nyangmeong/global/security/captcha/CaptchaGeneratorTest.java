@@ -10,7 +10,7 @@ import com.nyangmeong.global.security.captcha.CaptchaGenerator.Captcha;
 
 /**
  * [검사 - 보안코드 생성]
- * - 영문 대문자·숫자 각 1개 이상, 6글자, PNG data URI
+ * - 영문 대문자/숫자 각 1개 이상, 6글자, PNG data URI
  */
 class CaptchaGeneratorTest {
 

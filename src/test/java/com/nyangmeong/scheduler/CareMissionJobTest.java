@@ -17,7 +17,7 @@ import com.nyangmeong.pet.domain.CareMission;
 import com.nyangmeong.pet.service.CareMissionService;
 
 /**
- * [검사 - 케어미션 정산·출제 배치]
+ * [검사 - 케어미션 정산/출제 배치]
  */
 class CareMissionJobTest {
 

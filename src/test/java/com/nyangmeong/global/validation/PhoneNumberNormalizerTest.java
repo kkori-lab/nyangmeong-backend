@@ -12,7 +12,7 @@ import com.nyangmeong.global.error.ErrorCode;
 
 /**
  * [검사 - 휴대전화번호 정규화]
- * - 공백·하이픈·+82 표기가 같은 번호로 통일되는지, 형식이 아닌 값은 거절되는지
+ * - 공백/하이픈/+82 표기가 같은 번호로 통일되는지, 형식이 아닌 값은 거절되는지
  */
 class PhoneNumberNormalizerTest {
 

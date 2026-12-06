@@ -28,15 +28,15 @@ import tools.jackson.databind.json.JsonMapper;
 
 /**
  * [실제 SNS 제공자 호출]
- * - app.sns.client 가 없거나 real 이면 이 클라이언트를 쓴다 (가짜는 fake 로 정했을 때만)
- * - 인가 코드 → 액세스 토큰 → 사용자 정보 순서로 두 번 부른다
- * - 제공자가 인증하지 않은 이메일은 받지 않은 것으로 본다 (구글 email_verified, 카카오
- * is_email_verified·is_email_valid)
- * - 연령 확인은 항상 false. 세 제공자 모두 연령을 받아 오지 않으므로 화면에서 만 14세 이상 약관(AGE_14) 체크로 받는다
- * - 어떤 실패든 SNS_AUTH_FAILED. 로그에는 제공자 오류 코드·설명만 남기고 토큰·인가 코드는 남기지 않는다
- * - 토큰 교환의 redirect_uri 는 인가 요청 때 프론트가 쓴 값(프론트 주소 + /login/sns/{naver|kakao|google}/callback)과 같아야 한다
- * ① 요청 Origin 이 app.cors.allowed-origins 에 있으면 그 Origin 기준 ② 아니면 redirect-uri 설정값 ③ 그것도 비면 app.front-base-url 기준
- * 허용 목록에 로컬·운영 프론트 주소를 함께 두면 환경마다 redirect-uri 를 따로 두지 않아도 된다
+ * - app.sns.client가 없거나 real이면 이 클라이언트 (가짜는 fake일 때만)
+ * - 제공자를 두 번 호출: 인가 코드로 액세스 토큰, 토큰으로 사용자 정보
+ * - 제공자가 인증하지 않은 이메일은 받지 않은 것으로 봄 (구글 email_verified, 카카오
+ * is_email_verified/is_email_valid)
+ * - 연령 확인은 항상 false, 제공자가 연령을 안 줘서 화면의 만 14세 이상 약관(AGE_14) 체크로 받음
+ * - 어떤 실패든 SNS_AUTH_FAILED, 로그에는 제공자 오류 코드/설명만 남기고 토큰/인가 코드는 안 남김
+ * - 토큰 교환의 redirect_uri는 인가 요청 때 프론트가 쓴 값과 같아야 함 (프론트 주소 + /login/sns/{naver|kakao|google}/callback)
+ *   요청 Origin이 app.cors.allowed-origins에 있으면 그 Origin, 아니면 redirect-uri 설정값, 그것도 비면 app.front-base-url
+ *   허용 목록에 로컬/운영 프론트 주소를 함께 두면 환경마다 redirect-uri를 따로 안 둬도 됨
  */
 @Slf4j
 @Component
@@ -52,7 +52,7 @@ public class RealSnsOAuthClient implements SnsOAuthClient {
     private static final int ERROR_SUMMARY_MAX_LENGTH = 300;
     private static final JsonMapper JSON_MAPPER = JsonMapper.builder().build();
     /**
-     * 오류 설명 속 code=값·token=값 (인가 코드·토큰). error_code= 처럼 앞에 단어가 붙은 필드 이름은 건드리지 않는다
+     * 오류 설명 속 code=값/token=값 (인가 코드/토큰). error_code= 처럼 앞에 단어가 붙은 필드 이름은 건드리지 않음
      */
     private static final Pattern CODE_VALUE = Pattern.compile("(?i)(\\b(?:code|token)\\s*[=:]\\s*)[^\\s,&;\"']+");
 
@@ -129,7 +129,7 @@ public class RealSnsOAuthClient implements SnsOAuthClient {
                 .body(form).retrieve().body(byte[].class);
         String accessToken = text(read(body), "access_token");
         if (accessToken == null) {
-            /** 네이버는 실패도 HTTP 200 에 error 를 담아 준다 */
+            /** 네이버는 실패도 HTTP 200에 error를 담아 줌 */
             log.warn("SNS 액세스 토큰 발급 실패 : {} {}", provider, errorSummary(body));
             throw new CustomException(ErrorCode.SNS_AUTH_FAILED);
         }
@@ -138,15 +138,15 @@ public class RealSnsOAuthClient implements SnsOAuthClient {
 
     /**
      * 토큰 교환에 넘길 redirect-uri : 설정값이 있으면 그 값, 없으면 프론트 주소의 콜백 경로 (인가 요청 때 프론트가 쓴 값과
-     * 같아야 한다)
+     * 같아야 함)
      */
     static String redirectUri(SnsProvider provider, SnsOAuthProperties.Provider keys, String frontBaseUrl) {
         return redirectUri(provider, keys, frontBaseUrl, null, List.of());
     }
 
     /**
-     * 요청 Origin 이 허용 목록에 있으면 그 Origin 의 콜백 경로, 아니면 설정값 → 프론트 주소 순서
-     * - 허용 목록 밖의 Origin 은 쓰지 않는다 (임의 주소로 토큰 교환을 시키지 않게)
+     * 요청 Origin 이 허용 목록에 있으면 그 Origin 의 콜백 경로, 아니면 설정값, 프론트 주소 순서
+     * - 허용 목록 밖의 Origin은 쓰지 않음 (임의 주소로 토큰 교환을 시키지 않게)
      */
     static String redirectUri(SnsProvider provider, SnsOAuthProperties.Provider keys, String frontBaseUrl,
             String requestOrigin, List<String> allowedOrigins) {
@@ -162,7 +162,7 @@ public class RealSnsOAuthClient implements SnsOAuthClient {
         return trimSlash(frontBaseUrl) + CALLBACK_PATH.formatted(provider.name().toLowerCase(Locale.ROOT));
     }
 
-    /** 앞뒤 공백과 끝의 / 를 뗀다. 비었으면 null */
+    /** 앞뒤 공백과 끝의 /를 뗌, 비었으면 null */
     private static String trimSlash(String url) {
         if (url == null || url.isBlank()) {
             return null;
@@ -218,9 +218,9 @@ public class RealSnsOAuthClient implements SnsOAuthClient {
     }
 
     /**
-     * 제공자 오류 응답 요약 : error·error_description(카카오 error_code, 네이버 사용자 정보 message
-     * 포함)만 꺼낸다
-     * - 토큰이 실린 성공 응답이나 JSON 이 아닌 본문은 내용을 남기지 않는다
+     * 제공자 오류 응답 요약 : error/error_description(카카오 error_code, 네이버 사용자 정보 message
+     * 포함)만 꺼냄
+     * - 토큰이 실린 성공 응답이나 JSON 이 아닌 본문은 내용을 남기지 않음
      */
     static String errorSummary(byte[] body) {
         if (body == null || body.length == 0) {
@@ -239,7 +239,7 @@ public class RealSnsOAuthClient implements SnsOAuthClient {
                 summary.append(field).append('=').append(value).append(' ');
             }
         }
-        /** 카카오는 error_description 에 인가 코드를 실어 보낸다(... for code=값) : 값을 가린다 */
+        /** 카카오는 error_description 에 인가 코드를 실어 보낸다(... for code=값) : 값을 가림 */
         String result = summary.isEmpty() ? "(오류 필드 없음)"
                 : CODE_VALUE.matcher(summary.toString().strip()).replaceAll("$1***");
         return result.length() > ERROR_SUMMARY_MAX_LENGTH ? result.substring(0, ERROR_SUMMARY_MAX_LENGTH) : result;

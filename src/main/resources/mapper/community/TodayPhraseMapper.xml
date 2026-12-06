@@ -52,7 +52,7 @@
     </insert>
 
     <update id="update" parameterType="com.nyangmeong.community.domain.TodayPhrase">
-        /* 후보 문구 수정 : 보낸 칸만 */
+        /* 후보 문구 수정 : 보낸 칸만 반영 */
         UPDATE TODAY_PHRS
         <set>
             <if test="phrsCn != null">PHRS_CN = #{phrsCn},</if>
@@ -63,3 +63,4 @@
          WHERE TODAY_PHRS_SN = #{todayPhrsSn}
     </update>
 </mapper>
+

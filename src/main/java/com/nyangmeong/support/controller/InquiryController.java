@@ -34,7 +34,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [1:1 문의 컨트롤러]
- * - SCR-CSC-003 목록·작성·상세·수정·첨부 이미지, 작성·수정은 multipart/form-data
+ * - 작성/수정은 multipart/form-data
  */
 @RestController
 @RequiredArgsConstructor

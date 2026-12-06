@@ -28,7 +28,7 @@ import lombok.extern.slf4j.Slf4j;
 /**
  * [전역 예외 처리]
  * - 모든 예외를 ApiResponse 표준 포맷으로 변환
- * - 필터 단계 예외(401/403)는 global/security 의 ErrorResponseWriter 담당
+ * - 필터 단계 예외(401/403)는 global/security의 ErrorResponseWriter가 씀
  */
 @Slf4j
 @RestControllerAdvice
@@ -45,7 +45,7 @@ public class GlobalExceptionHandler {
     }
 
     /**
-     * 업무 예외 처리 핸들러 메소드
+     * 업무 예외
      */
     @ExceptionHandler(BaseException.class)
     public ResponseEntity<ApiResponse<List<FieldErrorResponse>>> handleBase(BaseException e,
@@ -65,12 +65,12 @@ public class GlobalExceptionHandler {
     }
 
     /**
-     * 검증 실패 처리 핸들러 메소드
+     * 검증 실패
      */
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ApiResponse<List<FieldErrorResponse>>> handleValidation(MethodArgumentNotValidException e,
             HttpServletRequest request) {
-        /** 로그에는 필드명/규칙 코드만 */
+        /** 로그에는 필드명/규칙 코드만 기록 */
         String violations = e.getBindingResult().getFieldErrors().stream()
                 .map(fieldError -> fieldError.getField() + ":" + fieldError.getCode())
                 .distinct()
@@ -89,8 +89,8 @@ public class GlobalExceptionHandler {
     }
 
     /**
-     * 요청 형식 오류 처리 핸들러 메소드
-     * - InvalidParameterException : Tomcat이 쿼리 문자열·폼 값을 UTF-8로 풀지 못함 (예: ?q=%FF)
+     * 요청 형식 오류
+     * - InvalidParameterException : Tomcat이 쿼리 문자열/폼 값을 UTF-8로 풀지 못함 (예: ?q=%FF)
      */
     @ExceptionHandler({HttpMessageNotReadableException.class, MethodArgumentTypeMismatchException.class,
             MissingServletRequestParameterException.class, InvalidParameterException.class})
@@ -100,7 +100,7 @@ public class GlobalExceptionHandler {
     }
 
     /**
-     * 경로 없음 처리 핸들러 메소드
+     * 경로 없음
      */
     @ExceptionHandler(NoResourceFoundException.class)
     public ResponseEntity<ApiResponse<Void>> handleNoResource(NoResourceFoundException e,
@@ -110,7 +110,7 @@ public class GlobalExceptionHandler {
     }
 
     /**
-     * 미지원 HTTP 메서드 처리 핸들러 메소드
+     * 미지원 HTTP 메서드
      */
     @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
     public ResponseEntity<ApiResponse<Void>> handleMethodNotAllowed(HttpRequestMethodNotSupportedException e,
@@ -120,7 +120,7 @@ public class GlobalExceptionHandler {
     }
 
     /**
-     * 미지원 Content-Type 처리 핸들러 메소드
+     * 미지원 Content-Type
      */
     @ExceptionHandler(HttpMediaTypeNotSupportedException.class)
     public ResponseEntity<ApiResponse<Void>> handleUnsupportedMediaType(HttpMediaTypeNotSupportedException e,
@@ -130,7 +130,7 @@ public class GlobalExceptionHandler {
     }
 
     /**
-     * 업로드 크기 초과 처리 핸들러 메소드
+     * 업로드 크기 초과
      */
     @ExceptionHandler(MaxUploadSizeExceededException.class)
     public ResponseEntity<ApiResponse<Void>> handleMaxUploadSize(MaxUploadSizeExceededException e,
@@ -140,7 +140,7 @@ public class GlobalExceptionHandler {
     }
 
     /**
-     * 컨트롤러 내 인증 예외 처리 핸들러 메소드
+     * 컨트롤러 내 인증 예외
      */
     @ExceptionHandler(AuthenticationException.class)
     public ResponseEntity<ApiResponse<Void>> handleAuthentication(AuthenticationException e,
@@ -150,7 +150,7 @@ public class GlobalExceptionHandler {
     }
 
     /**
-     * 컨트롤러 내 권한 예외 처리 핸들러 메소드
+     * 컨트롤러 내 권한 예외
      */
     @ExceptionHandler(AccessDeniedException.class)
     public ResponseEntity<ApiResponse<Void>> handleAccessDenied(AccessDeniedException e,
@@ -160,7 +160,7 @@ public class GlobalExceptionHandler {
     }
 
     /**
-     * 전역 예외 처리 핸들러 메소드
+     * 그 밖의 모든 예외
      */
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiResponse<Void>> handleUnexpected(Exception e, HttpServletRequest request) {
@@ -193,3 +193,4 @@ public class GlobalExceptionHandler {
         return masker.maskUri(request.getRequestURI());
     }
 }
+

@@ -10,7 +10,7 @@ import lombok.Data;
  */
 @Data
 public class AdminPostSearchCond {
-    /** 검색어 : 제목·작성자 닉네임 부분 일치 */
+    /** 검색어, 제목/작성자 닉네임 부분 일치 */
     private String q;
     /** 게시판공통코드 */
     private String bbsCd;

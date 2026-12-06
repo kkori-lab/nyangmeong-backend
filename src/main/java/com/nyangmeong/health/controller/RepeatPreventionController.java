@@ -30,7 +30,6 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [반복 예방 관리 컨트롤러]
- * - SCR-HLT-005 반복 예방 목록·등록·해지 (docs/api/health.md)
  */
 @RestController
 @RequiredArgsConstructor

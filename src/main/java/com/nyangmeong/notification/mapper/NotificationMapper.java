@@ -35,7 +35,7 @@ public interface NotificationMapper {
             @Param("notiChnlCd") String notiChnlCd);
 
     /**
-     * 관리자 알림 템플릿 목록 조회
+     * 관리자 알림 템플릿 목록
      */
     List<AdminNotificationTemplateSummary> selectTemplates(@Param("notiChnlCd") String notiChnlCd);
 
@@ -87,17 +87,22 @@ public interface NotificationMapper {
     boolean existsOwn(@Param("inappNotiSn") Long inappNotiSn, @Param("mbrSn") Long mbrSn);
 
     /**
-     * 읽음 처리
+     * 읽음
      */
     int updateRead(@Param("inappNotiSn") Long inappNotiSn, @Param("mbrSn") Long mbrSn);
 
     /**
-     * 숨김 기준 안의 본인 미읽음 알림 전부 읽음 처리
+     * 숨김 범위 안의 본인 미읽음 알림 전부 읽음
      */
     int updateReadAll(Long mbrSn);
 
     /**
-     * 이동 경로가 같은 본인 미읽음 알림 읽음 처리 (숨김 기준 안)
+     * 이동 경로가 같은 본인 미읽음 알림 읽음 (숨김 범위 안)
      */
     int updateReadByMvmnPath(@Param("mbrSn") Long mbrSn, @Param("mvmnPath") String mvmnPath);
+
+    /**
+     * 이동 경로가 같은 본인 알림 숨김 (숨김 범위 안, 읽음 여부 가리지 않음)
+     */
+    int updateHideByMvmnPath(@Param("mbrSn") Long mbrSn, @Param("mvmnPath") String mvmnPath);
 }

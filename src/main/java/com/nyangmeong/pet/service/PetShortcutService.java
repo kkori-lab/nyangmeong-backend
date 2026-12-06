@@ -25,8 +25,8 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [반려동물 메인 바로가기 서비스]
- * - FN-MAN-008, 회원·반려동물마다 바로가기 종류 전부를 행으로 두고 보이는 것만 INDCT_YN='Y'
- * - 행이 없거나 행이 전부 'N'인 반려동물 -> 빈 목록
+ * - 회원/반려동물마다 바로가기 종류 전부를 행으로 두고 보이는 것만 INDCT_YN='Y'
+ * - 행이 없거나 전부 'N'이면 빈 목록
  */
 @Service
 @RequiredArgsConstructor
@@ -65,7 +65,7 @@ public class PetShortcutService {
     }
 
     /**
-     * 반려동물별 바로가기 저장 : 본문에 없는 반려동물은 그대로
+     * 반려동물별 바로가기 저장, 본문에 없는 반려동물은 그대로
      */
     @Transactional
     public List<PetShortcutSummary> save(Long mbrSn, List<PetShortcutSaveRequest> req) {
@@ -91,7 +91,7 @@ public class PetShortcutService {
     }
 
     /**
-     * 저장 요청 형식 검사 : 반려동물 번호 중복, 반려동물 안 코드 중복, 사용하지 않는 코드
+     * 요청 형식 검사, 중복 번호/코드와 사용하지 않는 코드
      */
     private void checkRequest(List<PetShortcutSaveRequest> req, Set<String> activeCds) {
         Set<Long> petSns = new HashSet<>();

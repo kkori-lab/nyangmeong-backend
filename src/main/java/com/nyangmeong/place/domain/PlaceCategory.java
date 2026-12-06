@@ -38,7 +38,7 @@ public enum PlaceCategory {
     }
 
     /**
-     * 코드로 카테고리 찾기 : 없는 값이면 400
+     * 코드로 카테고리 찾기
      */
     public static PlaceCategory from(String code) {
         return Arrays.stream(values())
@@ -48,7 +48,7 @@ public enum PlaceCategory {
     }
 
     /**
-     * 카카오 검색어 : 검색어가 없으면 카테고리 단어, 이미 들어 있으면 그대로
+     * 카카오 검색어, 검색어가 없으면 카테고리 단어, 이미 들어 있으면 그대로
      */
     public String toQuery(String keyword) {
         if (keyword == null || keyword.isBlank()) {

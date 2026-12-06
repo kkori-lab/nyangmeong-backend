@@ -15,7 +15,7 @@ import com.nyangmeong.pet.dto.PointMonthSummary;
 
 /**
  * [포인트 Mapper]
- * - MBR.HLD_PNT·PNT_GNLGR 조회·저장 (FN-MYP-020)
+ * - MBR.HLD_PNT/PNT_GNLGR 조회/저장
  * - MBR.HLD_PNT는 member에 service가 없어 이 Mapper만 바꿈
  */
 @Mapper
@@ -52,7 +52,7 @@ public interface PointMapper {
     List<AdminPointLedgerSummary> selectAdminLedgerList(@Param("mbrSn") Long mbrSn);
 
     /**
-     * 관리자 포인트 원장 검색 (최신순, SCR-ADM-072)
+     * 관리자 포인트 원장 검색 (최신순)
      */
     List<AdminPointLedgerRow> selectAdminAllLedgerList(AdminPointSearchCond cond);
 
@@ -78,7 +78,7 @@ public interface PointMapper {
     List<String> selectLedgerMonths(@Param("mbrSn") Long mbrSn, @Param("toDt") LocalDateTime toDt);
 
     /**
-     * 기간 적립·사용 합계 조회
+     * 기간 적립/사용 합계 조회
      */
     PointMonthSummary selectMonthSummary(@Param("mbrSn") Long mbrSn, @Param("fromDt") LocalDateTime fromDt,
             @Param("toDt") LocalDateTime toDt);

@@ -12,8 +12,8 @@ import jakarta.validation.constraints.Size;
 
 /**
  * [케어 항목 추가 요청]
- * - 정기관리 주기·직접입력 일수 필수는 서비스에서 재검증
- * - @AiRequiredIf : AI 매니저 도구 목록에 같은 규칙 표시
+ * - 정기관리 주기/직접입력 일수 필수는 서비스에서 재검증
+ * - @AiRequiredIf, AI 매니저 도구 목록에 같은 규칙 표시
  */
 @AiRequiredIf(field = "careCycleCd", when = "careZoneCd", equals = "HLTC0037")
 @AiRequiredIf(field = "cycleDrctInptDayCnt", when = "careCycleCd", equals = "HLTC0042")

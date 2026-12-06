@@ -8,8 +8,8 @@ import lombok.Data;
 
 /**
  * [관리자 캐릭터 생성 현황 검색 조건]
- * - SCR-ADM-082, 조건은 모두 선택. 기간은 요청일(REG_DT) 양 끝 날짜 포함
- * - 상태 건수(sttsCnts)는 기간만, 목록은 상태까지 건다
+ * - 조건은 모두 선택, 기간은 요청일(REG_DT) 양 끝 날짜 포함
+ * - 상태 건수(sttsCnts)는 기간만 적용, 목록은 상태까지 적용
  */
 @Data
 public class AdminCharacterJobSearchCond {

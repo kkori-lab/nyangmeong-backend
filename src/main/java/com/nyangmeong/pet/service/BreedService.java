@@ -16,7 +16,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [품종 서비스]
- * - 품종 마스터 조회, 실종센터·펫돌봄·반려동물 등록이 같이 사용 (FN-CMU-002-13)
+ * - 실종센터, 펫돌봄, 반려동물 등록이 같이 사용
  */
 @Service
 @RequiredArgsConstructor
@@ -34,7 +34,7 @@ public class BreedService {
     }
 
     /**
-     * 해당 구분의 품종인지 확인 (아니면 BREED_NOT_FOUND 404)
+     * 구분에 속한 품종인지 확인
      */
     @Transactional(readOnly = true)
     public Breed getBreedOrThrow(Long vrtySn, String petSeCd) {

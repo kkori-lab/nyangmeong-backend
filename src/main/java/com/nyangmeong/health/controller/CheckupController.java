@@ -32,7 +32,6 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [검진기록 컨트롤러]
- * - SCR-HLT-002 검진기록 목록·직접 등록·수정·삭제, SCR-HLT-005 기본정보 (docs/api/health.md)
  */
 @RestController
 @RequiredArgsConstructor

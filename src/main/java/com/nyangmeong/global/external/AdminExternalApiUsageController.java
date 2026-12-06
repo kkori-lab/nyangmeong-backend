@@ -16,8 +16,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [관리자 외부 API 사용량 컨트롤러]
- * - SCR-ADM-112 (FN-ADM-112-01·02·03)
- * - 조회만 제공 : 로그는 영구 보관 (FN-ADM-112-04)
+ * - 조회만 제공, 로그는 영구 보관
  */
 @RestController
 @RequiredArgsConstructor

@@ -18,7 +18,7 @@ import lombok.RequiredArgsConstructor;
 /**
  * [외부 API 호출 통지 내부 API 컨트롤러]
  * - /internal/ai/external-api-calls : Python AI 서버가 사용자 쿠키를 그대로 넘겨 호출
- * - 호출 수·실패·토큰 기록 (FN-ADM-112-01·02). Python 은 통지 실패를 사용자 응답에 반영하지 않음
+ * - 호출 수/실패/토큰 기록, Python은 통지 실패를 사용자 응답에 반영하지 않음
  */
 @RestController
 @RequiredArgsConstructor

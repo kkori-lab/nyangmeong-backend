@@ -6,7 +6,7 @@ import lombok.Data;
 
 /**
  * [공지사항 목록 항목]
- * - GET /api/notices (FN-CSC-001-01)
+ * - GET /api/notices
  */
 @Data
 public class NoticeSummary {

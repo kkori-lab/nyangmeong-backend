@@ -12,8 +12,8 @@ import org.w3c.dom.NodeList;
 
 /**
  * [검사 - 반려동물 삭제 시 건강기록 삭제 매퍼 XML]
- * - DB에 붙지 않고 SQL 문장만 확인 (docs/convention/test.md)
- * - 반려동물 번호로 찾는 경로, 대상 테이블만 DEL_YN = 'N' → 'Y', 연결 일정 삭제 여부는 보지 않음 (FN-MYP-002-07)
+ * - DB에 붙지 않고 SQL 문장만 확인
+ * - 반려동물 번호로 찾는 경로, 대상 테이블만 DEL_YN 'N'을 'Y'로, 연결 일정 삭제 여부는 보지 않음 (FN-MYP-002-07)
  */
 class HealthPetDeleteMapperXmlTest {
 

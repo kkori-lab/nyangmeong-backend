@@ -7,9 +7,8 @@ import jakarta.validation.constraints.Size;
 
 /**
  * [관리자 FAQ 등록 요청]
- * - POST /api/admin/faqs (FN-ADM-041-02)
- * - faqClsfCd : 공통코드 CSCG01 (FN-ADM-041-04)
- * - sortSeq : 중복 허용, 같으면 번호순
+ * - POST /api/admin/faqs, faqClsfCd는 공통코드 CSCG01
+ * - sortSeq는 중복 허용, 같으면 번호순
  */
 public record AdminFaqCreateRequest(
         @NotBlank(message = "카테고리를 선택해 주세요.") String faqClsfCd,

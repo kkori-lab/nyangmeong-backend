@@ -7,8 +7,8 @@ import com.nyangmeong.global.error.ErrorCode;
 
 /**
  * [휴대전화번호 정규화]
- * - 공백·하이픈 제거, +82 표기를 국내 표기(01012345678)로 통일
- * - 암호화·HMAC·중복 비교는 이 결과로만 한다
+ * - 공백/하이픈 제거, +82 표기를 국내 표기(01012345678)로 통일
+ * - 암호화/HMAC/중복 비교는 이 결과로만 함
  */
 public final class PhoneNumberNormalizer {
 

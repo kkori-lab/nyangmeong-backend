@@ -38,9 +38,9 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [캐릭터 내부 API 컨트롤러]
- * - /internal/ai/characters : Python AI 서버가 사용자 쿠키를 그대로 넘겨 호출 (docs/api/pet.md)
- * - 생성·합성은 Python, Java 는 작업 상태와 결과·시트 저장만 (FN-MYP-010-08·09·12, FN-MYP-011-01)
- * - 무료 재생성은 관리자 쿠키 : regen-start·original-photo 뒤 success·failure 보고 (FN-MYP-010-23)
+ * - Python AI 서버가 사용자 쿠키를 그대로 넘겨 호출
+ * - 생성/합성은 Python, Java는 작업 상태와 결과/시트 저장만 담당
+ * - 무료 재생성은 관리자 쿠키
  */
 @RestController
 @RequiredArgsConstructor
@@ -139,3 +139,4 @@ public class CharacterInternalController {
                 .body(file.content());
     }
 }
+

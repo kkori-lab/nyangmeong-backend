@@ -13,7 +13,7 @@ import org.junit.jupiter.api.Test;
 
 /**
  * [검사 - 관리자 실종제보 목록 SQL]
- * - DB 없이 Mapper XML 에서 만들어지는 SQL 의 상태 조건·정렬만 확인
+ * - DB 없이 상태 조건/정렬만 확인
  */
 class LostReportMapperSqlTest {
 
@@ -26,7 +26,7 @@ class LostReportMapperSqlTest {
     @BeforeAll
     static void loadMapper() throws Exception {
         configuration = new Configuration();
-        // 작성자 표시 공통 조각(MemberDisplay)을 먼저 불러와야 include 가 풀린다
+        /** MemberDisplay 조각을 먼저 불러와야 include가 풀림 */
         for (String path : new String[] { "mapper/global/MemberDisplay.xml", "mapper/community/LostReportMapper.xml" }) {
             try (InputStream in = LostReportMapperSqlTest.class.getResourceAsStream("/" + path)) {
                 new XMLMapperBuilder(in, configuration, path, configuration.getSqlFragments()).parse();

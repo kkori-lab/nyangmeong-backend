@@ -43,7 +43,7 @@ import com.nyangmeong.pet.service.PetService;
 import tools.jackson.databind.json.JsonMapper;
 
 /**
- * [검사 - AI 건강분석 리포트 입력 조회·저장]
+ * [검사 - AI 건강분석 리포트 입력 조회/저장]
  */
 class AiHealthReportServiceTest {
 

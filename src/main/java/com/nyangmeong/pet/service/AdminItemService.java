@@ -28,11 +28,9 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [관리자 아이템 서비스]
- * - SCR-ADM-070 (FN-ADM-070-01~04)
- * - 삭제 없음 : 판매 중지(NTSL_YN='N'), 이미 산 회원의 보유는 그대로
- * - 굽기 대상은 그림 참고 굽기(BAKE_IMG_REF_YN='Y') 아이템뿐, 영어 굽기 지시는 없앰 (사람 결정 2026-11-17)
- * - 굽기 대상 아이템(수정 후 'Y')의 그림을 바꾸면 그 아이템의 착용 시트를 지워 다시 굽기 대상으로
- * - BAKE_IMG_REF_YN 만 바꾸면 이미 구운 시트는 그대로
+ * - 삭제 없음, 판매 중지(NTSL_YN='N')만. 산 회원의 보유는 그대로
+ * - 굽기 대상은 BAKE_IMG_REF_YN='Y' 아이템뿐 (영어 굽기 지시는 없앰, 2026-11-17)
+ * - 굽기 대상 아이템의 그림을 바꾸면 착용 시트를 지워 다시 굽기 대상으로 전환
  */
 @Service
 @RequiredArgsConstructor
@@ -59,7 +57,7 @@ public class AdminItemService {
     }
 
     /**
-     * 관리자 아이템 목록 조회 (판매 중지 포함, 부위·정렬 순서·번호순)
+     * 관리자 아이템 목록, 판매 중지 포함
      */
     @Transactional(readOnly = true)
     public List<AdminItemSummary> search(String itemRegnCd) {
@@ -70,7 +68,7 @@ public class AdminItemService {
     }
 
     /**
-     * 아이템 등록 (정렬은 그 부위 마지막 다음)
+     * 아이템 등록, 정렬은 그 부위 마지막 다음
      */
     @Transactional
     public AdminItemCreateResponse create(Long actorSn, AdminItemCreateRequest req) {
@@ -98,8 +96,8 @@ public class AdminItemService {
     }
 
     /**
-     * 아이템 수정·판매 중지 (보낸 칸만)
-     * - 보유 회원이 있으면 부위 변경 불가 (착용 부위가 어긋남)
+     * 아이템 수정/판매 중지, 보낸 칸만 반영
+     * - 보유 회원이 있으면 부위 변경 불가
      */
     @Transactional
     public void update(Long actorSn, Long itemSn, AdminItemUpdateRequest req) {
@@ -142,8 +140,8 @@ public class AdminItemService {
     }
 
     /**
-     * 부위 안 상점 순서 저장 (1부터 다시 매김)
-     * - 그 부위 아이템 전부를 빠짐·중복 없이 보내야 함
+     * 부위 안 상점 순서 저장
+     * - 그 부위 아이템 전부를 빠짐/중복 없이 보내야 함
      */
     @Transactional
     public void saveOrder(Long actorSn, AdminItemOrderRequest req) {
@@ -171,7 +169,7 @@ public class AdminItemService {
     }
 
     /**
-     * 신발은 서비스에서 뺀 부위 (코드 USE_YN='N', 기준 데이터 v0.14 (2))
+     * 신발은 서비스에서 뺀 부위 (코드 USE_YN='N')
      */
     private void checkRegion(String itemRegnCd) {
         if (ItemRegion.from(itemRegnCd).isEmpty() || ItemRegion.SHOES.is(itemRegnCd)) {
@@ -187,3 +185,4 @@ public class AdminItemService {
         return Boolean.TRUE.equals(value) ? "Y" : "N";
     }
 }
+

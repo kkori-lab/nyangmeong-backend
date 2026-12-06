@@ -17,7 +17,7 @@ import com.nyangmeong.expense.dto.AdminReceiptSearchCond;
 
 /**
  * [검사 - 관리자 영수증 OCR 현황 SQL]
- * - DB 없이 Mapper XML 에서 만들어지는 SQL 의 조건·정렬, OCR 응답 미조회만 확인
+ * - DB 없이 SQL 조건/정렬, OCR 응답 미조회만 확인
  */
 class AdminReceiptMapperSqlTest {
 

@@ -6,9 +6,9 @@ import lombok.Getter;
 
 /**
  * [예외 계층의 최상위]
- * - RuntimeException 기반 -> @Transactional 자동 롤백 대상
+ * - RuntimeException 기반이라 @Transactional 자동 롤백 대상
  * - ErrorCode 에러 핸들링 일관성
- * - fields : 틀린 요청 칸 이름(camelCase). 있으면 응답 data에 [{field, message}]로 나간다
+ * - fields : 틀린 요청 칸 이름(camelCase). 있으면 응답 data에 [{field, message}]로 나감
  */
 @Getter
 public class BaseException extends RuntimeException {
@@ -29,7 +29,7 @@ public class BaseException extends RuntimeException {
 
     /**
      * 문구를 따로 정하는 예외 (문구에 운영 설정값 같은 숫자가 들어갈 때)
-     * - 인자 순서를 바꿔 fields 가변 인자 생성자와 섞이지 않게 한다
+     * - 인자 순서를 바꿔 fields 가변 인자 생성자와 섞이지 않게 함
      */
     protected BaseException(String message, ErrorCode errorCode) {
         super(message);

@@ -13,7 +13,7 @@
     </resultMap>
 
     <select id="selectByIdHmac" parameterType="string" resultMap="loginAttemptResultMap">
-        /* 로그인 아이디별 실패 횟수·보안코드 상태 조회 */
+        /* 로그인 아이디별 실패 횟수/보안코드 상태 조회 */
         SELECT LGN_ATMPT_LMT_SN
              , LGN_ID_HMAC
              , CNTNU_CERT_FAIL_NMTM

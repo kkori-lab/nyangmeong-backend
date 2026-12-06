@@ -4,7 +4,7 @@ import lombok.Data;
 
 /**
  * [관리자 회원 상세 반려동물 한 줄]
- * - SCR-ADM-011, 건강 정보(알레르기·기저질환)는 응답에서 제외
+ * - 건강 정보(알레르기/기저질환)는 응답에서 제외
  */
 @Data
 public class AdminPetSummary {

@@ -16,10 +16,10 @@ import jakarta.validation.constraints.Size;
 
 /**
  * [실종 제보 수정 요청]
- * - multipart/form-data, 등록과 같은 항목을 모두 다시 보낸다(수정 범위 전체, 화면설계서 SCR-CMU-002-06)
- * - keepAtchFileSns 를 보내면 그 목록에 없는 기존 이미지는 삭제, 보내지 않으면 기존 이미지 유지
- * - 목격 장소 좌표가 그대로면 실종지역을 유지하고 바뀌면 다시 계산한다
- * - 품종은 등록과 같다 : 둘 다 보내지 않으면 저장된 품종을 지운다
+ * - multipart/form-data, 등록과 같은 항목을 모두 다시 보냄
+ * - keepAtchFileSns에 없는 기존 이미지는 삭제, 안 보내면 유지
+ * - 목격 장소 좌표가 그대로면 실종지역 유지, 바뀌면 다시 계산
+ * - 품종은 둘 다 안 보내면 저장된 품종 삭제
  */
 public record LostReportUpdateRequest(
         @NotBlank String petSeCd,

@@ -6,7 +6,7 @@ import lombok.Data;
 
 /**
  * [1:1 문의 목록 항목]
- * - GET /api/inquiries (FN-CSC-003-01)
+ * - GET /api/inquiries
  */
 @Data
 public class InquirySummary {

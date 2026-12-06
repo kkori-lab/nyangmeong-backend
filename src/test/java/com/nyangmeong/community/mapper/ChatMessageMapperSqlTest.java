@@ -16,7 +16,7 @@ import com.nyangmeong.community.dto.ChatRoomSearchCond;
 
 /**
  * [검사 - 펫돌봄 채팅 SQL]
- * - DB 없이 Mapper XML 에서 만들어지는 SQL 의 필터·정렬·잠금 읽기만 확인
+ * - DB 없이 필터/정렬/잠금 읽기만 확인
  */
 class ChatMessageMapperSqlTest {
 
@@ -25,7 +25,7 @@ class ChatMessageMapperSqlTest {
     @BeforeAll
     static void loadMappers() throws Exception {
         configuration = new Configuration();
-        // 작성자 표시 공통 조각(MemberDisplay)을 먼저 불러와야 include 가 풀린다
+        /** MemberDisplay 조각을 먼저 불러와야 include가 풀림 */
         String displayPath = "mapper/global/MemberDisplay.xml";
         try (InputStream in = ChatMessageMapperSqlTest.class.getResourceAsStream("/" + displayPath)) {
             new XMLMapperBuilder(in, configuration, displayPath, configuration.getSqlFragments()).parse();

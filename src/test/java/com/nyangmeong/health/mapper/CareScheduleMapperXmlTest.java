@@ -12,8 +12,8 @@ import org.w3c.dom.NodeList;
 
 /**
  * [검사 - 일정 매퍼 XML 조건]
- * - DB에 붙지 않고 SQL 문장만 확인 (docs/convention/test.md)
- * - 기간·삭제 제외·정렬·건수 제한 (FN-HLT-003-29·31·33·40)
+ * - DB에 붙지 않고 SQL 문장만 확인
+ * - 기간, 삭제 제외, 정렬, 건수 제한 (FN-HLT-003-29, 31, 33, 40)
  */
 class CareScheduleMapperXmlTest {
 

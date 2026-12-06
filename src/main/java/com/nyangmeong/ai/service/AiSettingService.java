@@ -11,8 +11,8 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [AI 설정값 서비스]
- * - SCR-AIM-002 Python AI 서버가 응답 토큰 상한·대화 턴 수를 읽는다
- * - 설정 행이 없으면 SystemSetting 기본값(4500·6)
+ * - Python AI 서버가 응답 토큰 상한/대화 턴 수를 읽음
+ * - 설정 행이 없으면 SystemSetting 기본값(4500, 6)
  */
 @Service
 @RequiredArgsConstructor

@@ -22,8 +22,7 @@ import com.nyangmeong.global.response.PageResponse;
 import lombok.RequiredArgsConstructor;
 
 /**
- * [외부 API 호출 로그 기록·사용량 조회]
- * - SCR-ADM-112 (FN-ADM-112-01·02·03)
+ * [외부 API 호출 로그 기록/사용량 조회]
  * - 기록은 Python 통지와 Java 호출부(카카오 로컬, SMTP 메일)
  */
 @Service
@@ -49,7 +48,7 @@ public class ExternalApiUsageService {
 
     /**
      * Java 호출부 기록 : 새 트랜잭션
-     * - 부른 쪽 트랜잭션이 롤백돼도 호출 로그는 남는다 (인증 메일 발송 실패 등)
+     * - 부른 쪽 트랜잭션이 롤백돼도 호출 로그는 남음 (인증 메일 발송 실패 등)
      */
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     public ExternalApiCallResponse recordInNewTransaction(ExternalApiCallRequest req) {
@@ -102,8 +101,8 @@ public class ExternalApiUsageService {
     }
 
     /**
-     * 검사결과지 분석 현황 조회 (FN-ADM-082-03)
-     * - PDF 분석(SYSC0025)만, 실패는 실패·시간초과. 기간은 모두 선택
+     * 검사결과지 분석 현황 조회
+     * - PDF 분석(SYSC0025)만, 실패는 실패/시간초과. 기간은 모두 선택
      */
     @Transactional(readOnly = true)
     public PdfAnalysisListResponse searchPdfAnalyses(PdfAnalysisSearchCond cond, PageQuery pq) {
@@ -120,7 +119,7 @@ public class ExternalApiUsageService {
         return PdfAnalysisListResponse.of(summary, PageResponse.of(new PageInfo<>(rows)));
     }
 
-    // 기간 기본값을 채우고 종류·기간을 검사
+    /** 기간 기본값 채우고 종류/기간 검사 */
     private void normalize(ExternalApiUsageSearchCond cond) {
         if (cond.getExtlApiSeCd() != null) {
             ExternalApiType.from(cond.getExtlApiSeCd());

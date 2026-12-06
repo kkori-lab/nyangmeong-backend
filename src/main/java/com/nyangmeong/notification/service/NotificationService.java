@@ -31,8 +31,8 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [인앱 알림 서비스]
- * - 저장은 NotificationEventListener 로만 (도메인은 EventPublisher 발행)
- * - 수신 OFF 유형은 숨김이 아니라 미생성 (FN-COM-004-13)
+ * - 저장은 NotificationEventListener로만 (도메인은 EventPublisher 발행)
+ * - 수신 OFF 유형은 숨김이 아니라 미생성
  */
 @Service
 @RequiredArgsConstructor
@@ -64,7 +64,7 @@ public class NotificationService {
 
     /**
      * 공지 알림 일괄 생성 (정상 회원 중 앱 알림 채널을 켠 회원, SQL 한 번)
-     * - 공지 유형은 회원별 설정이 없어 앱 알림 채널만 본다 (canReceive 와 같은 기준)
+     * - 공지 유형은 회원별 설정이 없어 앱 알림 채널만 봄 (canReceive와 같음)
      */
     @Transactional
     public int createNotice(NoticeNotificationEvent event) {
@@ -94,7 +94,7 @@ public class NotificationService {
     }
 
     /**
-     * 알림 읽음 처리
+     * 알림 읽음
      */
     @Transactional
     public void markRead(Long mbrSn, Long inappNotiSn) {
@@ -105,8 +105,8 @@ public class NotificationService {
     }
 
     /**
-     * 알림 모두 읽음 처리
-     * - 탭과 상관없이 숨김 기준 안의 본인 미읽음 알림 전부. 0건이어도 성공
+     * 알림 모두 읽음
+     * - 탭과 상관없이 숨김 범위 안의 본인 미읽음 알림 전부, 0건이어도 성공
      */
     @Transactional
     public NotificationReadAllResponse markAllRead(Long mbrSn) {
@@ -114,8 +114,7 @@ public class NotificationService {
     }
 
     /**
-     * 이동 경로가 같은 본인 알림 읽음 처리 (채팅방 읽음 때 그 방 거래 알림, 0건이어도 성공)
-     *
+     * 이동 경로가 같은 본인 알림 읽음 (채팅방 읽음 때 그 방 거래 알림, 0건이어도 성공)
      * @return 읽음 처리한 건수
      */
     @Transactional
@@ -124,7 +123,16 @@ public class NotificationService {
     }
 
     /**
-     * 알림 설정 조회 (SCR-COM-008, 계정 단위)
+     * 이동 경로가 같은 본인 알림 숨김 (보낸 초대 취소 때 받은 사람의 초대 알림, 0건이어도 성공)
+     * @return 숨긴 건수
+     */
+    @Transactional
+    public int hideByPath(Long mbrSn, String mvmnPath) {
+        return notificationMapper.updateHideByMvmnPath(mbrSn, mvmnPath);
+    }
+
+    /**
+     * 알림 설정 조회 (계정 단위)
      */
     @Transactional(readOnly = true)
     public NotificationSettingResponse getSetting(Long mbrSn) {
@@ -184,7 +192,7 @@ public class NotificationService {
             case LOST_EXPIRY -> "Y".equals(setting.getLostExpryNotiRcptnYn());
             case EXPENSE -> "Y".equals(setting.getExpndLimNotiRcptnYn());
             case CHARACTER -> "Y".equals(setting.getCharCrtNotiRcptnYn());
-            /** 공동양육·1:1 문의 답변·공지·신고 처리 결과는 설정 없음 */
+            /** 공동양육/1:1 문의 답변/공지/신고 결과는 설정 없음 */
             case CO_PARENTING, INQUIRY_ANSWER, NOTICE, REPORT_RESULT -> true;
         };
     }

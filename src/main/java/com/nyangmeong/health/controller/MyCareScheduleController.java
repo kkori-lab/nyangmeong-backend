@@ -23,7 +23,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [회원 단위 케어 캘린더 일정 컨트롤러]
- * - 여러 반려동물 일정을 한 번에 조회 : 케어 캘린더 화면당 호출 수 고정 (docs/api/health.md)
+ * - 여러 반려동물 일정을 한 번에 조회
  */
 @RestController
 @RequiredArgsConstructor

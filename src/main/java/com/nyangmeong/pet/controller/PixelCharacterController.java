@@ -33,7 +33,6 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [픽셀 캐릭터 컨트롤러]
- * - SCR-MYP-010 목록·꾸미기, SCR-MYP-011 아이템 상점
  */
 @RestController
 @RequiredArgsConstructor

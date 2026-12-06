@@ -18,7 +18,7 @@ public class AdminReportSearchCond {
     private String dclrRsnCd;
     /** 대상 종류 */
     private ReportTargetType targetType;
-    /** 자동 블라인드·자동 삭제 여부 */
+    /** 자동 블라인드/자동 삭제 여부 */
     private Boolean autoBlindYn;
     /** 접수 시작일자 */
     private LocalDate bgngYmd;

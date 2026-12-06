@@ -12,7 +12,7 @@ import com.nyangmeong.global.notification.NotificationType;
 
 /**
  * [템플릿을 쓰는 알림 유형과 치환 변수]
- * - 발송 코드가 NOTI_TMPLT를 읽는 유형만 : 나머지 유형은 기본 문구 (FN-ADM-090-03)
+ * - 발송 코드가 NOTI_TMPLT를 읽는 유형만, 나머지 유형은 기본 문구
  * - 변수 표기는 {{이름}}
  */
 public enum NotificationTemplateType {

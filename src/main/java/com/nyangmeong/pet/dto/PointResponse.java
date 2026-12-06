@@ -2,8 +2,8 @@ package com.nyangmeong.pet.dto;
 
 /**
  * [포인트 요약 응답]
- * - 보유 포인트, 이번 달 적립·사용, 오늘 미션 (FN-MYP-020-01·09, FN-MYP-001-03·04)
- * - 달성률은 프론트가 todayCmptnMsnCnt / todayMsnCnt 로 계산
+ * - 보유 포인트, 이번 달 적립/사용, 오늘 미션
+ * - 달성률은 프론트가 todayCmptnMsnCnt / todayMsnCnt로 계산
  */
 public record PointResponse(
         Integer hldPnt,

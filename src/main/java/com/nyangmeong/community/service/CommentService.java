@@ -32,7 +32,6 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [댓글 서비스]
- * - SCR-CMU-001 댓글·대댓글 목록·등록·삭제, 실종센터 상세(SCR-CMU-002)도 같이 사용
  * - 대댓글에 단 답글은 최상위 댓글에 붙여 1depth 유지
  */
 @Service
@@ -51,17 +50,17 @@ public class CommentService {
     private final PetStoryMissionReflector missionReflector;
     private final ProfanityFilter profanityFilter;
     private final EventPublisher eventPublisher;
-    /** 상태 없는 공용 마스커 (휴대전화번호 가운데·이메일 아이디 가림) */
+    /** 상태 없는 공용 마스커, 휴대전화번호 가운데/이메일 아이디 가림 */
     private final SensitiveDataMasker masker = new SensitiveDataMasker();
 
     /**
-     * 댓글·대댓글 목록 조회
+     * 댓글/대댓글 목록 조회
      */
     @Transactional(readOnly = true)
     public List<CommentSummary> search(Long mbrSn, Long pstSn) {
         Post post = checkPost(pstSn);
         List<CommentSummary> comments = commentMapper.selectList(pstSn, mbrSn);
-        /** 찾았어요 처리된 실종 글은 글 작성자가 아니면 댓글 속 휴대전화번호·이메일을 가린다 (사람 결정 2026-12-01) */
+        /** 찾았어요 실종 글은 글 작성자 외에게 댓글 속 휴대전화번호/이메일 가림 */
         LostReport lostReport = lostReportMapper.selectByPstSn(pstSn);
         if (isFound(lostReport) && !mbrSn.equals(post.getMbrSn())) {
             comments.forEach(c -> c.setCmntCn(masker.maskText(c.getCmntCn())));
@@ -70,7 +69,7 @@ public class CommentService {
     }
 
     /**
-     * 댓글·대댓글 등록
+     * 댓글/대댓글 등록
      */
     @Transactional
     public CommentResponse create(Long mbrSn, Long pstSn, CommentCreateRequest req) {
@@ -88,11 +87,10 @@ public class CommentService {
             if (parent == null || !pstSn.equals(parent.getPstSn())) {
                 throw new CustomException(ErrorCode.COMMENT_NOT_FOUND);
             }
-            /** 대댓글에 단 답글은 원 댓글 스레드에 이어서 노출 */
             prntCmntSn = parent.getPrntCmntSn() != null ? parent.getPrntCmntSn() : parent.getCmntSn();
-            /** 답한 댓글(대댓글에 단 답글이면 그 대댓글)의 작성자에게 알림 */
+            /** 알림은 답한 댓글 작성자에게 보냄 */
             replyReceiverMbrSn = parent.getMbrSn();
-            /** 대댓글에 단 답글만 실제로 답한 대댓글을 남긴다 (「@닉네임」 표시) */
+            /** 답글에 단 답글만 답한 대댓글을 저장, 「@닉네임」 표시용 */
             if (parent.getPrntCmntSn() != null) {
                 rplyTrgtCmntSn = parent.getCmntSn();
                 rplyTrgtMbrNcnm = targetNickname(parent.getMbrSn());
@@ -115,7 +113,7 @@ public class CommentService {
     }
 
     /**
-     * 댓글·답글 알림 발행 (글 작성자, 답글이면 답한 댓글 작성자. 본인에게는 보내지 않고 같은 사람은 1건)
+     * 댓글/답글 알림 발행, 본인 제외, 같은 사람은 1건
      */
     private void publishNotifications(Long writerMbrSn, Post post, Long replyReceiverMbrSn, PostAuthor author,
             String cmntCn) {
@@ -159,9 +157,6 @@ public class CommentService {
         commentMapper.updateDeleted(cmntSn);
     }
 
-    /**
-     * 정상 상태 게시글 확인
-     */
     private Post checkPost(Long pstSn) {
         Post post = postMapper.selectPost(pstSn, PostStatus.NORMAL.getCode());
         if (post == null) {
@@ -182,3 +177,4 @@ public class CommentService {
         return lostReport != null && LostReportStatus.FOUND.is(lostReport.getLostTpofSttsCd());
     }
 }
+

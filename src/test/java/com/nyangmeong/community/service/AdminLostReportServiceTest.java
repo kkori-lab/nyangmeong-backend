@@ -24,7 +24,7 @@ import com.nyangmeong.global.error.ErrorCode;
 import com.nyangmeong.global.response.PageQuery;
 
 /**
- * [검사 - 관리자 실종제보 목록·상세]
+ * [검사 - 관리자 실종제보 목록/상세]
  */
 class AdminLostReportServiceTest {
 

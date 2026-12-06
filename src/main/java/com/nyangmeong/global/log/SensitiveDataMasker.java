@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
 
 /**
  * [민감정보 마스킹]
- * - 로그/오류 응답의 이메일·휴대전화번호 가림
+ * - 로그/오류 응답의 이메일/휴대전화번호 가림
  */
 @Component
 public class SensitiveDataMasker {

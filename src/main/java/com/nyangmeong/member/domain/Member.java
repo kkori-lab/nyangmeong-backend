@@ -6,8 +6,7 @@ import lombok.Data;
 
 /**
  * [회원 VO]
- * - MBR 1:1 중 로그인·가입·닉네임·회원정보 수정에 쓰는 컬럼만
- * - 조회는 mapper/member/MemberMapper.xml
+ * - MBR 1:1 중 로그인/가입/닉네임/회원정보 수정에 쓰는 컬럼만 담음
  */
 @Data
 public class Member {
@@ -29,3 +28,4 @@ public class Member {
     private String ncnmStngCmptnYn;
     private LocalDateTime regDt;
 }
+

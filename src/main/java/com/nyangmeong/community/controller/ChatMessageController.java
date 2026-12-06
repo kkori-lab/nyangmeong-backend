@@ -25,7 +25,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [펫돌봄 채팅 메시지 컨트롤러]
- * - SCR-CMU-005 메시지 조회(커서)·전송(multipart), 처음 전송은 201 같은 idmptDmndId 재전송은 200
+ * - 메시지 전송은 multipart, 같은 idmptDmndId 재전송은 기존 메시지 반환
  * - 새 메시지는 저장 뒤 STOMP /user/queue/chat 으로 참여자에게 전송
  */
 @RestController

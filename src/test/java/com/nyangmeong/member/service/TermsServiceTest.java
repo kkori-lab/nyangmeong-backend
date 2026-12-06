@@ -24,7 +24,7 @@ import com.nyangmeong.member.mapper.TermsMapper;
 
 /**
  * [검사 - 약관 서비스]
- * - 필수 약관 미동의·모르는 약관·중복 항목 거절, 선택 약관 누락은 미동의로 저장
+ * - 필수 약관 미동의/모르는 약관/중복 항목 거절, 선택 약관 누락은 미동의로 저장
  */
 class TermsServiceTest {
 

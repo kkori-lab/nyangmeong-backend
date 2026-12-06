@@ -14,7 +14,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [오늘의 이야기 서비스]
- * - SCR-CMU-001 우측 레일, 해당 일자 코멘트가 없으면 SYS_STNG 기본 문구
+ * - 우측 레일, 해당 일자 코멘트가 없으면 SYS_STNG 기본 문구
  */
 @Service
 @RequiredArgsConstructor

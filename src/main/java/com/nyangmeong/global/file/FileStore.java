@@ -22,10 +22,10 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
 /**
- * [파일 저장·읽기]
- * - 디스크(FileRoot) + ATCH_FILE 행, 확장자 jpg·jpeg·png·webp(검진 첨부만 pdf 추가) + 실제 형식, 크기 상한 SYS_STNG.FILE_MAX_SZ
- * - 저장 경로와 열람 범위는 FileCategory 가 정한다 (회원 > 도메인 > 용도, 서비스 파일은 assets/)
- * - SHARED 분류는 로그인 회원 누구나 연다(loadShared). OWNER 분류는 각 도메인 API 가 소유 검사 후 준다(load)
+ * [파일 저장/읽기]
+ * - 디스크(FileRoot) + ATCH_FILE 행, 확장자 jpg/jpeg/png/webp(검진 첨부만 pdf 추가) + 실제 형식, 크기 상한 SYS_STNG.FILE_MAX_SZ
+ * - 저장 경로와 열람 범위는 FileCategory가 정함 (회원 > 도메인 > 용도, 서비스 파일은 assets/)
+ * - SHARED 분류는 로그인 회원 누구나 열림(loadShared), OWNER 분류는 각 도메인 API가 소유 검사 후 줌(load)
  * - 트랜잭션 롤백 시 디스크 파일도 삭제
  */
 @Slf4j
@@ -33,7 +33,7 @@ import lombok.extern.slf4j.Slf4j;
 @RequiredArgsConstructor
 public class FileStore {
 
-    /** 기존 공개 파일의 저장 경로 접두어 (ATCH_FILE.PHYS_STRG_PATH 는 루트를 뺀 상대 경로). 새 파일은 쓰지 않는다 */
+    /** 기존 공개 파일의 저장 경로 접두어 (PHYS_STRG_PATH는 루트를 뺀 상대 경로), 새 파일은 안 씀 */
     public static final String PUBLIC_PREFIX = "public/";
 
     private static final int ORGNL_FILE_NM_MAX = 200;
@@ -45,7 +45,7 @@ public class FileStore {
 
     /**
      * 업로드 파일 저장
-     * - pdf 는 분류가 허용할 때만 (REQ-NFR-003 : 검진 첨부 자료만)
+     * - pdf 는 분류가 허용할 때만 (검진 첨부 자료만)
      */
     public Long store(MultipartFile file, FileCategory category, FileOwner owner, String actorId) {
         String dir = dir(category, owner);
@@ -79,15 +79,15 @@ public class FileStore {
     }
 
     /**
-     * 파일 읽기 (소유 검사는 부르는 도메인 API 가 한다)
+     * 파일 읽기 (소유 검사는 부르는 도메인 API가 함)
      */
     public StoredFile load(Long atchFileSn) {
         return read(atchFileMapper.selectInUse(atchFileSn));
     }
 
     /**
-     * 요청이 가리키는 파일 번호 검사 : 사용 중이고 그 분류·소유자 폴더(또는 기존 공개 파일 public/)에 있어야 한다
-     * - 아니면 INVALID_INPUT_VALUE (요청 값이 틀린 것이라 404 가 아니다)
+     * 요청이 가리키는 파일 번호 검사, 사용 중이고 그 분류/소유자 폴더(또는 기존 공개 파일 public/)에 있어야 함
+     * - 아니면 INVALID_INPUT_VALUE (요청 값 오류라 404 아님)
      */
     public void requireStored(Long atchFileSn, FileCategory category, FileOwner owner) {
         String dir = dir(category, owner) + "/";
@@ -103,8 +103,8 @@ public class FileStore {
 
     /**
      * 로그인 회원 누구나 여는 파일 읽기
-     * - 경로의 도메인·용도 폴더로 찾은 분류가 SHARED 이거나 기존 공개 파일(public/)일 때만
-     * - 그 밖(OWNER 분류·기존 비공개 날짜 폴더·분류 못 찾음)은 없는 파일과 똑같이 FILE_NOT_FOUND
+     * - 경로의 도메인/용도 폴더로 찾은 분류가 SHARED 이거나 기존 공개 파일(public/)일 때만 허용
+     * - 그 밖(OWNER 분류/기존 비공개 날짜 폴더/분류 못 찾음)은 없는 파일과 똑같이 FILE_NOT_FOUND
      */
     public StoredFile loadShared(Long atchFileSn) {
         AtchFile atchFile = atchFileMapper.selectInUse(atchFileSn);
@@ -139,7 +139,7 @@ public class FileStore {
     }
 
     /**
-     * 분류·소유자로 저장 폴더 계산
+     * 분류/소유자로 저장 폴더 계산
      * - 소유자 종류가 분류와 다르거나 번호가 비면 프로그래머 실수라 IllegalArgumentException
      */
     private String dir(FileCategory category, FileOwner owner) {
@@ -243,3 +243,4 @@ public class FileStore {
         return name.length() > ORGNL_FILE_NM_MAX ? name.substring(name.length() - ORGNL_FILE_NM_MAX) : name;
     }
 }
+

@@ -22,7 +22,6 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [공지사항 컨트롤러]
- * - SCR-CSC-001 목록·상세
  */
 @RestController
 @RequiredArgsConstructor

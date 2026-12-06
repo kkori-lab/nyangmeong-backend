@@ -11,7 +11,7 @@ import jakarta.validation.constraints.Size;
 
 /**
  * [아이템 구매 요청]
- * - 담은 아이템 일괄 구매, 같은 아이템 중복은 하나로 처리
+ * - 담은 아이템 일괄 구매, 같은 아이템 중복은 하나로 묶음
  */
 public record ItemPurchaseRequest(@NotBlank @Size(max = 100) @AiGenerated String idmptDmndId,
         @NotEmpty List<@NotNull Long> itemSns) {

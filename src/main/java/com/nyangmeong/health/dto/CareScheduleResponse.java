@@ -5,7 +5,7 @@ import java.time.LocalDateTime;
 import com.nyangmeong.health.domain.Schedule;
 
 /**
- * [일정 등록·수정 응답]
+ * [일정 등록/수정 응답]
  */
 public record CareScheduleResponse(
         Long schdlSn,

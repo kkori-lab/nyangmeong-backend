@@ -33,9 +33,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [공동양육 초대 컨트롤러]
- * - 이메일 초대 발송·보낸 초대 (SCR-MYP-005 5-1·5-2)
- * - 받은 초대 목록 (AI 도구 — 수락·거절 카드의 초대 번호)
- * - 받은 초대 상세·수락·거절 (SCR-MYP-005 5-3~5-6)
+ * - 받은 초대 목록은 AI 도구의 수락/거절 카드가 씀
  */
 @RestController
 @RequiredArgsConstructor

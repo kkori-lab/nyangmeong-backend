@@ -5,9 +5,7 @@ import java.time.LocalDate;
 import lombok.Data;
 
 /**
- * [반복 예방 목록 행]
- * - 반복 예방 탭 (FN-HLT-005-05)
- */
+ * [반복 예방 목록 행] */
 @Data
 public class RepeatPreventionSummary {
 

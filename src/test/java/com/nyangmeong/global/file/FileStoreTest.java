@@ -25,7 +25,7 @@ import com.nyangmeong.global.setting.SystemSetting;
 import com.nyangmeong.global.setting.SystemSettingService;
 
 /**
- * [검사 - 파일 저장·읽기]
+ * [검사 - 파일 저장/읽기]
  */
 class FileStoreTest {
 

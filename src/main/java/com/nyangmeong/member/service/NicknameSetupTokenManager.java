@@ -17,9 +17,9 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [가입 직후 닉네임 설정 쿠키]
- * - 로그인 권한 없이 방금 만든 본인 회원의 닉네임 설정만 허용 : 값은 회원번호.만료시각.서명
- * - 닉네임 설정을 마치거나 로그인하면 delete 로 지운다
- * - 저장소 없이 서명으로 검증, 위조·만료면 null
+ * - 로그인 없이 방금 만든 본인 회원의 닉네임 설정만 허용, 값은 회원번호.만료시각.서명
+ * - 닉네임 설정을 마치거나 로그인하면 delete로 지움
+ * - 저장소 없이 서명으로 검증, 위조/만료면 null
  */
 @Component
 @RequiredArgsConstructor
@@ -31,7 +31,7 @@ public class NicknameSetupTokenManager {
     private final FieldCryptoService fieldCryptoService;
     private final TokenCookies tokenCookies;
 
-    /** HTTPS 에서만 전송 (운영 true) */
+    /** HTTPS에서만 전송 (운영 true) */
     @Value("${app.cookie.secure:false}")
     private boolean secure;
 
@@ -49,7 +49,8 @@ public class NicknameSetupTokenManager {
     }
 
     /**
-     * 닉네임 설정 쿠키 삭제 : 설정을 마쳤거나 로그인했으면 지운다 (남아 있으면 로그인 쿠키보다 먼저 쓰이지 않아도 30분간 다른 회원으로 쓰일 수 있다)
+     * 닉네임 설정 쿠키 삭제
+     * - 남으면 30분간 다른 회원으로 쓰일 수 있음
      */
     public ResponseCookie delete() {
         return build("", Duration.ZERO);
@@ -66,7 +67,7 @@ public class NicknameSetupTokenManager {
     }
 
     /**
-     * 요청 쿠키에서 회원번호 확인 : 없거나 위조·만료면 null
+     * 요청 쿠키에서 회원번호 확인, 없거나 위조/만료면 null
      */
     public Long resolve(HttpServletRequest request) {
         String value = tokenCookies.read(request, COOKIE_NAME);

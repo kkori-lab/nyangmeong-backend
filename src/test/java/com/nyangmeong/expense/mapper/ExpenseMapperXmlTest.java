@@ -12,8 +12,8 @@ import org.w3c.dom.NodeList;
 
 /**
  * [검사 - 지출 조건 삭제 매퍼 XML]
- * - DB에 붙지 않고 SQL 문장만 확인 (docs/convention/test.md)
- * - 제외 번호를 빼고 지우는 갱신, 제외 번호 건수 조회 (FN-MYP-030-18·19·21)
+ * - DB 없이 SQL 문장만 확인
+ * - 제외 번호 빼고 지우는 갱신, 제외 번호 건수 조회 (FN-MYP-030-18, 19, 21)
  */
 class ExpenseMapperXmlTest {
 

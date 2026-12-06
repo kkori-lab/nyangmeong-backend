@@ -12,7 +12,7 @@ import jakarta.validation.constraints.Size;
 
 /**
  * [처방약 추가 요청]
- * - careRfltYn 미전송은 주기 체크 OFF (issues 13 가정)
+ * - careRfltYn 미전송은 주기 체크 OFF
  */
 public record PrescriptionCreateRequest(
         @NotNull Long ckupRcdSn,

@@ -15,7 +15,7 @@ import com.nyangmeong.health.dto.ReceiptCheckupSummary;
 
 /**
  * [검진기록 매퍼]
- * - CKUP_RCD, CKUP_RCD_STTS_HSTRY, 삭제·반려동물 이동 시 연결 케어 항목·반복 예방 관리
+ * - CKUP_RCD, CKUP_RCD_STTS_HSTRY
  */
 @Mapper
 public interface CheckupMapper {
@@ -32,13 +32,13 @@ public interface CheckupMapper {
     CheckupResponse selectDetail(@Param("ckupRcdSn") Long ckupRcdSn, @Param("completedCd") String completedCd);
 
     /**
-     * 같은 반려동물·같은 날짜의 삭제되지 않은 병원 일정 중 가장 먼저 등록된 일정번호
+     * 같은 날짜 병원 일정 중 가장 먼저 등록된 일정번호
      */
     Long selectHospitalScheduleSn(@Param("petSn") Long petSn, @Param("ymd") LocalDate ymd,
             @Param("hospitalCd") String hospitalCd);
 
     /**
-     * 검진일 앞뒤 days 일 안의 검진기록 미연결 병원 일정 중 검진일과 가장 가까운 1건 (같으면 먼저 등록된 일정)
+     * 검진일 앞뒤 days일 안에서 검진기록이 안 붙은 병원 일정 중 가장 가까운 1건 (같으면 먼저 등록)
      */
     NearbyScheduleSummary selectNearestUnlinkedHospitalSchedule(@Param("petSn") Long petSn,
             @Param("ymd") LocalDate ymd, @Param("days") int days, @Param("hospitalCd") String hospitalCd,
@@ -78,17 +78,17 @@ public interface CheckupMapper {
             @Param("bfrSttsCd") String bfrSttsCd, @Param("aftrSttsCd") String aftrSttsCd);
 
     /**
-     * 검진기록의 처방·반복 예방으로 생긴 케어 항목 삭제 처리 (완료 기록은 유지)
+     * 검진기록의 처방/반복 예방 케어 항목 삭제 (완료 기록은 유지)
      */
     int deleteLinkedCareItems(@Param("ckupRcdSn") Long ckupRcdSn, @Param("actorId") String actorId);
 
     /**
-     * 검진기록의 반복 예방 관리 삭제 처리
+     * 검진기록의 반복 예방 삭제
      */
     int deleteLinkedRepeatPreventions(@Param("ckupRcdSn") Long ckupRcdSn, @Param("actorId") String actorId);
 
     /**
-     * 일정에 연결된 완료 검진기록 전부의 병원명·검진유형 변경 (※신규 정책)
+     * 일정에 연결된 완료 검진기록 전부의 병원명/검진유형 변경
      */
     int updateHospitalBySchedule(@Param("schdlSn") Long schdlSn, @Param("hsptlNm") String hsptlNm,
             @Param("ckupTypeCd") String ckupTypeCd, @Param("completedCd") String completedCd,

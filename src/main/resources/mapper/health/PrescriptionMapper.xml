@@ -47,7 +47,7 @@
     </sql>
 
     <select id="selectList" resultMap="prescriptionSummaryResultMap">
-        /* 처방약 목록 조회(복용중 우선·최신순) */
+        /* 처방약 목록 조회(복용중 우선/최신순) */
         SELECT P.PRSC_SN
              , P.CKUP_RCD_SN
              , P.MDCN_NM
@@ -72,7 +72,7 @@
     </select>
 
     <select id="selectListByCheckups" resultMap="prescriptionSummaryResultMap">
-        /* 검진기록들의 처방약 목록 조회(복용중 우선·최신순) */
+        /* 검진기록들의 처방약 목록 조회(복용중 우선/최신순) */
         SELECT P.PRSC_SN
              , P.CKUP_RCD_SN
              , P.MDCN_NM

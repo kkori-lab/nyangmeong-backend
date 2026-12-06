@@ -12,14 +12,14 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 /**
- * [검사 - 작성자 닉네임·프로필 사진 SQL]
+ * [검사 - 작성자 닉네임/프로필 사진 SQL]
  * - DB 없이 Mapper XML 에서 만들어지는 SQL 에 작성자 사진 번호가 있는지 확인
- * - 펫이야기 사용자 화면 쿼리가 파기 회원 표시 공통 조각(MemberDisplay)을 쓰는지 확인
- * - 탈퇴했지만 파기 전인 회원은 원래 닉네임 그대로여야 하므로 회원 상태 조건은 없어야 한다
+ * - 펫이야기 사용자 화면 쿼리가 MemberDisplay 조각을 쓰는지 확인
+ * - 탈퇴했지만 파기 전 회원은 원래 닉네임이라 회원 상태 조건이 없어야 함
  */
 class PostMapperSqlTest {
 
-    /** 파기 회원(이메일 HMAC 이 PURGED 로 시작)은 「탈퇴한 회원」·사진 없음 : MemberDisplay.xml 이 만드는 SQL */
+    /** 파기 회원은 「탈퇴한 회원」, 사진 없음 (MemberDisplay.xml SQL) */
     private static final String PURGED_NCNM = "CASE WHEN M.MBR_STTS_CD = 'USRC0003' AND M.ACNT_EML_HMAC LIKE 'PURGED%' THEN '탈퇴한 회원' ELSE M.MBR_NCNM END";
     private static final String PURGED_PHOTO = "CASE WHEN M.MBR_STTS_CD = 'USRC0003' AND M.ACNT_EML_HMAC LIKE 'PURGED%' THEN NULL ELSE M.ATCH_FILE_SN END";
 
@@ -70,7 +70,7 @@ class PostMapperSqlTest {
 
     @Test
     void 파기_판단_조건은_파기_코드가_쓰는_값과_같다() {
-        // DB 없이 값을 확인할 수 없어, 조각의 조건이 MemberPurgeService 가 파기 때 넣는 값과 어긋나지 않는지 본다
+        /** 조각 조건이 MemberPurgeService가 파기 때 넣는 값과 맞는지 확인 */
         String prefix = (String) org.springframework.test.util.ReflectionTestUtils
                 .getField(com.nyangmeong.member.service.MemberPurgeService.class, "PURGED_HMAC_PREFIX");
         assertThat(PURGED_NCNM).contains("M.MBR_STTS_CD = '"

@@ -35,8 +35,8 @@ import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Min;
 
 /**
- * [검사 - /internal/ai/tools 소수 최소·최대값]
- * - @DecimalMin·@DecimalMax는 경계를 포함하고 정수 값일 때만 min·max, @Min·@Max가 있으면 그것을 쓴다
+ * [검사 - /internal/ai/tools 소수 최소/최대값]
+ * - @DecimalMin/@DecimalMax는 경계를 포함하고 정수 값일 때만 min/max, @Min/@Max가 있으면 그것을 씀
  */
 @WebMvcTest(controllers = AiToolCatalogController.class)
 @Import({SecurityConfig.class, JwtTokenProvider.class, JwtProperties.class, TokenCookies.class,

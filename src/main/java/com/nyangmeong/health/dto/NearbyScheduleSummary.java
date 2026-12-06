@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 
 /**
  * [가까운 예정 병원 일정]
- * - 검진일 앞뒤 7일 안의 검진기록 미연결 병원 일정 (FN-HLT-002-46)
+ * - 검진일 앞뒤 7일 안의 검진기록 미연결 병원 일정
  */
 @Data
 @NoArgsConstructor

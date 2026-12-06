@@ -6,7 +6,7 @@ import com.nyangmeong.community.domain.CommunityAiCommentary;
 
 /**
  * [관리자 AI 코멘트 항목]
- * - FN-ADM-023-06 : 사용 안 함 포함
+ * - 사용 안 함 포함
  */
 public record AdminCommentarySummary(Long cmntyAiCmtrySn, LocalDate cmtryCrtrYmd, String cmtryCn, Boolean useYn) {
 

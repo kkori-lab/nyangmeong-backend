@@ -35,8 +35,8 @@ import com.nyangmeong.health.service.CareItemService;
 import com.nyangmeong.health.service.CareScheduleService;
 
 /**
- * [검사 - 일정·케어 항목 등록의 AI 매니저 도구 표시]
- * - draft_schedule·draft_care_item 칸·필수·조건부 규칙·공통코드
+ * [검사 - 일정/케어 항목 등록의 AI 매니저 도구 표시]
+ * - draft_schedule/draft_care_item 칸, 필수, 조건부 규칙, 공통코드
  */
 @WebMvcTest(controllers = {AiToolCatalogController.class, CareScheduleController.class, CareItemController.class})
 @Import({SecurityConfig.class, JwtTokenProvider.class, JwtProperties.class, TokenCookies.class,

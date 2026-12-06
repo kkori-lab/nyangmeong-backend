@@ -16,9 +16,9 @@ public class ExternalApiDailyUsage {
     private String extlApiSeCd;
     /** 호출 수 */
     private long callCnt;
-    /** 실패·시간초과 수 */
+    /** 실패/시간초과 수 */
     private long failCnt;
-    /** 평균 응답 밀리초, 응답 시간이 있는 호출만 */
+    /** 평균 응답 밀리초, 응답 시간이 있는 호출만 집계 */
     private Long avgRspnsMs;
 
     public String getExtlApiNm() {
@@ -29,3 +29,4 @@ public class ExternalApiDailyUsage {
         return ExternalApiUsageSummary.failRate(failCnt, callCnt);
     }
 }
+

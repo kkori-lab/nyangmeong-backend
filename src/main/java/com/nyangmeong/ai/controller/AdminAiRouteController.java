@@ -28,7 +28,6 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [관리자 라우팅 매핑표 컨트롤러]
- * - SCR-ADM-080 (FN-ADM-080-01·02·03)
  */
 @RestController
 @RequiredArgsConstructor

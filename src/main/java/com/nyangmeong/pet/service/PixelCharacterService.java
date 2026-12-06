@@ -49,9 +49,8 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [픽셀 캐릭터 서비스]
- * - SCR-MYP-010 : 목록·생성 작업·꾸미기(착용)·캐릭터 이미지
- * - 캐릭터 경로(/pixel-characters/{pixelCharSn})는 캐릭터의 petSn 으로 권한 검사 (docs/api/issues.md 7번)
- * - 오류 문의 접수·처리 종료는 고객센터·관리자 service 가 호출 (FN-MYP-010-23·24)
+ * - 캐릭터 경로(/pixel-characters/{pixelCharSn})는 캐릭터의 petSn으로 권한 검사
+ * - 오류 문의 접수와 종료는 고객센터/관리자 service가 호출
  */
 @Service
 @RequiredArgsConstructor
@@ -61,6 +60,7 @@ public class PixelCharacterService {
     private final PetAuthorizer petAuthorizer;
     private final FileStore fileStore;
     private final EventPublisher eventPublisher;
+    private final CaregiverInvitationService caregiverInvitationService;
 
     /**
      * 양육 반려동물별 캐릭터 목록 조회
@@ -82,8 +82,7 @@ public class PixelCharacterService {
 
     /**
      * 캐릭터 생성 작업 생성
-     * - 사진·생성은 Python, 결과는 reportSuccess 보고로 저장
-     * - 멱등 ID는 직전 작업 기준 : 동시 요청은 유일 키 충돌 -> PIXEL_CHARACTER_CREATING
+     * - 멱등 ID는 직전 작업 기준, 동시 요청은 유일 키 충돌
      */
     @Transactional
     public CharacterJobResponse createJob(Long mbrSn, Long petSn) {
@@ -138,7 +137,7 @@ public class PixelCharacterService {
             }
         }
 
-        /** 부위별 착용 유일 키(UK_HLD_ITEM_2) 충돌 방지 : 해제 먼저 */
+        /** UK_HLD_ITEM_2 충돌 방지로 해제 먼저 */
         pixelCharacterMapper.updateUnequipAll(pixelCharSn);
         if (!hldItemSns.isEmpty()) {
             pixelCharacterMapper.updateEquip(pixelCharSn, hldItemSns);
@@ -150,8 +149,7 @@ public class PixelCharacterService {
 
     /**
      * 착용 모습 대표 이미지 저장
-     * - Python이 합성한 512 PNG, 합성에 쓴 아이템이 지금 착용과 같을 때만 저장 (늦게 끝난 옛 합성 차단)
-     * - 관리자는 무료 재생성 뒤 합성으로 남의 캐릭터도 저장 (FN-MYP-010-23)
+     * - 합성에 쓴 아이템이 지금 착용과 같을 때만 저장 (늦게 끝난 옛 합성 차단)
      */
     @Transactional
     public void saveEquippedImage(Long mbrSn, boolean admin, Long pixelCharSn, EquippedImageSaveRequest req) {
@@ -182,6 +180,13 @@ public class PixelCharacterService {
      */
     @Transactional(readOnly = true)
     public StoredFile getCharacterImage(Long mbrSn, Long petSn, CharacterImagePart part) {
+        /** 초대받은 사람에겐 얼굴만 허용 */
+        if (part == CharacterImagePart.FACE && petAuthorizer.searchCaregiverPetSns(mbrSn, List.of(petSn)).isEmpty()
+                && caregiverInvitationService.isPendingInvitationRecipient(mbrSn, petSn)) {
+            StoredFile image = recipientImage(petSn);
+            return new StoredFile(CharacterSpec.cropFace(image.content()), FileExtension.PNG.getContentType(),
+                    image.orgnlFileNm());
+        }
         petAuthorizer.checkCaregiver(mbrSn, petSn);
         StoredFile image = currentImage(petSn);
         if (part == CharacterImagePart.FACE) {
@@ -214,7 +219,7 @@ public class PixelCharacterService {
     }
 
     /**
-     * 캐릭터 사진의 첨부 파일 번호 조회 : 없거나 그 캐릭터의 사진이 아니면 null
+     * 캐릭터 사진의 첨부 파일 번호, 없거나 그 캐릭터의 사진이 아니면 null
      */
     @Transactional(readOnly = true)
     public Long getPhotoAtchFileSn(Long pixelCharSn, Long charPhotoSn) {
@@ -230,9 +235,7 @@ public class PixelCharacterService {
 
     /**
      * 캐릭터 오류 확인 종료
-     * - 복원 : 바로 해제·알림, null
-     * - 무료 재생성 : 요청 상태 재생성 작업을 만들고 그 번호. 관리자 화면이 Python 재생성을 부른다
-     * - 재생성이 실패로 끝나도 오류 확인 중은 유지되어 다시 처리할 수 있다
+     * - 복원은 바로 해제하고 null, 무료 재생성은 요청 상태 작업을 만들어 그 번호
      */
     @Transactional
     public Long finishErrorCheck(Long pixelCharSn, boolean regenerate) {
@@ -260,7 +263,7 @@ public class PixelCharacterService {
         if (original == null) {
             throw new CustomException(ErrorCode.FILE_NOT_FOUND);
         }
-        /** 멱등 ID 는 직전 작업 기준 : 같은 결과로 동시에 다시 처리하면 유일 키 충돌 -> PIXEL_CHARACTER_CREATING */
+        /** 멱등 ID는 직전 작업 기준, 동시에 다시 요청하면 유일 키 충돌 */
         CharacterCreationJob job;
         try {
             job = insertRequestedJob(character.getPetSn(), character.getMbrSn(),
@@ -291,8 +294,7 @@ public class PixelCharacterService {
     }
 
     /**
-     * 생성 가능 여부 검사
-     * - 실패로 끝나 결과가 없는 캐릭터는 다시 요청 가능
+     * 실패로 끝나 결과가 없는 캐릭터는 다시 요청 가능
      */
     private void checkCreatable(PixelCharacter existing, CharacterCreationJob latest) {
         if (existing == null) {
@@ -306,16 +308,10 @@ public class PixelCharacterService {
         }
     }
 
-    /**
-     * 작업 멱등 ID
-     */
     private String idmptDmndId(Long petSn, CharacterCreationJob latest) {
         return "PET-" + petSn + "-" + (latest != null ? latest.getCharCrtJobSn() : 0);
     }
 
-    /**
-     * 생성 중 처리
-     */
     private void startJob(Long charCrtJobSn, Long mbrSn) {
         pixelCharacterMapper.updateJobStarted(charCrtJobSn, CharacterJobStatus.REQUESTED.getCode(),
                 CharacterJobStatus.CREATING.getCode());
@@ -323,9 +319,6 @@ public class PixelCharacterService {
                 CharacterJobStatus.REQUESTED, CharacterJobStatus.CREATING));
     }
 
-    /**
-     * 요청 상태 생성 작업 등록
-     */
     private CharacterCreationJob insertRequestedJob(Long petSn, Long ownerMbrSn, String idmptDmndId, Long actorMbrSn) {
         CharacterCreationJob job = new CharacterCreationJob();
         job.setPetSn(petSn);
@@ -339,9 +332,6 @@ public class PixelCharacterService {
         return job;
     }
 
-    /**
-     * 원본 사진 등록
-     */
     private void insertOriginalPhoto(Long pixelCharSn, Long charCrtJobSn, Long atchFileSn) {
         CharacterPhoto photo = new CharacterPhoto();
         photo.setPixelCharSn(pixelCharSn);
@@ -354,8 +344,7 @@ public class PixelCharacterService {
     }
 
     /**
-     * 현재 표시 이미지
-     * - 결과가 없거나 오류 확인 중이면 종별 기본 캐릭터
+     * 결과가 없거나 오류 확인 중이면 종별 기본 캐릭터
      */
     private StoredFile currentImage(Long petSn) {
         PixelCharacter character = pixelCharacterMapper.selectByPetSn(petSn);
@@ -373,8 +362,20 @@ public class PixelCharacterService {
     }
 
     /**
-     * 종별 기본 캐릭터 이미지
+     * 초대받는 사람용 이미지, 생성 결과 사진 (없으면 종별 기본 캐릭터)
      */
+    private StoredFile recipientImage(Long petSn) {
+        PixelCharacter character = pixelCharacterMapper.selectByPetSn(petSn);
+        if (character != null && !character.isUnderReview()) {
+            CharacterPhoto current = pixelCharacterMapper.selectCurrentPhoto(character.getPixelCharSn());
+            if (current != null) {
+                return fileStore.load(current.getAtchFileSn());
+            }
+        }
+        PetProfileSummary pet = pixelCharacterMapper.selectPetProfile(petSn);
+        return defaultImage(CharacterDefaultImage.from(pet != null ? pet.getPetSeCd() : null));
+    }
+
     private StoredFile defaultImage(CharacterDefaultImage image) {
         try (InputStream in = new ClassPathResource(image.getPath()).getInputStream()) {
             return new StoredFile(in.readAllBytes(), FileExtension.PNG.getContentType(), image.getPath());
@@ -383,9 +384,6 @@ public class PixelCharacterService {
         }
     }
 
-    /**
-     * 캐릭터 조회
-     */
     private PixelCharacter getCharacterOrThrow(Long pixelCharSn) {
         PixelCharacter character = pixelCharacterMapper.selectPixelCharacter(pixelCharSn);
         if (character == null) {
@@ -394,11 +392,9 @@ public class PixelCharacterService {
         return character;
     }
 
-    /**
-     * 상세 응답 조립
-     */
     private PixelCharacterResponse toResponse(PixelCharacter character) {
         CharacterCreationJob job = pixelCharacterMapper.selectLatestJob(character.getPetSn());
         return PixelCharacterResponse.from(character, job, pixelCharacterMapper.selectHeldItems(character.getPixelCharSn()));
     }
 }
+

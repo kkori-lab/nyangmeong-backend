@@ -44,7 +44,7 @@ import com.nyangmeong.global.security.jwt.TokenCookies;
 
 /**
  * [검사 - /internal/ai/conversations API]
- * - 회원은 쿠키 인증 주체로만 정하고 요청 값으로 받지 않음
+ * - 회원은 쿠키 인증 주체로만 정하고 요청 값으로 안 받음
  */
 @WebMvcTest(controllers = AiConversationController.class)
 @Import({SecurityConfig.class, JwtTokenProvider.class, JwtProperties.class, TokenCookies.class,

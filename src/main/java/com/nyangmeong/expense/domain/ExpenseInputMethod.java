@@ -5,7 +5,7 @@ import java.util.Arrays;
 /**
  * [가계부 입력방식 코드]
  * - MYPG06 (EXPND.EXPND_INPT_MTH_CD)
- * - 영수증 인식 실패 뒤 직접 입력은 DIRECT + 영수증 연결
+ * - 영수증 인식 실패 뒤 직접 입력은 DIRECT, 영수증도 연결
  */
 public enum ExpenseInputMethod {
     DIRECT("MYPC0019"),

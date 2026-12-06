@@ -224,7 +224,7 @@
     </insert>
 
     <update id="deleteLinkedCareItems">
-        /* 검진기록의 처방·반복 예방 케어 항목 삭제 처리 */
+        /* 검진기록의 처방/반복 예방 케어 항목 삭제 */
         UPDATE CARE_ARTCL
            SET DEL_YN   = 'Y'
              , MDFR_ID  = #{actorId}
@@ -249,7 +249,7 @@
     </update>
 
     <update id="updateHospitalBySchedule">
-        /* 일정에 연결된 완료 검진기록 전부의 병원명·검진유형 변경 (※신규 정책) */
+        /* 일정에 연결된 완료 검진기록 전부의 병원명/검진유형 변경 */
         UPDATE CKUP_RCD
            SET HSPTL_NM     = #{hsptlNm}
              , CKUP_TYPE_CD = #{ckupTypeCd}
@@ -261,7 +261,7 @@
     </update>
 
     <update id="deleteByPetSn">
-        /* 반려동물의 검진기록 전체 삭제 (반려동물 삭제, 연결 일정 삭제 여부와 무관) */
+        /* 반려동물의 검진기록 전체 삭제 (반려동물 삭제) */
         UPDATE CKUP_RCD C
           JOIN SCHDL S
             ON S.SCHDL_SN = C.SCHDL_SN

@@ -27,20 +27,20 @@ import com.nyangmeong.member.service.MemberSuspensionService;
 import lombok.RequiredArgsConstructor;
 
 /**
- * [게시글·댓글·채팅 상대 신고 서비스]
- * - SCR-CMU-001 신고 접수, 실종센터·펫돌봄 상세도 같이 사용
- * - 누적 신고가 기준(SYS_STNG.BLIND_DCLR_ACML_CNT)에 닿으면 글은 블라인드, 댓글은 삭제 처리
- * - 채팅 상대 신고 : 방의 상대 회원이 대상, 같은 방은 한 번만, 접수 신고자 수가 기준에 닿으면 7일 자동 정지
+ * [게시글/댓글/채팅 상대 신고 서비스]
+ * - 실종센터/펫돌봄 상세에서도 같이 씀
+ * - 누적 신고가 기준(SYS_STNG.BLIND_DCLR_ACML_CNT)에 닿으면 글은 블라인드, 댓글은 삭제
+ * - 채팅 상대 신고는 방의 상대 회원이 대상, 같은 방은 한 번만, 접수 신고자 수가 기준에 닿으면 7일 자동 정지
  */
 @Service
 @RequiredArgsConstructor
 public class ReportService {
 
-    /** PST_STTS_HSTRY.CHG_RSN : 처리자 없는 이 사유가 자동 블라인드 표시 */
+    /** PST_STTS_HSTRY.CHG_RSN, 처리자 없는 이 사유가 자동 블라인드 표시 */
     public static final String AUTO_BLIND_RSN = "신고 누적";
-    /** DCLR_STTS_HSTRY.CHG_RSN : CMNT 에 구분 컬럼이 없어 이 이력으로 자동 삭제 판별 */
+    /** DCLR_STTS_HSTRY.CHG_RSN, CMNT 에 구분 컬럼이 없어 이 이력으로 자동 삭제 판별 */
     public static final String AUTO_DELETE_RSN = "신고 누적 자동 삭제";
-    /** MBR_STTS_HSTRY.CHG_RSN : 채팅 상대 신고 누적 자동 정지 */
+    /** MBR_STTS_HSTRY.CHG_RSN, 채팅 상대 신고 누적 자동 정지 */
     public static final String AUTO_SUSPEND_RSN = "신고 누적";
     /** 채팅 상대 신고 누적 자동 정지 일수 */
     static final int AUTO_SUSPEND_DAY_CNT = 7;
@@ -70,7 +70,7 @@ public class ReportService {
             return createChatReport(mbrSn, req);
         }
         boolean isPost = req.pstSn() != null;
-        /** 자기 글·댓글은 신고할 수 없다 : 화면은 버튼을 숨기지만 API 직접 호출도 막는다 (사람 요청 2026-11-25) */
+        /** 자기 글/댓글은 신고 불가, 화면은 버튼을 숨기지만 API 직접 호출도 막음 */
         if (mbrSn.equals(findWriterMbrSn(isPost, req))) {
             throw new CustomException(ErrorCode.REPORT_SELF_NOT_ALLOWED);
         }
@@ -103,7 +103,7 @@ public class ReportService {
     }
 
     /**
-     * 신고 대상 글·댓글의 작성자 회원 번호 (정상 글·있는 댓글만, 아니면 404)
+     * 신고 대상 글/댓글의 작성자 회원 번호 (정상 글/있는 댓글만)
      */
     private Long findWriterMbrSn(boolean isPost, ReportCreateRequest req) {
         if (isPost) {
@@ -122,7 +122,7 @@ public class ReportService {
 
     /**
      * 채팅 상대 신고 접수
-     * - 참여자(나간 사람 포함)만, 대상은 방의 상대 회원 (보호자면 지원자, 지원자면 보호자)
+     * - 나간 사람 포함 참여자만 가능, 대상은 방의 상대 회원
      */
     private ReportResponse createChatReport(Long mbrSn, ReportCreateRequest req) {
         ChatRoomDetail room = chatRoomGuard.getRoom(mbrSn, req.otoChatRoomSn());
@@ -157,8 +157,8 @@ public class ReportService {
 
     /**
      * 채팅 상대 신고 누적 자동 정지
-     * - 접수 신고만 셈 : 관리자가 처리·반려하면 다시 0부터, 해제 직후 재정지 방지
-     * - 정지할 수 없는 회원(이미 정지·관리자)은 건너뜀
+     * - 접수 신고만 셈, 관리자가 처리/반려하면 다시 0부터 (해제 직후 재정지 방지)
+     * - 이미 정지/관리자인 회원은 건너뜀
      */
     private void applyMemberAccumulation(Long trgtMbrSn) {
         long limit = systemSettingService.get().getBlindDclrAcmlCnt();
@@ -169,8 +169,8 @@ public class ReportService {
     }
 
     /**
-     * 누적 신고 기준 도달 시 자동 처리
-     * - 반려 제외 : 복구한 대상이 새 신고 1건에 다시 숨겨지지 않게
+     * 누적 신고가 기준에 닿으면 자동 블라인드/삭제
+     * - 반려한 신고는 제외, 복구한 대상이 새 신고 1건에 다시 숨겨지지 않게
      */
     private void applyAccumulation(boolean isPost, ReportCreateRequest req, Long dclrSn) {
         long limit = systemSettingService.get().getBlindDclrAcmlCnt();

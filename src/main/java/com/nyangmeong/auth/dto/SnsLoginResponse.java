@@ -4,11 +4,11 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 
 /**
  * [SNS 로그인 응답]
- * - snsLoginRslt 에 따라 쓰는 필드가 다르다 (나머지는 null 이라 응답에서 빠진다)
- *   LOGIN : ncnmReguide·mbrNcnm, 로그인 쿠키가 함께 내려간다
- *   SIGNUP_REQUIRED : snsOffrCd·acntEml·mblTelno·ageCnfrmd·signupTkn
- *   EMAIL_DUPLICATE : acntEml
- *   RECOVERY_AVAILABLE : acntEml, 기존 이메일 복구 흐름으로 이어진다
+ * - snsLoginRslt에 따라 쓰는 필드가 다르고 나머지는 null이라 응답에서 빠짐
+ *   LOGIN은 ncnmReguide/mbrNcnm, 로그인 쿠키가 함께 내려감
+ *   SIGNUP_REQUIRED는 snsOffrCd/acntEml/mblTelno/ageCnfrmd/signupTkn
+ *   EMAIL_DUPLICATE는 acntEml
+ *   RECOVERY_AVAILABLE은 acntEml, 기존 이메일 복구 흐름으로 이어짐
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public record SnsLoginResponse(String snsLoginRslt, Boolean ncnmReguide, String mbrNcnm, String snsOffrCd,

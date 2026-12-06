@@ -45,9 +45,8 @@ import com.nyangmeong.health.service.PrescriptionService;
 import com.nyangmeong.health.service.RepeatPreventionService;
 
 /**
- * [검사 - 건강 등록·종료 AI 카드 도구]
- * - draft_checkup·draft_prescription·draft_etc_inspection·draft_repeat_prevention : 칸·필수·코드·조건부 규칙
- * - end_observation_item·cancel_last_dose : 본문 없이 경로 칸만
+ * [건강 등록/종료 AI 카드 도구]
+ * - end_observation_item, cancel_last_dose는 본문 없이 경로 칸만 있음
  */
 @WebMvcTest(controllers = {AiToolCatalogController.class, CareScheduleController.class, CareItemController.class,
         DailyHealthRecordController.class, CheckupController.class, CheckupAttachmentController.class,
@@ -210,3 +209,4 @@ class HealthCreateAiToolCatalogTest {
                 .andExpect(jsonPath(t + ".params.*", hasSize(2)));
     }
 }
+

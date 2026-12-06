@@ -14,7 +14,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [관리자 대시보드 컨트롤러]
- * - SCR-ADM-001 (FN-ADM-001-01·02·03) : 관리자 권한은 SecurityConfig가 /api/admin/** 로 검사
+ * - 관리자 권한은 SecurityConfig가 /api/admin/**로 검사
  */
 @RestController
 @RequiredArgsConstructor

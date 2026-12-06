@@ -2,7 +2,7 @@ package com.nyangmeong.expense.domain;
 
 /**
  * [처방 상태 코드]
- * - HLTG06 (PRSC.PRSC_STTS_CD), 영수증 약품 행 기본값 (FN-AIM-009-04)
+ * - HLTG06 (PRSC.PRSC_STTS_CD), 영수증 약품 행 기본값
  */
 public enum PrescriptionStatus {
     TAKING("HLTC0010"),

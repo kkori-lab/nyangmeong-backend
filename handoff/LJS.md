@@ -2,15 +2,30 @@
 
 ## 지금 하는 것
 
-SCR-AIM-012 AI 일정 생성 확인 · 멀티모달 GET 나머지 파일 6개 — 끝 (2026-12-01). 파일을 돌려주는 사용자용 GET 6개에 READ `@AiTool`(`response: "file"`): `get_checkup_attachment_file`(health, 이미지 또는 PDF)·`get_receipt_image`(expense)·`get_inquiry_image`(support)·`get_pet_character_image`·`get_item_image`(pet)·`get_shared_file`(support, `/api/files/{atchFileSn}`). 검증 `통과`(1회차, 도구 133개 중 file 7개), 사람 확인 2026-12-01. PDF는 ai 실행기가 image/*가 아니면 READ 실패로 돌린다(ai-95, 사람 결정)
+코드 튜터 전체 흐름도 — 구현 중 (승인 2026-12-04 15:45, 시작 2026-12-04 15:43)
+
+화면 ID 없음(팀 도구 `.claude/mods/nyangmeong-tutor`, 0.4.0 → 0.5.0). 프론트·ai 저장소 변경 없음, 프론트 연결 없음. 사람 요청 2026-12-04 "흐름 보기가 어렵다 → 전체 흐름도 하나 추가".
+
+- 화면 상태: `Chain.view`(`'flow' | 'stage'`, 없으면 `'stage'`로 읽어 옛 저장값과 호환). `tutor_chain`을 부르면 `'flow'`로 시작, `tutor_focus`를 부르면 `'stage'`. 전체 흐름 화면에서 [단계 읽기 ▶](n)은 1단계로, 단계 화면 머리 줄 [전체 흐름](o)은 흐름도로. 소스 보기 중에는 흐름도를 그리지 않는다 — 바꿀 파일: `hooks/register.tsx`(상태·버튼·`goStage`), `types/index.d.ts` / 완료 조건 `명령:` mod 테스트(`claude plugin test .claude/mods/nyangmeong-tutor`) 전부 통과 + `./gradlew build -q` 0
+- 흐름도 그리기(입력 칸 추가 없음, 지금 `stages`·`io`·`arrow`에서 만든다): 머리 줄에 체인에 나오는 저장소만 고정 순서(프론트·AI 서버·백엔드·DB)로 세로 줄(`│`)을 세운다. 단계마다 그 레인 줄 위에 `● 2. AI 제목` 메모 한 줄. 레인이 바뀌는 단계 사이에 화살표 한 줄(`├──────▶│`, 왼쪽→오른쪽이든 반대든)과 그 위 이름 줄 = 다음 단계 `io.head`(http·sql), 없으면 앞 단계 마지막 박스 `arrow`. 마지막 레인이 첫 레인과 다르면 첫 레인으로 돌아오는 점선 `◀┄┄┄` 화살표 한 줄(이름은 `응답`). 단계 메모 줄은 눌러서 그 단계로 간다(`plain` 버튼). 레인 칸 폭은 패널 폭 ÷ 레인 수(최소 8칸), 이름이 길면 다음 줄로 넘긴다(자르지 않음) — 바꿀 파일: `hooks/register.tsx` / 완료 조건 `명령:` 새 테스트 `hooks/flow.test.tsx`: 체인 직후 패널에 레인 머리(`프론트`·`백엔드`·`DB`, 없는 `AI 서버`는 없음), 단계 메모, 레인이 바뀌는 곳 화살표와 `POST /api/logs` 이름, 돌아오는 `◀` 화살표가 보이고 코드 박스는 안 보인다. 메모를 누르면 그 단계 화면, [전체 흐름]으로 돌아온다, `tutor_focus` 뒤엔 단계 화면. `화면:` 튜터로 한 기능을 띄워 첫 화면이 흐름도
+- 기존 테스트: 체인 직후 단계 화면을 기대하는 `stages.test.tsx`·`register.test.tsx`는 체인 뒤 `tutor_focus`(stage 0)를 한 줄 넣어 단계 화면에서 확인하도록 고친다(기대값은 그대로)
+- 글자 요약(`asText`)에 `전체 흐름:` 줄들(`프론트 → AI 서버: POST /ai/conversations`)을 큰 흐름 줄 아래에 — 완료 조건 `명령:` 테스트에서 결과 글자 확인
+- SKILL.md: 4-6 채팅 3줄 뒤 "패널 첫 화면은 전체 흐름도" 안내, 레인이 바뀌는 단계에는 `io.head`(메서드·경로·SQL)를 꼭 넣는다(흐름도 화살표 이름이 된다), 5절 첫 `tutor_focus`가 단계 화면으로 넘긴다, 7절 마무리에서 `tutor_focus` 없이 [전체 흐름](o)으로 다시 볼 수 있다고 안내. README 패널 모양 0.5.0 줄, `plugin.json` 0.5.0 — 완료 조건 `화면:` 튜터 실행 시 흐름도가 먼저 뜬다
+
+### 추가 요청
+
+| 추가-1 | `hooks/register.tsx`, `hooks/flow.test.tsx`, `skills/tutor/SKILL.md`, `README.md` | `명령:` mod 테스트 통과(흐름도 화면에 [단계 읽기 ▶] 버튼이 없고, 흐름도 아래에 단계마다 `1. 이름 — desc` 번호 붙은 글이 보인다. 단계 이동은 흐름도의 단계 메모를 눌러서) + `./gradlew build -q` 0 | 요청 2026-12-04 15:55 "단계 읽기 버튼을 없애고 텍스트만 두고 하단에 각 단계별로 넘버링해서 텍스트로 정리, 각 단계는 흐름도에서 클릭해서 갈 수 있다" |
+
+새 의존성: 없음
 
 ## 다음에 할 것
 
+- 코드 튜터 0.4.0 머지 뒤(사람): 각자 튜터 실행 → 최신화 안내 → `/reload-plugins`. 이 PC는 설치 캐시 0.3.0 폴더를 작업본으로 덮어써 확인했다(머지 뒤 자동 최신화로 바뀜). PR #343 병합됨
 - SCR-AIM-012 파일 GET 6개 연결 남음: ai 세션(ai-95) — `tool_prompts.yaml` 6개 설명(PDF 첨부는 열 수 없음, `part`는 full·face)·`tools.snapshot.json`. PR을 올리면 ai-95에 브랜치·PR 번호를 알린다. PR 본문에 알림: JAJ(`CheckupAttachmentController.getFile`)·SJM(`ReceiptController.getImage`·`PetCharacterController.getCharacterImage`·`ItemController.getImage`)·KSJ(`InquiryController.getImage`)에 `@AiTool` 한 줄, 경로·응답 변경 없음. 관찰 사진 `get_observation_photo`는 ai 연결 끝(2026-12-01, ai-95)
 - SCR-AIM-012 받은 공동양육 초대 읽기 도구 연결 남음: ai 세션 `data/tool_prompts.yaml` `list_received_caregiver_invitations` 설명·`tools.snapshot.json`·`tool_eval` T135(수락·거절 카드가 이 도구로 초대 번호를 얻는다, 응답 `ReceivedCaregiverInvitationSummary` — `docs/api/pet.md`). PR 본문에 SJM 알림: pet 도메인 컨트롤러·서비스·매퍼에 받은 초대 목록 메서드 하나씩 추가, 기존 메서드 변경 없음
 - 라우팅 플레이스 행 연결 남음: 공용 DB에 기준 데이터 변경 절 v0.15 (3) UPDATE 2개 실행(사람, 병합 뒤. 화면 ID·화면 이름으로 찾음 — 공용 DB 순서 값은 5·27로 바뀌어 있음. 이미 실행했으면 이 줄을 지운다), ai 저장소 `data/routes.snapshot.json` 갱신(ai 세션)
 - AI 매니저 대응 범위 다음(사람 결정 2026-11-26·27): 도메인별 쓰기 카드 후보를 도메인마다 /start(pet은 2026-11-27 8개 끝·메인 바로가기 저장은 최상위 배열이라 뺌, health는 2026-11-27 6개 끝, 나머지 health 후보 8개는 뺌, place는 2026-11-27 즐겨찾기 저장 1개 끝, support 1:1 문의 쓰기 3개는 뺌(사람 2026-11-27). 회원은 2026-11-27 닉네임·프로필 사진 2개 끝(휴대전화번호는 뺌). 가계부 여러 건·조건 전체 삭제는 2026-11-27 끝(쿼리 번호 목록 칸), 남은 쓰기 카드 후보 없음. JAJ에게 표시·400 칸 이름만 바뀌었다고 알린다. 프론트 `milestones/LJS.md`에 `건강 등록·종료 카드 실행 확인 — 대기` 절 넣음. 서비스 400 칸 이름 포함, 남의 도메인은 담당과 먼저). 알림 설정 저장 카드는 2026-11-27 끝(enum 칸 `values`). 멀티모달 GET 7개는 2026-12-01 끝(채팅 사진·관리자·내부 파일 GET은 뺌). 채팅 읽기·`GET /members/me`는 일부러 뺌(상대 회원 글·복호화 개인정보). 표의 뺌(인증·탈퇴·비밀번호·이메일 변경·채팅 쓰기·신고·차단·좋아요·커뮤니티 글·댓글 쓰기·펫돌봄 거래 단계)에는 붙이지 않는다
-- 사람(공용 DB 적용, 발표 2026-12-08의 3~4일 전): README "시연용 시드 데이터" 11단계대로(아이템은 판매 중 58~87이 남는다, 2026-12-01). 로컬 확인용 `nyangmeong_check`는 확인 뒤 DROP. 먼저 팀에 알린다(테스트 계정 201~216의 반려동물·글이 새 데이터로 바뀌고 가짜 장소 512곳이 지워진다), 공용 DB 전체 mysqldump 백업
+- 공용 DB 시드 적용함(2026-12-03 11:41~11:49, 백업 뒤 seedClean·seedData 종료 0). 남은 README 적용 순서: 9 캐릭터, 10 사진, 11 FAQ 51. 시드가 fixed-accounts의 관리자 비밀번호를 fixed-password로 바꿔 랜딩 [관리자 로그인](프론트 데모 비밀번호는 app.seed.password 값)이 막혔다 → 사람이 시드 전 해시로 되돌림. 이 PC 로컬 설정은 fixed-accounts에서 관리자를 뺐다. 팀 공유 설정도 같은 문제(관리자를 빼거나 프론트 데모 관리자 비밀번호를 맞춘다) — 디스코드 공유본 고칠지 정하기(아이템은 판매 중 58~87이 남는다, 2026-12-01). 로컬 확인용 `nyangmeong_check`는 확인 뒤 DROP. 먼저 팀에 알린다(테스트 계정 201~216의 반려동물·글이 새 데이터로 바뀌고 가짜 장소 512곳이 지워진다), 공용 DB 전체 mysqldump 백업
 - 정하기(사람): 남긴 테스트 계정 닉네임(냥멍44975548·bbbbbbbbbb·냥멍TEST·dev60 등)이 주인공 알림·댓글에 보인다. 시연 전에 바꿀지
 - 도메인별 시드 확인 요청(PR에서): member YAY, pet·expense SJM, health JAJ, community·support KSJ
 - 정리(사람): 로컬 확인용 DB `nyangmeong_demo_seed`·`nyangmeong_seedcheck`와 로컬에 받은 공용 DB 덤프(암호문 있음)를 지운다

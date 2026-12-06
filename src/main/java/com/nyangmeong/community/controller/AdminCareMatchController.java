@@ -22,8 +22,8 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [관리자 펫돌봄 거래 컨트롤러]
- * - SCR-ADM-022 (FN-ADM-022-01·02), 채팅 내용 비노출 (FN-ADM-022-03)
- * - 완료 사진은 비공개 저장이라 관리자만 이 경로로 연다
+ * - 채팅 내용은 노출 안 함
+ * - 완료 사진은 비공개 저장이라 관리자만 이 경로로 열람
  */
 @RestController
 @RequiredArgsConstructor

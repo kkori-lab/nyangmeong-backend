@@ -16,7 +16,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [AI 라우팅 매핑표 내부 API 컨트롤러]
- * - /internal/ai/routes : Python AI 서버가 사용자 쿠키를 그대로 넘겨 호출 (FN-ADM-080-04, docs/api/ai.md)
+ * - /internal/ai/routes, Python AI 서버가 사용자 쿠키를 그대로 넘겨 호출
  */
 @RestController
 @RequestMapping("/internal/ai/routes")

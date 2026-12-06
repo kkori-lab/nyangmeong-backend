@@ -23,8 +23,8 @@ import com.nyangmeong.member.mapper.MemberMapper;
 
 /**
  * [검사 - 회원탈퇴]
- * - 문구가 완전히 같을 때만 상태 변경·이력·세션 폐기, 다르면 아무것도 바꾸지 않는다
- * - 정상 회원이 아니면(바뀐 행 0) MEMBER_INACTIVE 이고 이력도 세션 폐기도 하지 않는다
+ * - 문구가 완전히 같을 때만 상태 변경/이력/세션 폐기
+ * - 정상 회원이 아니면 MEMBER_INACTIVE, 이력도 세션 폐기도 안 함
  */
 class MemberWithdrawServiceTest {
 

@@ -37,7 +37,7 @@ import com.nyangmeong.notification.service.NotificationService;
 
 /**
  * [검사 - 알림 설정 저장 AI 도구]
- * - draft_notification_settings : PUT 본문 8칸 모두 필수, leadTimes는 enum 값 목록
+ * - draft_notification_settings: PUT 본문 8칸 모두 필수, leadTimes는 enum 값 목록
  */
 @WebMvcTest(controllers = {AiToolCatalogController.class, NotificationController.class,
         NotificationSettingController.class})

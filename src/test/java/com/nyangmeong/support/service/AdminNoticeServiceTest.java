@@ -36,7 +36,7 @@ import com.nyangmeong.support.dto.AdminNoticeUpdateRequest;
 import com.nyangmeong.support.mapper.NoticeMapper;
 
 /**
- * [검사 - 관리자 공지 목록·등록·알림 발송·수정]
+ * [검사 - 관리자 공지 목록/등록/알림 발송/수정]
  */
 class AdminNoticeServiceTest {
 
@@ -64,7 +64,7 @@ class AdminNoticeServiceTest {
         return notice;
     }
 
-    /** insert 가 번호를 채우고 단건 조회가 그 공지를 돌려주게 한다 */
+    /** insert가 번호를 채우고 단건 조회가 그 공지를 돌려주게 함 */
     private void givenInsert(Long sn) {
         doAnswer(invocation -> {
             ((Notice) invocation.getArgument(0)).setNtcMttrSn(sn);

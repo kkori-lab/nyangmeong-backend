@@ -13,9 +13,9 @@ import lombok.extern.slf4j.Slf4j;
 
 /**
  * [반려동물 등록 직후 케어미션 출제]
- * - PetCreatedEvent 를 등록 트랜잭션이 커밋된 뒤 받아 그날 미션을 바로 출제 (SCR-MYP-003)
- * - 새 트랜잭션(REQUIRES_NEW)에서 출제하고 예외는 로그만 남김 : 정각 배치와 겹쳐 UK_DAY_MSN_1 에 걸려도 등록은 성공, 못 채운 미션은 다음 정각 배치가 채움
- * - 새 반려동물은 관찰 항목이 없으므로 관찰 중 여부는 false (health 는 윗층이라 부르지 않음)
+ * - 등록 트랜잭션 커밋 뒤 PetCreatedEvent를 받아 새 트랜잭션(REQUIRES_NEW)에서 출제
+ * - 예외는 로그만 남김, 정각 배치와 겹쳐 UK_DAY_MSN_1에 걸려도 등록은 성공
+ * - 새 반려동물은 관찰 항목이 없어 관찰 중 여부는 false
  */
 @Slf4j
 @Component

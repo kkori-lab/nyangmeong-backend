@@ -9,8 +9,8 @@ import jakarta.validation.constraints.Size;
 
 /**
  * [1:1 문의 작성 요청]
- * - multipart/form-data, 이미지 최대 10개 (FN-CSC-003-06·08·09)
- * - pixelCharSn·charPhotoSn 이 있으면 캐릭터 오류 문의 (FN-CSC-003-10)
+ * - multipart/form-data, 이미지 최대 10개
+ * - pixelCharSn/charPhotoSn이 있으면 캐릭터 오류 문의
  */
 public record InquiryCreateRequest(
         @NotBlank String inqryTypeCd,

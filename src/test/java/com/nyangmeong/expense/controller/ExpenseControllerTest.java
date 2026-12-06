@@ -52,7 +52,7 @@ import com.nyangmeong.global.security.jwt.JwtTokenProvider;
 import com.nyangmeong.global.security.jwt.TokenCookies;
 
 /**
- * [검사 - 가계부 지출 등록·중복 확인·통계·목록·수정·삭제 API]
+ * [검사 - 가계부 지출 등록/중복 확인/통계/목록/수정/삭제 API]
  */
 @WebMvcTest(controllers = ExpenseController.class)
 @Import({SecurityConfig.class, JwtTokenProvider.class, JwtProperties.class, TokenCookies.class,

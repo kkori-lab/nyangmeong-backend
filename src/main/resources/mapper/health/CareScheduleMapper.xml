@@ -298,7 +298,7 @@
     </update>
 
     <update id="updateScheduleHospital">
-        /* 검진기록 저장에 맞춰 연결 일정의 병원명·검진유형 변경 (※신규 정책) */
+        /* 검진기록 저장에 맞춰 연결 일정의 병원명/검진유형 변경 */
         UPDATE SCHDL
            SET HSPTL_NM     = #{hsptlNm}
              , CKUP_TYPE_CD = #{ckupTypeCd}
@@ -319,7 +319,7 @@
     </update>
 
     <update id="updateLinkedCareItemsPet">
-        /* 일정에 연결된 투약 항목의 반려동물 변경, 새 반려동물에서는 고른 적 없는 상태로 시작 (※신규 정책) */
+        /* 일정에 연결된 투약 항목의 반려동물 변경, 새 반려동물에서는 고른 적 없는 상태로 시작 */
         UPDATE CARE_ARTCL
            SET PET_SN        = #{petSn}
              , INDCT_YN      = NULL

@@ -27,8 +27,8 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [아이템 서비스]
- * - 아이템 이미지 = 상점 공용 자원, 반려동물 권한 검사 없음
- * - SCR-MYP-011 상점 : 캐릭터 단위 보유·구매, 주양육자 전용 (FN-MYP-011-06)
+ * - 아이템 이미지는 상점 공용 자원이라 반려동물 권한 검사 없음
+ * - 상점은 캐릭터 단위 보유/구매, 주양육자 전용
  */
 @Service
 @RequiredArgsConstructor
@@ -106,8 +106,8 @@ public class ItemService {
     }
 
     /**
-     * 아이템을 아직 안 구운 캐릭터 페이지 조회 (관리자만, page 0부터)
-     * - Python 전체 굽기가 마지막 페이지까지 읽는다 (FN-ADM-070-02)
+     * 아이템을 아직 안 구운 캐릭터 페이지 (관리자만, page 0부터)
+     * - Python 전체 굽기가 마지막 페이지까지 읽음
      */
     @Transactional(readOnly = true)
     public BakeTargetPageResponse searchBakeTargets(boolean admin, Long itemSn, int page) {
@@ -126,8 +126,7 @@ public class ItemService {
     }
 
     /**
-     * 꾸밀 캐릭터 존재·주양육자 검사
-     * - 구매는 오류 확인 중(기본 캐릭터 대체) 캐릭터 불가
+     * 구매는 오류 확인 중인 캐릭터 불가 (기본 캐릭터 대체)
      */
     private void checkDecoratable(Long mbrSn, Long pixelCharSn, boolean checkUnderReview) {
         PixelCharacter character = pixelCharacterMapper.selectPixelCharacter(pixelCharSn);
@@ -141,7 +140,7 @@ public class ItemService {
     }
 
     /**
-     * 구매 원장 메모 : "아이템 구매 · 이름, 이름" (PNT_GNLGR.MEMO_CN 1000자)
+     * 구매 원장 메모, PNT_GNLGR.MEMO_CN 1000자 이내
      */
     static String purchaseMemo(List<ShopItemSummary> items) {
         String memo = PURCHASE_MEMO_PREFIX

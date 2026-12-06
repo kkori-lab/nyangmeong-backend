@@ -7,7 +7,7 @@ import lombok.Data;
 
 /**
  * [관찰회차 VO]
- * - OBSRV_CYCL 1:1 (회차 번호는 저장하지 않고 조회 때 관찰일 순으로 매긴다)
+ * - OBSRV_CYCL 1:1, 회차 번호는 저장 안 하고 조회 때 관찰일 순으로 매김
  */
 @Data
 public class ObservationCycle {

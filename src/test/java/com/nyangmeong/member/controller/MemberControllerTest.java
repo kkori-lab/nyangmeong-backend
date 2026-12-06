@@ -75,10 +75,9 @@ import jakarta.servlet.http.Cookie;
 
 /**
  * [검사 - 회원 API]
- * - 가입은 로그인 쿠키 없이 201 + 닉네임 설정 쿠키만 / 입력 오류는 서비스까지 가지 않는다
- * - 닉네임 설정은 로그인 회원 또는 닉네임 설정 쿠키만 / 둘 다 없으면 401
- * - 쿠키는 실제 NicknameSetupTokenManager 로 발급·검증한다
- * - 비밀번호 확인·변경은 로그인 회원만 / 필수값·형식 오류는 서비스까지 가지 않고 / 변경 성공 시 요청한 기기에 새 세션을 준다
+ * - 가입은 로그인 쿠키 없이 201과 닉네임 설정 쿠키만, 입력 오류는 서비스까지 안 감
+ * - 닉네임 설정은 로그인 회원 또는 닉네임 설정 쿠키만, 쿠키는 실제 NicknameSetupTokenManager로 발급/검증
+ * - 비밀번호 확인/변경은 로그인 회원만, 변경 성공 시 요청한 기기에 새 세션
  */
 @WebMvcTest(controllers = MemberController.class)
 @Import({SecurityConfig.class, JwtTokenProvider.class, JwtProperties.class, TokenCookies.class,

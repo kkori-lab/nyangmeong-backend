@@ -11,8 +11,8 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [반려동물 권한 검사]
- * - 서비스 메서드 첫 줄에서 호출 (docs/convention/service.md)
- * - 양육자 = 주양육자(PCG) 또는 공동양육자(CCG), 연동 해제·삭제된 반려동물 제외
+ * - 서비스 메서드 첫 줄에서 호출
+ * - 양육자 = 주양육자(PCG) 또는 공동양육자(CCG), 연동 해제/삭제된 반려동물 제외
  */
 @Component
 @RequiredArgsConstructor

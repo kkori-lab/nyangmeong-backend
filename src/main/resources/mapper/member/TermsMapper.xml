@@ -148,7 +148,6 @@
         )
     </insert>
 
-    <!-- ===== 관리자 약관 (SCR-ADM-051) ===== -->
 
     <resultMap id="adminTermsSummaryResultMap" type="com.nyangmeong.member.dto.AdminTermsSummary">
         <id     column="TRMS_SN"            property="trmsSn" />
@@ -173,7 +172,7 @@
 
     <!-- TRMS 는 DEL_YN 없음 -->
     <select id="selectAdminCurrentList" resultMap="adminTermsSummaryResultMap">
-        /* 관리자 약관 목록 : 종류별 사용 중 버전 */
+        /* 관리자 약관 목록, 종류별 사용 중 버전 */
         SELECT TRMS_SN
              , TRMS_FIX_IDNTF_KEY
              , TRMS_VER_ID
@@ -187,7 +186,7 @@
     </select>
 
     <select id="selectAdminHistory" resultMap="adminTermsSummaryResultMap">
-        /* 관리자 약관 버전 이력 : 한 종류 모든 버전 최신순 */
+        /* 관리자 약관 버전 이력, 한 종류 모든 버전 최신순 */
         SELECT TRMS_SN
              , TRMS_FIX_IDNTF_KEY
              , TRMS_VER_ID
@@ -215,7 +214,7 @@
     </select>
 
     <select id="selectAdminDetailByVersion" resultMap="adminTermsDetailResultMap">
-        /* 관리자 약관 상세 : 종류·버전으로 (UK_TRMS_1) */
+        /* 관리자 약관 상세, 종류/버전으로 (UK_TRMS_1) */
         SELECT TRMS_SN
              , TRMS_FIX_IDNTF_KEY
              , TRMS_VER_ID
@@ -230,7 +229,7 @@
     </select>
 
     <select id="selectLatestSortSeqForUpdate" resultType="java.lang.Integer">
-        /* 새 버전 등록 전 : 같은 종류 가장 최근 버전의 정렬순서, 그 종류 행을 잠근다 */
+        /* 새 버전 등록 전, 같은 종류 가장 최근 버전의 정렬순서, 그 종류 행을 잠근다 */
         SELECT SORT_SEQ
           FROM TRMS
          WHERE TRMS_FIX_IDNTF_KEY = #{trmsFixIdntfKey}
@@ -240,7 +239,7 @@
     </select>
 
     <update id="updateDisableByKey">
-        /* 새 버전 등록 : 같은 종류 이전 버전 사용 안 함 */
+        /* 새 버전 등록, 같은 종류 이전 버전 사용 안 함 */
         UPDATE TRMS
            SET USE_YN = 'N'
              , MDFR_ID = #{actorId}

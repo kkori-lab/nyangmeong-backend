@@ -6,7 +6,7 @@ import lombok.Data;
 
 /**
  * [관리자 포인트 원장 한 줄]
- * - SCR-ADM-072, AdminPointLedgerSummary 필드 + 회원 번호·닉네임
+ * - AdminPointLedgerSummary 필드에 회원 번호/닉네임 추가
  */
 @Data
 public class AdminPointLedgerRow {

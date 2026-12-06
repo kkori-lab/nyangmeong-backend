@@ -256,7 +256,7 @@
     </insert>
 
     <update id="updateItemEnd">
-        /* 관찰 종료(상태·종료일 변경) */
+        /* 관찰 종료(상태/종료일 변경) */
         UPDATE OBSRV_ARTCL
            SET OBSRV_STTS_CD = #{obsrvSttsCd}
              , OBSRV_END_YMD = CURDATE()

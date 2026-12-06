@@ -20,7 +20,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [기타검사 서비스]
- * - 기타검사 목록·입력·수정·삭제 (SCR-HLT-005, FN-HLT-005-02·11~14)
+ * - 기타검사 목록/입력/수정/삭제
  */
 @Service
 @RequiredArgsConstructor
@@ -100,7 +100,7 @@ public class EtcInspectionService {
     }
 
     /**
-     * 빈 값 불가 칸 : fields는 400 data에 담을 칸 이름
+     * 빈 값 불가 칸, fields는 data에 담을 칸 이름
      */
     private String requiredText(String value, String... fields) {
         String text = emptyToNull(value);

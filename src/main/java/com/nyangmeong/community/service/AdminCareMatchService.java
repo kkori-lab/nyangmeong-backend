@@ -28,8 +28,8 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [관리자 펫돌봄 거래 서비스]
- * - SCR-ADM-022 모집글 목록·매칭 상세 (거래 이력만, 채팅 내용 없음 : 결정 14·26)
- * - 완료 사진 열람 : 비공개 저장이라 이 모집글 완료 요청 회차 사진만 관리자에게 준다
+ * - 거래 이력만 보여줌, 채팅 내용 없음
+ * - 완료 사진은 비공개 저장이라 이 모집글 완료 요청 회차 사진만 열람
  */
 @Service
 @RequiredArgsConstructor
@@ -60,7 +60,7 @@ public class AdminCareMatchService {
     }
 
     /**
-     * 매칭 상세 조회 (블라인드 글도 연다. 삭제 글은 없음)
+     * 매칭 상세 조회 (블라인드 글도 열람)
      */
     @Transactional(readOnly = true)
     public AdminCareMatchResponse get(Long petPrtcRcrtSn) {
@@ -78,7 +78,7 @@ public class AdminCareMatchService {
     }
 
     /**
-     * 완료 사진 조회 (이 모집글 매칭의 완료 요청 회차 사진만, 그 밖의 파일은 있는지도 알리지 않고 404)
+     * 완료 사진 조회 (이 모집글 매칭의 완료 요청 회차 사진만, 그 밖의 파일은 존재 여부도 숨김)
      */
     @Transactional(readOnly = true)
     public StoredFile getImage(Long petPrtcRcrtSn, Long atchFileSn) {
@@ -94,7 +94,7 @@ public class AdminCareMatchService {
     }
 
     /**
-     * 매칭마다 조건 버전·상태 이력·완료 요청 회차(사진 포함)를 나눠 담는다
+     * 매칭별로 조건 버전, 상태 이력, 완료 요청 회차 채움
      */
     private void fill(Long petPrtcRcrtSn, List<AdminCareMatchResponse.Match> mtchs) {
         Map<Long, List<AdminCareMatchResponse.ConditionVersion>> versions = group(
@@ -123,7 +123,7 @@ public class AdminCareMatchService {
     }
 
     /**
-     * 키별로 묶는다 (쿼리 정렬 순서 유지)
+     * 키별로 묶음 (쿼리 정렬 순서 유지)
      */
     private <T> Map<Long, List<T>> group(List<T> rows, Function<T, Long> key) {
         return rows.stream().collect(Collectors.groupingBy(key, Collectors.toList()));

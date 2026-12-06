@@ -40,7 +40,7 @@ import com.nyangmeong.global.security.jwt.TokenCookies;
 
 /**
  * [검사 - 커뮤니티 도메인 AI 도구 목록 추가분]
- * - 사이트 기능 전체 표의 읽기 후보에 붙인 @AiTool이 실리는지 (READ 7)
+ * - 읽기 후보에 붙인 @AiTool이 실리는지 (READ 7)
  */
 @WebMvcTest(controllers = {AiToolCatalogController.class, CareMatchController.class, CareRecruitmentController.class,
         ChatRoomController.class, CommunityAiCommentaryController.class, LostReportController.class,

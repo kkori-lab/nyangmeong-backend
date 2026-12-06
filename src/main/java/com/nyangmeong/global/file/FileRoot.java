@@ -13,9 +13,9 @@ import lombok.extern.slf4j.Slf4j;
 
 /**
  * [파일 저장 루트]
- * - 시작할 때 폴더 생성과 쓰기 확인, 해석한 절대 경로를 로그 한 줄로 남긴다
- * - 쓸 수 없으면 prod 는 앱을 띄우지 않고 그 밖은 경고만 한다
- * - 저장(FileStore)과 읽기가 같은 값을 쓴다
+ * - 시작할 때 폴더 생성과 쓰기 확인, 해석한 절대 경로를 로그 한 줄로 남김
+ * - 쓸 수 없으면 prod는 앱을 안 띄우고 그 밖은 경고만 남김
+ * - 저장(FileStore)과 읽기가 같은 값을 씀
  */
 @Slf4j
 @Component
@@ -37,7 +37,7 @@ public class FileRoot {
         }
     }
 
-    /** 검사용 : 해석·확인 없이 경로만 받는다 */
+    /** 검사용 : 해석/확인 없이 경로만 받음 */
     public FileRoot(Path path) {
         this.path = path.toAbsolutePath().normalize();
     }
@@ -61,3 +61,4 @@ public class FileRoot {
         }
     }
 }
+

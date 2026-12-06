@@ -71,7 +71,7 @@ public interface ObservationMapper {
             @Param("bfrSttsCd") String bfrSttsCd, @Param("aftrSttsCd") String aftrSttsCd);
 
     /**
-     * 관찰 종료(상태·종료일 변경)
+     * 관찰 종료(상태/종료일 변경)
      */
     int updateItemEnd(@Param("obsrvArtclSn") Long obsrvArtclSn, @Param("obsrvSttsCd") String obsrvSttsCd,
             @Param("actorId") String actorId);

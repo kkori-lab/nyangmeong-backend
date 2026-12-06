@@ -6,7 +6,7 @@ import lombok.Data;
 
 /**
  * [관리자 검사결과지 분석 실패 목록 행]
- * - 분석 결과 내용(건강기록)은 주지 않는다 (결정 26)
+ * - 분석 결과 내용(건강기록)은 싣지 않음
  */
 @Data
 public class PdfAnalysisFailureRow {

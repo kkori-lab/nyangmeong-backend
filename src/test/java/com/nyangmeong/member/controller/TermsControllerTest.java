@@ -32,7 +32,7 @@ import com.nyangmeong.member.service.TermsService;
 
 /**
  * [검사 - 약관 API]
- * - 로그인 쿠키 없이 목록·전문 조회 / 없는 약관은 404
+ * - 로그인 쿠키 없이 목록/전문 조회
  */
 @WebMvcTest(controllers = TermsController.class)
 @Import({SecurityConfig.class, JwtTokenProvider.class, JwtProperties.class, TokenCookies.class,

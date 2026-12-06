@@ -1,8 +1,8 @@
 package com.nyangmeong.auth.dto;
 
 /**
- * [SNS 로그인 처리 결과]
- * - loginMbrSn : 로그인에 성공했을 때만 회원번호, 컨트롤러가 이 값이 있을 때만 로그인 쿠키를 발급한다
+ * [SNS 로그인 결과]
+ * - loginMbrSn은 로그인에 성공했을 때만 값이 있고, 있을 때만 컨트롤러가 로그인 쿠키 발급
  */
 public record SnsLoginResult(Long loginMbrSn, SnsLoginResponse response) {
 

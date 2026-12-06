@@ -9,7 +9,6 @@ import com.nyangmeong.global.external.ReceiptOcrResponse;
 
 /**
  * [영수증 OCR 결과 판정]
- * - 인식 판정 (FN-AIM-010-01·05)
  */
 final class ReceiptOcrConverter {
 
@@ -19,7 +18,7 @@ final class ReceiptOcrConverter {
     }
 
     /**
-     * 인식 상태 판정 : 건강 일지·AI 대화창 기준
+     * 인식 상태 판정, 건강 일지/AI 대화창 출처
      */
     static ReceiptStatus classify(ReceiptOcrResponse ocr) {
         return classify(ocr, ReceiptSource.HEALTH);
@@ -27,9 +26,9 @@ final class ReceiptOcrConverter {
 
     /**
      * 인식 상태 판정
-     * - 머리 값 : 병원명·사용처·날짜·금액 중 하나라도 있으면 인식 실패가 아니다
-     * - 가계부 출처 완전 인식 : 사용처·결제일·금액, 품목 0개 허용 (펫샵 영수증은 병원명·품목이 없을 수 있음)
-     * - 그 밖의 출처 완전 인식 : 병원명·검진일·금액, 품목 1개 이상
+     * - 병원명/사용처/날짜/금액 중 하나라도 있으면 인식 실패 아님
+     * - 가계부 출처 완전 인식: 사용처/결제일/금액, 품목 0개도 허용 (펫샵 영수증은 병원명/품목이 없을 수 있음)
+     * - 그 밖의 출처 완전 인식: 병원명/검진일/금액, 품목 1개 이상
      */
     static ReceiptStatus classify(ReceiptOcrResponse ocr, ReceiptSource source) {
         long lines = ocr.sections().stream().mapToLong(section -> section.items().size()).sum();

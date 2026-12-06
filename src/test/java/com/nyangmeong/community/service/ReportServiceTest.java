@@ -34,7 +34,7 @@ import com.nyangmeong.member.service.MemberService;
 import com.nyangmeong.member.service.MemberSuspensionService;
 
 /**
- * [검사 - 게시글·댓글 신고 접수와 누적 처리]
+ * [검사 - 게시글/댓글 신고 접수와 누적 처리]
  */
 class ReportServiceTest {
 

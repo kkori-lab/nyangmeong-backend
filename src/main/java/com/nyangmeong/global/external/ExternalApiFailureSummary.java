@@ -6,7 +6,7 @@ import lombok.Data;
 
 /**
  * [외부 API 실패 목록 응답]
- * - 요청·응답 본문은 저장도 응답도 하지 않음
+ * - 요청/응답 본문은 저장도 응답도 하지 않음
  */
 @Data
 public class ExternalApiFailureSummary {

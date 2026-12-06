@@ -7,7 +7,7 @@ import lombok.Data;
 
 /**
  * [메인 건강 지표 - 크레아티닌 점]
- * - 혈액검사 위젯의 검진별 CREA 수치 (FN-MAN-006)
+ * - 혈액검사 위젯의 검진별 CREA 수치
  */
 @Data
 public class HealthCreatininePoint {

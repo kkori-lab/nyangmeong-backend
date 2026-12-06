@@ -4,7 +4,7 @@ import lombok.Data;
 
 /**
  * [알림 수신 설정 VO]
- * - MBR 의 알림 수신 컬럼만 (SCR-COM-008 설정 화면과 같은 컬럼)
+ * - MBR의 알림 수신 컬럼만, 설정 화면과 같은 컬럼
  */
 @Data
 public class NotificationReceiveSetting {

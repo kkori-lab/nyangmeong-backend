@@ -39,9 +39,9 @@ import com.nyangmeong.pet.service.PetService;
 import lombok.RequiredArgsConstructor;
 
 /**
- * [가계부 지출 등록·중복 확인 (SCR-MYP-031)·수정·삭제 (SCR-MYP-030)]
- * - 지출은 회원별 : 중복 확인·한도 합계·수정·삭제 모두 내가 등록한 지출만
- * - 등록 뒤 이번 달 합계가 한도 90%·100% 를 처음 넘으면 한도 알림 (FN-MYP-030-08), 수정·삭제는 알리지 않음
+ * [가계부 지출 등록/중복 확인/수정/삭제]
+ * - 지출은 회원별, 중복 확인/한도 합계/수정/삭제 모두 내가 등록한 지출만 대상
+ * - 등록 뒤 이번 달 합계가 한도 90%/100%를 처음 넘으면 한도 알림, 수정/삭제는 알림 안 보냄
  */
 @Service
 @RequiredArgsConstructor
@@ -58,7 +58,7 @@ public class ExpenseService {
     private final EventPublisher eventPublisher;
 
     /**
-     * 등록 결과 : created 가 false 면 같은 멱등 요청의 재전송
+     * 등록 결과, created가 false면 같은 멱등 요청의 재전송
      */
     public record Created(List<ExpenseResponse> responses, boolean created) {
     }
@@ -102,7 +102,7 @@ public class ExpenseService {
     }
 
     /**
-     * 영수증 저장의 병원 지출 등록 (FN-AIM-009-10)
+     * 영수증 저장의 병원 지출 등록
      * - 영수증 상태는 영수증 저장이 바꿈
      */
     @Transactional
@@ -140,7 +140,7 @@ public class ExpenseService {
     }
 
     /**
-     * 영수증 저장 전 병원 지출 중복 조회 (FN-AIM-009-23)
+     * 영수증 저장 전 병원 지출 중복 조회
      */
     @Transactional(readOnly = true)
     public List<ReceiptSaveCheckResponse.DuplicateExpense> searchDuplicates(Long mbrSn, Long petSn, LocalDate ymd,
@@ -153,8 +153,8 @@ public class ExpenseService {
     }
 
     /**
-     * 지출 수정 (FN-MYP-030-03·12)
-     * - 반려동물을 바꿀 때만 연동 검사 : 그대로 두면 연동 해제된 반려동물이어도 수정 가능
+     * 지출 수정
+     * - 반려동물을 바꿀 때만 연동 검사, 그대로 두면 연동 해제된 반려동물이어도 수정 가능
      */
     @Transactional
     public ExpenseResponse update(Long mbrSn, Long expndSn, ExpenseUpdateRequest req) {
@@ -197,7 +197,7 @@ public class ExpenseService {
     }
 
     /**
-     * 지출 삭제 (FN-MYP-030-03·15·19·21)
+     * 지출 삭제
      * - 하나라도 없거나 남의 지출이면 모두 취소
      */
     @Transactional
@@ -213,10 +213,10 @@ public class ExpenseService {
     }
 
     /**
-     * 조건 전체 삭제 (FN-MYP-030-18·19·21)
+     * 조건 전체 삭제
      * - 전체 선택 뒤 해제한 번호(excludeExpndSn)는 빼고 지움
-     * - 제외 번호가 조건 밖·남의 지출·없는 번호·삭제된 번호면 구별하지 않고 409
-     * - 화면이 보여 준 건수(조건 건수 − 제외 수)와 다르면 그 사이 바뀐 것이므로 409
+     * - 제외 번호가 조건 밖/남의 지출/없는 번호/삭제된 번호면 구별 없이 거절
+     * - 화면이 보여 준 건수와 다르면 그 사이 바뀐 것이므로 거절
      */
     @Transactional
     public void bulkDelete(Long mbrSn, ExpenseBulkDeleteRequest req) {
@@ -236,7 +236,7 @@ public class ExpenseService {
     }
 
     /**
-     * 지출일은 오늘(KST)까지만 허용 : 값이 없으면(수정에서 안 바꿈) 통과
+     * 지출일은 KST 오늘까지만, 값이 없으면(수정에서 안 바꿈) 통과
      */
     private void checkNotFuture(LocalDate expndYmd) {
         if (expndYmd != null && expndYmd.isAfter(LocalDate.now(ZONE))) {
@@ -277,7 +277,7 @@ public class ExpenseService {
     }
 
     /**
-     * 지출 저장과 케어미션 반영·한도 알림
+     * 지출 저장과 케어미션 반영/한도 알림
      */
     private void insertAll(Long mbrSn, List<Expense> expenses) {
         try {
@@ -295,7 +295,7 @@ public class ExpenseService {
 
     /**
      * 이번 달 한도 알림
-     * - 한 번에 90%·100% 를 모두 넘으면 초과 알림만
+     * - 한 번에 90%와 100%를 모두 넘으면 초과 알림만 보냄
      */
     private void notifyLimit(Long mbrSn, List<Expense> expenses) {
         YearMonth thisMonth = YearMonth.now(ZONE);
@@ -322,3 +322,4 @@ public class ExpenseService {
         }
     }
 }
+

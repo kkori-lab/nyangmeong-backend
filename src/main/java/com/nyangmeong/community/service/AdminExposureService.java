@@ -36,7 +36,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [관리자 노출 콘텐츠 서비스]
- * - SCR-ADM-023 오늘의 건강팁 지정·해제, 오늘의 한마디 후보 문구·매일 선택, AI 코멘트 사용 여부
+ * - 건강팁 지정/해제, 한마디 후보 문구와 매일 선택, AI 코멘트 사용 여부
  */
 @Service
 @RequiredArgsConstructor
@@ -63,7 +63,7 @@ public class AdminExposureService {
     }
 
     /**
-     * 오늘의 건강팁 현황 (FN-ADM-023-01)
+     * 오늘의 건강팁 현황
      */
     @Transactional(readOnly = true)
     public List<AdminHealthTipResponse> getHealthTips() {
@@ -71,7 +71,7 @@ public class AdminExposureService {
     }
 
     /**
-     * 건강팁 지정 : 같은 자리의 기존 지정을 풀고 이 글을 그 자리로 (FN-ADM-023-02)
+     * 건강팁 지정 (같은 자리의 기존 지정은 풀림)
      */
     @Transactional
     public void assignHealthTip(Long actorSn, Long pstSn, AdminHealthTipAssignRequest req) {
@@ -93,7 +93,7 @@ public class AdminExposureService {
     }
 
     /**
-     * 건강팁 지정 해제 (FN-ADM-023-02)
+     * 건강팁 지정 해제
      */
     @Transactional
     public void releaseHealthTip(Long actorSn, Long pstSn) {
@@ -109,7 +109,7 @@ public class AdminExposureService {
     }
 
     /**
-     * 오늘의 한마디 후보 문구 목록과 오늘 노출 문구 (FN-ADM-023-04·05)
+     * 오늘의 한마디 후보 문구 목록과 오늘 노출 문구
      */
     @Transactional(readOnly = true)
     public AdminTodayPhraseListResponse getPhrases() {
@@ -129,7 +129,7 @@ public class AdminExposureService {
     }
 
     /**
-     * 오늘의 한마디 후보 문구 등록 (FN-ADM-023-04)
+     * 오늘의 한마디 후보 문구 등록
      */
     @Transactional
     public AdminTodayPhraseCreateResponse createPhrase(Long actorSn, AdminTodayPhraseCreateRequest req) {
@@ -145,7 +145,7 @@ public class AdminExposureService {
     }
 
     /**
-     * 오늘의 한마디 후보 문구 수정 : 보낸 칸만 (FN-ADM-023-04)
+     * 오늘의 한마디 후보 문구 수정 (보낸 칸만)
      */
     @Transactional
     public void updatePhrase(Long actorSn, Long todayPhrsSn, AdminTodayPhraseUpdateRequest req) {
@@ -171,9 +171,9 @@ public class AdminExposureService {
     }
 
     /**
-     * 오늘의 한마디 선택 (FN-ADM-023-05, 매일 00:00 배치)
+     * 오늘의 한마디 선택 (매일 00:00 배치)
      * - 사용 중 후보 1건을 무작위로 골라 그 일자 CMNTY_AI_CMTRY 에 저장
-     * - 그 일자 행이 이미 있거나 후보가 없으면 저장하지 않음 (사용자 화면은 운영 설정 기본 문구)
+     * - 그 일자 행이 이미 있거나 후보가 없으면 저장 안 함 (사용자 화면은 운영 설정 기본 문구)
      *
      * @return 저장했으면 true
      */
@@ -191,7 +191,7 @@ public class AdminExposureService {
     }
 
     /**
-     * AI 코멘트 목록 (FN-ADM-023-06, 사용 안 함 포함 최근 일자순)
+     * AI 코멘트 목록 (사용 안 함 포함, 최근 일자순)
      */
     @Transactional(readOnly = true)
     public PageResponse<AdminCommentarySummary> searchCommentaries(PageQuery pq) {
@@ -202,7 +202,7 @@ public class AdminExposureService {
     }
 
     /**
-     * AI 코멘트 사용 여부 변경 (FN-ADM-023-06)
+     * AI 코멘트 사용 여부 변경
      */
     @Transactional
     public void changeCommentaryUse(Long actorSn, Long cmntyAiCmtrySn, AdminCommentaryUseRequest req) {

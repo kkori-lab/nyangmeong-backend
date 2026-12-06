@@ -25,7 +25,7 @@ public interface CommunityAiCommentaryMapper {
     List<CommunityAiCommentary> selectAdminList();
 
     /**
-     * 번호로 코멘트 조회 (사용 여부 무관)
+     * 번호로 코멘트 조회 (사용 안 함 포함)
      */
     CommunityAiCommentary selectById(Long cmntyAiCmtrySn);
 
@@ -35,7 +35,7 @@ public interface CommunityAiCommentaryMapper {
     int updateUseYn(@Param("cmntyAiCmtrySn") Long cmntyAiCmtrySn, @Param("useYn") String useYn);
 
     /**
-     * 일자별 코멘트 등록 : 그 일자 행이 이미 있으면 넣지 않고 0
+     * 일자별 코멘트 등록 (그 일자 행이 이미 있으면 0)
      */
     int insertIgnore(CommunityAiCommentary commentary);
 }

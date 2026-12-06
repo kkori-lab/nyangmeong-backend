@@ -44,8 +44,8 @@ import tools.jackson.databind.ObjectMapper;
 
 /**
  * [AI 건강분석 리포트 서비스]
- * - SCR-MAN-001 AI 건강분석 리포트 위젯 : Python AI 서버가 입력을 받고 결과를 저장 (docs/api/ai.md)
- * - 새로고침은 기준일 하루 1회, 그날 첫 생성 뒤 자동 재생성은 5회까지
+ * - Python AI 서버가 입력을 받고 결과를 저장
+ * - 새로고침은 기준일 하루 1회, 그날 첫 생성 뒤 자동 재생성은 5회까지 허용
  */
 @Service
 @RequiredArgsConstructor
@@ -226,3 +226,4 @@ public class AiHealthReportService {
                 saved.getInptHash(), saved.getCrtDt());
     }
 }
+

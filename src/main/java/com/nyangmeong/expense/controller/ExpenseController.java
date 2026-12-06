@@ -41,9 +41,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [가계부 지출 컨트롤러]
- * - 지출 등록·저장 전 중복 확인 (SCR-MYP-031)
- * - 월 통계·목록·합계·월 피커·필터 반려동물·수정·삭제 (SCR-MYP-030)
- * - 같은 멱등 요청 ID 의 재전송은 201 이 아니라 200 으로 같은 결과
+ * - 같은 멱등 요청 ID의 재전송은 200으로 같은 결과
  */
 @RestController
 @RequiredArgsConstructor

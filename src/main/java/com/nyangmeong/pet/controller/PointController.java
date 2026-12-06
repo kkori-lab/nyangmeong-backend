@@ -18,7 +18,6 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [포인트 요약 컨트롤러]
- * - 보유 포인트·이번 달 적립/사용·오늘 미션 (SCR-MYP-020, SCR-MYP-001 요약)
  */
 @RestController
 @RequiredArgsConstructor

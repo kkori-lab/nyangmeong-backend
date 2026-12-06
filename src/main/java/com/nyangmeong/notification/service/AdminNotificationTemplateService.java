@@ -24,9 +24,8 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [관리자 알림 템플릿 서비스]
- * - SCR-ADM-090 (FN-ADM-090-01~03)
- * - 등록은 발송 코드가 템플릿을 읽는 유형만 : 안 쓰이는 템플릿 방지
- * - 발송마다 템플릿을 다시 읽음 -> 저장 즉시 다음 발송부터 적용
+ * - 등록은 발송 코드가 템플릿을 읽는 유형만, 안 쓰이는 템플릿 방지
+ * - 발송마다 템플릿을 다시 읽어 저장 즉시 다음 발송부터 적용
  */
 @Service
 @RequiredArgsConstructor

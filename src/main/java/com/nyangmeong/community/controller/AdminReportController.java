@@ -28,7 +28,6 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [관리자 신고 컨트롤러]
- * - SCR-ADM-030 (FN-ADM-030-01~07)
  */
 @RestController
 @RequiredArgsConstructor

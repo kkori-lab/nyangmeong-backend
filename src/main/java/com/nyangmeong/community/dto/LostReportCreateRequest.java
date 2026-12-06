@@ -16,9 +16,9 @@ import jakarta.validation.constraints.Size;
 
 /**
  * [실종 제보 등록 요청]
- * - multipart/form-data, 이미지 최대 10장 (FN-CMU-002-10·13)
- * - 실종지역은 받지 않고 목격 장소 좌표로 서버가 계산한다
- * - 품종은 선택 항목 : vrtySn·vrtyDrctInptNm 중 하나만 보내거나 둘 다 보내지 않는다(빈 값은 없음, 사람 결정 2026-11-06)
+ * - multipart/form-data, 이미지 최대 10장
+ * - 실종지역은 안 받고 목격 장소 좌표로 계산
+ * - 품종은 선택, vrtySn/vrtyDrctInptNm 중 하나만 보내거나 둘 다 안 보냄(빈 값은 없음)
  */
 public record LostReportCreateRequest(
         @NotBlank String petSeCd,

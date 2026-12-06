@@ -10,8 +10,8 @@ import lombok.Data;
 
 /**
  * [관리자 펫돌봄 매칭 상세 응답]
- * - 모집글 정보 + 매칭 목록 (최신순, 없으면 빈 목록)
- * - 채팅방 번호·채팅 메시지는 주지 않는다 (결정 14·26)
+ * - 모집글 정보와 매칭 목록(최신순)
+ * - 채팅방 번호/채팅 메시지는 안 줌
  */
 @Data
 public class AdminCareMatchResponse {
@@ -28,7 +28,7 @@ public class AdminCareMatchResponse {
 
     /**
      * [매칭]
-     * - ctptMbrSn·ctptNcnm : 돌봄 제공자(채팅방 상대방)
+     * - ctptMbrSn/ctptNcnm은 돌봄 제공자(채팅방 상대방)
      */
     @Data
     public static class Match {

@@ -6,7 +6,7 @@ import lombok.Data;
 
 /**
  * [관리자 정지 회원 목록 한 줄]
- * - SCR-ADM-012, 정지 일시·사유·처리 관리자는 최근 정지 이력 기준
+ * - 정지 일시/사유/처리 관리자는 최근 정지 이력 값
  */
 @Data
 public class AdminSuspensionSummary {

@@ -6,7 +6,7 @@ import com.nyangmeong.global.response.PageResponse;
 
 /**
  * [관리자 캐릭터 생성 현황 응답]
- * - 상태별 건수와 목록 쪽 : { sttsCnts, content, page, size, totalElements, totalPages, hasNext }
+ * - 상태별 건수(sttsCnts)와 목록 페이지(content, page, size, totalElements, totalPages, hasNext)
  */
 public record AdminCharacterJobListResponse(
         List<AdminCharacterJobStatusCount> sttsCnts,

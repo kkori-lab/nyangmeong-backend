@@ -39,8 +39,8 @@ import lombok.extern.slf4j.Slf4j;
 
 /**
  * [뉴스 서비스]
- * - SCR-CMU-003 목록·상세·수집, 댓글·좋아요·사용자 작성 없음
- * - 수집은 외부 호출이 길어 트랜잭션 없이 실행 : 기사 한 건의 INSERT 가 각자 커밋
+ * - 목록/상세/수집, 댓글/좋아요/사용자 작성 없음
+ * - 수집은 외부 호출이 길어 트랜잭션 없이 실행, 기사 한 건의 INSERT 가 각자 커밋
  */
 @Slf4j
 @Service
@@ -58,7 +58,7 @@ public class NewsService {
     private final NewsFeedProperties newsFeedProperties;
 
     /**
-     * 뉴스 목록 조회 (카테고리·키워드는 AND)
+     * 뉴스 목록 조회 (카테고리/키워드는 AND)
      */
     @Transactional(readOnly = true)
     public PageResponse<NewsSummary> search(NewsSearchCond cond, PageQuery pq) {
@@ -85,7 +85,7 @@ public class NewsService {
     }
 
     /**
-     * 뉴스 수집 : 기준일의 어제와 오늘 기사, 새로 저장한 건수
+     * 뉴스 수집 (기준일의 어제와 오늘 기사, 반환은 새로 저장한 건수)
      */
     @Transactional(propagation = Propagation.NOT_SUPPORTED)
     public int collect(LocalDate today) {
@@ -145,7 +145,7 @@ public class NewsService {
     }
 
     /**
-     * 이미 저장된 수집 기사의 HTML 엔티티 정리 : 풀어서 달라진 행만 수정, 정리된 뒤에는 대상 0건
+     * 이미 저장된 수집 기사의 HTML 엔티티 풀기, 달라진 행만 수정
      * - 실패는 로그만 남기고 수집은 계속
      */
     int cleanEscapedNews() {
@@ -181,7 +181,7 @@ public class NewsService {
     }
 
     /**
-     * 제목에 든 제외 키워드 : 영문 대소문자 무시, 없으면 null
+     * 제목에 든 제외 키워드, 영문 대소문자 무시, 없으면 null
      */
     static String findExcludeKeyword(String title, List<String> keywords) {
         String lowerTitle = title.toLowerCase(Locale.ROOT);
@@ -210,7 +210,7 @@ public class NewsService {
     }
 
     /**
-     * 제목 키워드로 카테고리 결정 : 사전 정렬 순서대로 처음 걸린 분류, 없으면 생활
+     * 제목 키워드로 카테고리 결정, 사전 순서대로 처음 걸린 분류, 없으면 생활
      */
     static String classify(String title, List<NewsKeyword> keywords) {
         for (NewsKeyword keyword : keywords) {

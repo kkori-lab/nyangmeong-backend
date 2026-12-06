@@ -15,7 +15,7 @@ import jakarta.validation.constraints.Size;
 
 /**
  * [검사 수치 저장 요청]
- * - 혈액검사 고정 : 같은 검진기록에 이미 있는 항목은 제외, 삭제된 같은 항목은 복구 (FN-HLT-007-02·03)
+ * - 혈액검사 고정, 같은 검진기록에 이미 있는 항목은 제외, 삭제된 같은 항목은 복구
  */
 public record InspectionValueCreateRequest(
         @NotNull Long ckupRcdSn,
@@ -23,8 +23,8 @@ public record InspectionValueCreateRequest(
 
     /**
      * [검사 수치 1행]
-     * - 항목 코드(HLTG12)와 직접입력명 중 하나는 필수 (서비스에서 검증)
-     * - 0 이상은 @Min(0) : AI 도구 목록에 min으로 실림 (draft_inspection_values)
+     * - 항목 코드(HLTG12)와 직접입력명 중 하나는 필수(서비스에서 검증)
+     * - 0 이상은 @Min(0), AI 도구 목록에 min으로 실림
      */
     public record InspectionValueItemRequest(
             @Size(max = 8) @AiCode("HLTG12") String inspArtclCd,

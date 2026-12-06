@@ -5,7 +5,7 @@ import java.util.Optional;
 
 /**
  * [일상기록 지표]
- * - HLTG09 (DAILY_HLTH_RCD.DAILY_RCD_IDCT_CD) : 배변상태만 상태 코드(HLTG10), 나머지는 수치
+ * - HLTG09 (DAILY_HLTH_RCD.DAILY_RCD_IDCT_CD), 배변상태만 HLTG10 상태 코드, 나머지는 수치
  */
 public enum DailyRecordIndicator {
     WEIGHT("HLTC0014"),

@@ -44,9 +44,8 @@ import com.nyangmeong.pet.service.CareMissionService;
 import com.nyangmeong.pet.service.PetService;
 
 /**
- * [검사 - 관찰 항목·회차]
- * - 목록 증감·정렬, 등록 검증, 종료, 종료 항목 회차 추가 불가, 마지막 회차 삭제 (FN-HLT-002-15~25·32)
- */
+ * [검사 - 관찰 항목/회차]
+ * - 목록 증감/정렬, 등록 검증, 종료, 종료 항목 회차 추가 불가, 마지막 회차 삭제 */
 class ObservationServiceTest {
 
     private static final Long MBR = 1L;

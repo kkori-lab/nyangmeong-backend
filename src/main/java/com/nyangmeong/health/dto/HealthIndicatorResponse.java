@@ -7,7 +7,7 @@ import java.util.List;
 
 /**
  * [메인 건강 지표 응답]
- * - 기준일·조회 시각과 위젯 5종 값. 기록이 없는 지표는 null (FN-MAN-005·006)
+ * - 기준일/조회 시각과 위젯 5종 값, 기록이 없는 지표는 null
  */
 public record HealthIndicatorResponse(
         LocalDate baseYmd,
@@ -22,7 +22,7 @@ public record HealthIndicatorResponse(
     public record WeightIndicator(BigDecimal latestNvl, BigDecimal prevDiff, List<HealthWeightPoint> points) {
     }
 
-    /** 식사량·음수량·산책: 오늘 일 합계, 직전 기록일 일 합계, 대비, 기록 있는 최근 5일(오래된 순) */
+    /** 식사량/음수량/산책: 오늘 일 합계, 직전 기록일 일 합계, 대비, 기록 있는 최근 5일(오래된 순) */
     public record DailySumIndicator(BigDecimal todaySum, BigDecimal prevDaySum, BigDecimal prevDiff,
             List<HealthDailySumPoint> points) {
     }

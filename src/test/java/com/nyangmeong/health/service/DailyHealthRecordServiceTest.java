@@ -38,8 +38,8 @@ import com.nyangmeong.pet.service.CareMissionService;
 import com.nyangmeong.pet.service.PetService;
 
 /**
- * [검사 - 일상 건강기록 등록·조회·수정·삭제]
- * - 지표별 값 검증, 케어미션 반영, 체중 동기화 (FN-HLT-002-11·13)
+ * [검사 - 일상 건강기록 등록/조회/수정/삭제]
+ * - 지표별 값 검증, 케어미션 반영, 체중 동기화
  */
 class DailyHealthRecordServiceTest {
 
@@ -376,7 +376,7 @@ class DailyHealthRecordServiceTest {
         });
     }
 
-    // ===== 일괄 등록 (※신규 정책) =====
+    /** 일괄 등록 */
 
     private static DailyHealthRecordCreateRequest number(String indicator, String value) {
         return new DailyHealthRecordCreateRequest(indicator, AT, new BigDecimal(value), null);
@@ -436,7 +436,7 @@ class DailyHealthRecordServiceTest {
 
     @Test
     void 일괄_등록의_음수량_상한은_요청_전_프로필_체중으로_검사한다() {
-        // 프로필 5kg → 음수량 상한 500ml. 같은 요청의 체중 10kg은 반영하지 않음
+        /** 프로필 5kg이면 음수량 상한 500ml, 같은 요청의 체중 10kg은 반영 안 함 */
         assertFields(() -> service.createAll(MBR, PET,
                 List.of(number(WEIGHT, "10"), number(WATER, "600"))), "values[1].rcdNvl");
         verify(mapper, never()).insertRecord(any());

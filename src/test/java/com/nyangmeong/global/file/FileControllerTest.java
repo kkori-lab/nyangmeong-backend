@@ -32,8 +32,8 @@ import com.nyangmeong.global.security.jwt.TokenCookies;
 
 /**
  * [검사 - 공통 파일 API]
- * - 로그인 회원 누구나 여는 파일만 연다 / 쿠키 없으면 401 / 도메인 API 전용이거나 없는 파일은 404
- * - 예전 주소 /api/files/public/{atchFileSn} 는 지웠다(404)
+ * - 로그인 회원 누구나 여는 파일만 열림, 쿠키 없으면 401, 도메인 API 전용이거나 없는 파일은 404
+ * - 예전 주소 /api/files/public/{atchFileSn}는 지워짐(404)
  */
 @WebMvcTest(controllers = FileController.class)
 @Import({SecurityConfig.class, JwtTokenProvider.class, JwtProperties.class, TokenCookies.class,

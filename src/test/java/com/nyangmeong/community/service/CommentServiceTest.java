@@ -39,7 +39,7 @@ import com.nyangmeong.global.validation.ProfanityFilter;
 import com.nyangmeong.pet.domain.CareMission;
 
 /**
- * [검사 - 댓글·대댓글 목록·등록·삭제]
+ * [검사 - 댓글/대댓글 목록, 등록, 삭제]
  */
 class CommentServiceTest {
 

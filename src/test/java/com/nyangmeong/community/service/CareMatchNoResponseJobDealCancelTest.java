@@ -19,7 +19,7 @@ import com.nyangmeong.global.setting.SystemSettingService;
 
 /**
  * [검사 - 무응답 배치의 거래 취소 요청 자동 동의]
- * - 자동 동의·하루 전 알림을 무응답 종료보다 먼저 하는지, 한 건 실패가 나머지를 막지 않는지, 건수에 자동 동의가 들어가는지
+ * - 자동 동의/하루 전 알림이 무응답 종료보다 먼저인지, 한 건 실패해도 나머지 진행, 건수에 자동 동의 포함
  */
 class CareMatchNoResponseJobDealCancelTest {
 

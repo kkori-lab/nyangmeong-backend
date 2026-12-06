@@ -33,8 +33,8 @@ import com.nyangmeong.health.dto.InspectionValueUpdateRequest.RefRange;
 import com.nyangmeong.health.mapper.InspectionValueMapper;
 
 /**
- * [검사 - 검사 수치 저장·수정]
- * - 매퍼는 메모리 저장소로 흉내 : 살아 있는 행·삭제된 행을 항목(코드|직접입력명)별로 보관
+ * [검사 - 검사 수치 저장/수정]
+ * - 매퍼는 메모리 저장소로 흉내, 살아 있는 행/삭제된 행을 항목(코드|직접입력명)별로 보관
  */
 class InspectionValueServiceTest {
 

@@ -42,9 +42,9 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [펫돌봄 채팅 메시지 서비스]
- * - SCR-CMU-005 메시지 전송·조회(FN-CMU-005-04·05), 같은 idmptDmndId 재전송은 저장하지 않고 기존 메시지 반환
- * - 방 행 잠금으로 MSG_SEQ 를 방 안에서 겹치지 않게 매기고, 저장 뒤 커밋 시점에 참여자에게 실시간 전송
- * - 내용·공유 주소는 FieldCryptoService 로 암호화 저장
+ * - 같은 idmptDmndId 재전송은 저장 안 하고 기존 메시지 반환
+ * - 방 행을 잠가 MSG_SEQ 중복 방지, 커밋 뒤 참여자에게 실시간 전송
+ * - 내용/공유 주소는 FieldCryptoService로 암호화 저장
  */
 @Service
 @RequiredArgsConstructor
@@ -89,7 +89,7 @@ public class ChatMessageService {
     }
 
     /**
-     * 메시지 전송 (텍스트·사진·주소 공유)
+     * 메시지 전송 (텍스트/사진/주소 공유)
      */
     @Transactional
     public ChatMessageResponse send(Long mbrSn, Long otoChatRoomSn, ChatMessageCreateRequest req) {
@@ -101,7 +101,7 @@ public class ChatMessageService {
             profanityFilter.check("msgCn", req.msgCn());
         }
 
-        /** 방 잠금 뒤에 중복 요청과 순서를 확인 : 같은 방의 전송이 한 줄로 처리됨 */
+        /** 방 잠근 뒤 중복 요청과 순서 확인 */
         ChatRoom lockedRoom = chatRoomMapper.selectRoomForUpdate(otoChatRoomSn);
         ChatMessage replay = chatMessageMapper.selectByIdmptDmndIdForShare(req.idmptDmndId());
         if (replay != null) {
@@ -146,7 +146,7 @@ public class ChatMessageService {
     }
 
     /**
-     * 시스템 안내 메시지 등록 (요청·수락·완료 등 거래 단계 변경 안내)
+     * 시스템 안내 메시지 등록 (요청/수락/완료 등 거래 단계 변경 안내)
      */
     @Transactional
     public ChatMessageSummary createSystemMessage(Long otoChatRoomSn, String text) {
@@ -198,7 +198,7 @@ public class ChatMessageService {
         }
     }
 
-    /** 상대가 나간 방에 메시지를 보내면 상대를 참여로 되돌림 : 상대 목록·실시간 전송·지원자 수에 다시 잡힌다 */
+    /** 상대가 나간 방에 보내면 상대를 참여로 되돌림 */
     private void rejoinCounterpart(ChatRoomDetail room, Long mbrSn) {
         Long counterpartMbrSn = mbrSn.equals(room.getOwnerMbrSn()) ? room.getCtptMbrSn() : room.getOwnerMbrSn();
         ChatParticipant counterpart = chatRoomMapper.selectParticipant(room.getOtoChatRoomSn(), counterpartMbrSn);

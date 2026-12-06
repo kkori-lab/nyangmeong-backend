@@ -3,9 +3,9 @@ package com.nyangmeong.auth.dto;
 import com.nyangmeong.global.error.ErrorCode;
 
 /**
- * [로그인 처리 결과]
- * - 실패도 예외가 아니라 결과로 돌려준다 : 실패 기록(횟수 누적)이 롤백되지 않고, 응답 data 에 상태를 실을 수 있다
- * - 성공이면 mbrSn·response, 실패이면 error·limits
+ * [로그인 결과]
+ * - 실패도 예외 대신 결과로 돌려줌, 실패 횟수 기록이 롤백되지 않고 data에 상태를 실을 수 있게
+ * - 성공이면 mbrSn/response, 실패면 error/limits
  */
 public record LoginResult(Long mbrSn, LoginResponse response, ErrorCode error, LoginAttemptLimitResponse limits) {
 

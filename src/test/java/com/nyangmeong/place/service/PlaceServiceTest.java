@@ -350,7 +350,7 @@ class PlaceServiceTest {
         return cond;
     }
 
-    /** 저장 조회를 넘긴 카카오 번호대로 돌려준다 : 이름·위도는 번호별 값 */
+    /** 저장 조회를 넘긴 카카오 번호대로 돌려줌, 이름/위도는 번호별 값 */
     private void savedByIds(Map<String, String> names, Map<String, String> lats) {
         when(placeMapper.selectByKakaoPlcIds(any(), anyList())).thenAnswer(invocation -> {
             List<String> ids = invocation.getArgument(1);

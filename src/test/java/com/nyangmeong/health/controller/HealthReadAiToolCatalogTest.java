@@ -37,7 +37,7 @@ import com.nyangmeong.health.service.HealthDashboardWidgetService;
 
 /**
  * [검사 - 건강 도메인 AI 도구 목록 추가분]
- * - 사이트 기능 전체 표의 읽기 후보에 붙인 @AiTool이 실리는지 (READ 3)
+ * - 읽기 후보에 붙인 @AiTool이 목록에 실리는지
  */
 @WebMvcTest(controllers = {AiToolCatalogController.class, HealthDashboardWidgetController.class,
         CareItemController.class, CheckupAttachmentController.class})
@@ -92,8 +92,10 @@ class HealthReadAiToolCatalogTest {
         String t = tool("get_health_dashboard_widgets");
         mockMvc.perform(get(PATH))
                 .andExpect(jsonPath(t + ".call.method").value("GET"))
-                .andExpect(jsonPath(t + ".call.path").value("/api/members/me/dashboard-widgets"))
-                .andExpect(jsonPath(t + ".params.*", hasSize(0)));
+                .andExpect(jsonPath(t + ".call.path").value("/api/pets/{petSn}/dashboard-widgets"))
+                .andExpect(jsonPath(t + ".params.petSn.in").value("path"))
+                .andExpect(jsonPath(t + ".params.petSn.required").value(true))
+                .andExpect(jsonPath(t + ".params.*", hasSize(1)));
     }
 
     @Test

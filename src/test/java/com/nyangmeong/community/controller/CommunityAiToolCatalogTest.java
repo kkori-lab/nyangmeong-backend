@@ -40,7 +40,7 @@ import com.nyangmeong.community.service.PostService;
 
 /**
  * [검사 - 커뮤니티 도메인 AI 도구 목록]
- * - 실제 커뮤니티 컨트롤러의 @AiTool이 빠짐없이 실리는지 (READ 12)
+ * - 컨트롤러의 @AiTool이 빠짐없이 실리는지 (READ 12)
  */
 @WebMvcTest(controllers = {AiToolCatalogController.class, PostController.class, CommentController.class,
         LostReportController.class, CareRecruitmentController.class, NewsController.class})

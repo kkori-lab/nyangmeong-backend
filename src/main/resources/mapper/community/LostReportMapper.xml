@@ -81,17 +81,17 @@
         , L.CHRC_CN
     </sql>
 
-    <!-- 시도·시군구·읍면동을 공백으로 이음 (시도 행의 시군구는 빈 문자열) -->
+    <!-- 시도/시군구/읍면동을 공백으로 이음 (시도 행의 시군구는 빈 문자열) -->
     <sql id="regionName">
         CONCAT_WS(' ', R.CTPV_NM, NULLIF(R.SGG_NM, ''), R.EMD_NM)
     </sql>
 
-    <!-- 찾았어요 카드는 작성자가 아니면 제목·상태·전환 시각·이름 외를 비움 (이름은 실종 때 이미 공개돼 목록에 둔다, 사람 결정 2026-11-27) -->
+    <!-- 찾았어요 카드는 작성자가 아니면 제목/상태/전환 시각/이름 외를 비움 (이름은 실종 때 이미 공개돼 목록에 둠) -->
     <sql id="hiddenCard">
         (L.LOST_TPOF_STTS_CD = #{foundCd} AND P.MBR_SN != #{mbrSn})
     </sql>
 
-    <!-- 게시 기간이 끝난 실종 글 (만료 상태이거나, 실종인데 만료 기준 일시가 지남) -->
+    <!-- 게시 기간이 끝난 실종 글 -->
     <sql id="expiredCond">
         (L.LOST_TPOF_STTS_CD = #{expiredCd}
          OR (L.LOST_TPOF_STTS_CD = #{missingCd} AND L.EXPRY_CRTR_DT <![CDATA[<]]> NOW()))
@@ -329,7 +329,7 @@
              , NOW() )
     </insert>
 
-    <!-- 상태·만료 기준 일시·갱신 횟수는 바꾸지 않음 -->
+    <!-- 상태/만료 기준 일시/갱신 횟수는 바꾸지 않음 -->
     <update id="updateLostReport">
         UPDATE LOST_TPOF
            SET RGN_SN = #{report.rgnSn}
@@ -371,8 +371,8 @@
            AND NOW() <![CDATA[<=]]> EXPRY_CRTR_DT
     </update>
 
-    <!-- 만료 사전 알림 대상 : 정상 게시글의 실종 제보 중 종료일(날짜)이 오늘부터 days 일 뒤.
-         연장하면 종료일이 바뀌어 이전 종료일 기준 알림은 나가지 않고, 찾았어요·만료·삭제 글은 빠진다 -->
+    <!-- 만료 사전 알림 대상, 종료일이 오늘부터 days 일 뒤인 실종 제보.
+         연장하면 이전 종료일 알림은 안 나가고, 찾았어요/만료/삭제 글은 제외 -->
     <sql id="expiryAlarmCond">
             P.PST_STTS_CD = #{pstSttsCd}
         AND L.LOST_TPOF_STTS_CD = #{missingCd}

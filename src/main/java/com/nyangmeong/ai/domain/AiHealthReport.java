@@ -7,7 +7,7 @@ import lombok.Data;
 
 /**
  * [AI 건강리포트 VO]
- * - AI_HLTH_RPT : 반려동물당 1행 덮어쓰기
+ * - AI_HLTH_RPT, 반려동물당 1행 덮어쓰기
  */
 @Data
 public class AiHealthReport {

@@ -16,9 +16,9 @@ import jakarta.validation.constraints.Size;
 
 /**
  * [펫돌봄 모집 수정 요청]
- * - multipart/form-data, 보낸 필드만 바뀐다(null 은 그대로)
- * - pets·prtcShpCds 를 보내면 목록 교체, prtcPlcLat·prtcPlcLot 은 함께 보내며 보내면 돌봄 지역을 다시 계산한다
- * - keepAtchFileSns 를 보내면 그 목록에 없는 기존 이미지는 삭제, 보내지 않으면 기존 이미지 유지
+ * - multipart/form-data, 보낸 필드만 바뀜(null은 그대로)
+ * - pets/prtcShpCds를 보내면 목록 교체, prtcPlcLat/prtcPlcLot은 함께 보내며 돌봄 지역 다시 계산
+ * - keepAtchFileSns에 없는 기존 이미지는 삭제, 안 보내면 유지
  */
 public record CareRecruitmentUpdateRequest(
         @Size(min = 1, max = 2) List<@Valid CareRecruitmentPetRequestItem> pets,

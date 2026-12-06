@@ -2,7 +2,7 @@ package com.nyangmeong.global.response;
 
 /**
  * [목록 요청 조건]
- * - page 는 1부터, size 는 기본 20·최대 50
+ * - page 는 1부터, size 는 기본 20/최대 50
  * - 사용 예: PageHelper.startPage(pq.pageOrDefault(), pq.sizeOr(10))
  */
 public record PageQuery(Integer page, Integer size, String sort) {

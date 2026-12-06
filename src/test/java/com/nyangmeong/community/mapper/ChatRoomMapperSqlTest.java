@@ -14,9 +14,9 @@ import org.junit.jupiter.api.Test;
 import com.nyangmeong.community.dto.ChatRoomSearchCond;
 
 /**
- * [검사 - 채팅방 상대 닉네임·프로필 사진 SQL]
- * - DB 없이 Mapper XML 에서 만들어지는 SQL 이 파기 회원 표시 공통 조각(MemberDisplay)을 쓰는지 확인
- * - 채팅은 회원 두 명(글쓴이 O, 지원자 A)을 함께 읽으므로 별칭마다 조각이 들어가는지 본다
+ * [검사 - 채팅방 상대 닉네임/프로필 사진 SQL]
+ * - DB 없이 파기 회원 표시 조각(MemberDisplay)을 쓰는지 확인
+ * - 회원 두 명(글쓴이 O, 지원자 A)을 읽으므로 별칭마다 조각이 들어가는지
  */
 class ChatRoomMapperSqlTest {
 
@@ -33,7 +33,7 @@ class ChatRoomMapperSqlTest {
         }
     }
 
-    /** 파기 회원(이메일 HMAC 이 PURGED 로 시작)은 「탈퇴한 회원」 : MemberDisplay.xml 이 만드는 SQL */
+    /** 파기 회원은 「탈퇴한 회원」 (MemberDisplay.xml SQL) */
     private static String purgedNcnm(String alias) {
         return "CASE WHEN " + alias + ".MBR_STTS_CD = 'USRC0003' AND " + alias
                 + ".ACNT_EML_HMAC LIKE 'PURGED%' THEN '탈퇴한 회원' ELSE " + alias + ".MBR_NCNM END";

@@ -14,7 +14,7 @@ import jakarta.validation.constraints.Size;
 
 /**
  * [관찰 항목 등록 요청]
- * - multipart/form-data : 항목과 1회차를 함께 저장, 1회차는 변화 입력 없음 (FN-HLT-002-20~25·32)
+ * - multipart/form-data, 항목과 1회차를 함께 저장, 1회차는 변화 입력 없음
  */
 public record ObservationItemCreateRequest(
         @NotBlank @Size(max = 40) String obsrvArtclNm,

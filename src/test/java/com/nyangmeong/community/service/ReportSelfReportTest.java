@@ -27,7 +27,7 @@ import com.nyangmeong.member.service.MemberService;
 import com.nyangmeong.member.service.MemberSuspensionService;
 
 /**
- * [검사 - 자기 글·댓글 신고 차단]
+ * [검사 - 자기 글/댓글 신고 차단]
  */
 class ReportSelfReportTest {
 

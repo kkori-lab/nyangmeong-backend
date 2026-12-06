@@ -17,9 +17,9 @@ import tools.jackson.databind.json.JsonMapper;
 
 /**
  * [SNS 가입 확인 토큰]
- * - 신규 SNS 계정의 제공자·계정 ID·이메일·번호·연령 확인을 POST /members 로 이어 준다
- * - 저장소 없이 암호화(AES-GCM)로 변조를 막는다 : 개인정보가 들어 있어 서명만 하지 않는다
- * - 위조·만료·해석 불가는 모두 SNS_SIGNUP_TOKEN_INVALID
+ * - 신규 SNS 계정의 제공자/계정 ID/이메일/번호/연령 확인을 가입 요청으로 이어 줌
+ * - 저장소 없이 AES-GCM 암호화, 개인정보가 들어 있어 서명만 하지 않음
+ * - 위조/만료/해석 불가는 모두 SNS_SIGNUP_TOKEN_INVALID
  */
 @Component
 @RequiredArgsConstructor
@@ -33,7 +33,7 @@ public class SnsSignupTokenManager {
     private long validMinutes;
 
     /**
-     * 토큰 발급 : normalizedMblTelno 는 정규화한 번호, 없으면 null
+     * 토큰 발급, normalizedMblTelno는 정규화한 번호, 없으면 null
      */
     public String issue(SnsProfile profile, String normalizedMblTelno) {
         Instant now = Instant.now();

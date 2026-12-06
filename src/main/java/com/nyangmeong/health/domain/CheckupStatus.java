@@ -2,7 +2,7 @@ package com.nyangmeong.health.domain;
 
 /**
  * [검진기록 상태 코드]
- * - HLTG02 (CKUP_RCD.CKUP_RCD_STTS_CD)
+ * - HLTG02, CKUP_RCD.CKUP_RCD_STTS_CD
  */
 public enum CheckupStatus {
     COMPLETED("HLTC0006"),

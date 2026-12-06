@@ -43,7 +43,7 @@ import com.nyangmeong.member.service.EmailCertificationService;
 
 /**
  * [검사 - 이메일 인증 API]
- * - 로그인 쿠키 없이 열려 있다 / 재전송 제한은 4xx 에 재시도 시각 / 입력 형식 오류는 서비스까지 가지 않는다
+ * - 로그인 쿠키 없이 열림, 재전송 제한은 4xx에 재시도 시각, 입력 형식 오류는 서비스까지 안 감
  */
 @WebMvcTest(controllers = EmailCertificationController.class)
 @Import({SecurityConfig.class, JwtTokenProvider.class, JwtProperties.class, TokenCookies.class,

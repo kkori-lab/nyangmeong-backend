@@ -6,9 +6,9 @@ import lombok.Data;
 
 /**
  * [채팅 목록 항목]
- * - ctptMbr* : 보는 사람 기준 상대 회원
- * - lastMsgCn : 서비스가 복호화하거나 사진·주소 안내 문구로 바꾼다. 내가 나가기 전 메시지는 쓰지 않는다
- * - ctptLeft : 상대가 이 방을 나갔으면 true
+ * - ctptMbr*는 상대 회원
+ * - lastMsgCn은 서비스가 복호화하거나 사진/주소 안내 문구로 바꿈, 내가 나가기 전 메시지는 안 씀
+ * - ctptLeft는 상대가 나갔으면 true
  */
 @Data
 public class ChatRoomSummary {

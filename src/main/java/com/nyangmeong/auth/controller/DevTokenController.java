@@ -20,7 +20,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [개발용 토큰 발급]
- * - 로그인 API(YAY) 전까지 회원 번호로 쿠키 발급
+ * - 로그인 API 전까지 회원 번호로 쿠키 발급
  * - prod 프로필 제외, 로그인 구현 후 삭제
  */
 @Profile("!prod")

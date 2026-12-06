@@ -37,7 +37,7 @@ import com.nyangmeong.global.security.jwt.JwtTokenProvider;
 import com.nyangmeong.global.security.jwt.TokenCookies;
 
 /**
- * [검사 - 영수증 저장 전 확인·확인 후 저장 API]
+ * [검사 - 영수증 저장 전 확인/확인 후 저장 API]
  */
 @WebMvcTest(controllers = ReceiptSaveController.class)
 @Import({SecurityConfig.class, JwtTokenProvider.class, JwtProperties.class, TokenCookies.class,

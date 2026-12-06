@@ -27,7 +27,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [관리자 실종제보 서비스]
- * - SCR-ADM-021 목록·상세 (강제 만료·기간 조정 없음, 결정 12)
+ * - 목록/상세만, 강제 만료/기간 조정 없음
  */
 @Service
 @RequiredArgsConstructor
@@ -54,7 +54,7 @@ public class AdminLostReportService {
     }
 
     /**
-     * 상세 조회 (찾았어요는 제목·상태·처리 시각만, 조회수는 올리지 않음)
+     * 상세 조회 (찾았어요는 제목/상태/처리 시각만, 조회수 안 올림)
      */
     @Transactional(readOnly = true)
     public AdminLostReportResponse get(Long lostTpofSn) {
@@ -65,7 +65,7 @@ public class AdminLostReportService {
         if (LostReportStatus.FOUND.is(detail.getLostTpofSttsCd())) {
             return AdminLostReportResponse.closed(detail);
         }
-        /** 만료 배치가 없어 DB에는 실종으로 남으므로 만료 상태로 내린다 */
+        /** 만료 배치가 없어 DB에는 실종으로 남으므로 만료 상태로 바꿈 */
         if (LostReportStatus.MISSING.is(detail.getLostTpofSttsCd())
                 && detail.getExpryCrtrDt().isBefore(LocalDateTime.now())) {
             detail.setLostTpofSttsCd(LostReportStatus.EXPIRED.getCode());

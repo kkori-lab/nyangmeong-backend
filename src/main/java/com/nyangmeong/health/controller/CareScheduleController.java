@@ -32,7 +32,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [케어 캘린더 일정 컨트롤러]
- * - SCR-HLT-003 일정, AI 대화 일정 저장도 같은 등록 API (docs/api/health.md)
+ * - AI 대화 일정 저장도 같은 등록 API
  */
 @RestController
 @RequiredArgsConstructor
@@ -43,7 +43,7 @@ public class CareScheduleController {
 
     /**
      * 케어 캘린더 일정 목록
-     * - AI 도구 아님 : 대화창은 회원 단위 list_my_care_schedules 로 한 아이 일정도 읽음 (MyCareScheduleController)
+     * - AI 도구 아님, 대화창은 list_my_care_schedules 사용
      */
     @Operation(summary = "케어 캘린더 일정 목록")
     @GetMapping

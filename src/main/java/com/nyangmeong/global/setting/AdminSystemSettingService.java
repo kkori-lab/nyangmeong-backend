@@ -17,7 +17,7 @@ import lombok.RequiredArgsConstructor;
 /**
  * [운영 설정 수정]
  * - SYS_STNG 1행, 보낸 필드만 덮어쓰고 바뀐 항목의 전후 값만 감사 로그에 남김
- * - 조회가 매번 DB를 읽음 -> 저장하면 바로 반영 (읽기 쪽은 SystemSettingService)
+ * - 조회가 매번 DB를 읽어 저장하면 바로 반영 (읽기 쪽은 SystemSettingService)
  */
 @Service
 @RequiredArgsConstructor

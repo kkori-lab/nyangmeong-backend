@@ -7,9 +7,9 @@ import org.springframework.transaction.support.TransactionSynchronizationManager
 import lombok.RequiredArgsConstructor;
 
 /**
- * [알림·메일 이벤트 발행기]
- * - 트랜잭션 밖 발행 -> IllegalStateException
- * - 리스너가 커밋 뒤에 받으므로 트랜잭션 없이 발행하면 이벤트가 오류 없이 사라짐 (docs/convention/service.md)
+ * [알림/메일 이벤트 발행기]
+ * - 트랜잭션 밖에서 발행하면 IllegalStateException
+ * - 리스너가 커밋 뒤에 받으므로 트랜잭션 없이는 이벤트가 오류 없이 사라짐
  */
 @Component
 @RequiredArgsConstructor
@@ -45,6 +45,14 @@ public class EventPublisher {
      * 인증번호 메일 이벤트 발행
      */
     public void publish(CertificationMailEvent event) {
+        checkTransaction();
+        applicationEventPublisher.publishEvent(event);
+    }
+
+    /**
+     * 인앱 알림 숨김 이벤트 발행
+     */
+    public void publish(NotificationHideEvent event) {
         checkTransaction();
         applicationEventPublisher.publishEvent(event);
     }

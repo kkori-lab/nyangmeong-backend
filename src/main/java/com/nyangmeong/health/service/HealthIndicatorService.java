@@ -26,7 +26,6 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [메인 건강 지표 서비스]
- * - 메인 건강 대시보드 위젯 5종 값과 기준일 (SCR-HLT-002 메인 건강 지표, FN-MAN-005·006)
  * - 기록이 없는 지표는 null, 비교 대상이 없으면 대비 값은 null
  */
 @Service

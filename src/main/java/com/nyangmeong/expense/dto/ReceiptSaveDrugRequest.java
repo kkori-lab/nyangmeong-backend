@@ -12,8 +12,8 @@ import jakarta.validation.constraints.Size;
 
 /**
  * [영수증 저장 처방 약품 행]
- * - 금액은 받지 않는다 : 금액 대조는 화면에서만 (FN-AIM-009-03)
- * - 약품명 40자 (FN-AIM-009-26), 복용 상태는 HLTG06(복용중·종료)
+ * - 금액은 안 받음, 금액 대조는 화면에서만 대조
+ * - 약품명 40자, 복용 상태는 HLTG06(복용중/종료)
  */
 public record ReceiptSaveDrugRequest(
         @NotBlank @Size(max = 40) String mdcnNm,
@@ -22,3 +22,4 @@ public record ReceiptSaveDrugRequest(
         @NotNull @Positive Integer dayMdcnNmtm,
         @NotBlank @Pattern(regexp = "HLTC001[01]") @AiCode("HLTG06") String prscSttsCd) {
 }
+

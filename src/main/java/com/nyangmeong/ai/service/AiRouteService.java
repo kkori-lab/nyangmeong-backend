@@ -12,7 +12,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [AI 서버용 라우팅 매핑표 서비스]
- * - FN-ADM-080-04 : AI 서버는 DB에 붙지 않아 이 조회로 매핑표를 받는다
+ * - AI 서버는 DB에 붙지 않아 이 조회로 매핑표를 받음
  */
 @Service
 @RequiredArgsConstructor

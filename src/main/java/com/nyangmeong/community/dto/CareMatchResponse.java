@@ -9,8 +9,8 @@ import com.nyangmeong.community.domain.CareMatchCondition;
 
 /**
  * [펫돌봄 매칭 응답]
- * - cnd : 현재(가장 최근) 조건 버전
- * - cmptnDmnds : 완료 요청 회차 목록(회차 순)
+ * - cnd는 가장 최근 조건 버전
+ * - cmptnDmnds는 완료 요청 회차 목록
  */
 public record CareMatchResponse(
         Long petPrtcMtchSn,

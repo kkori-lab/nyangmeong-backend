@@ -56,7 +56,7 @@ import com.nyangmeong.global.validation.ProfanityFilter;
 import com.nyangmeong.pet.service.BreedService;
 
 /**
- * [검사 - 실종센터 목록·상세·등록·수정·삭제·찾았어요·연장]
+ * [검사 - 실종센터 목록/상세/등록/수정/삭제/찾았어요/연장]
  */
 class LostReportServiceTest {
 
@@ -83,7 +83,7 @@ class LostReportServiceTest {
             fileStore, new OwnerAuthorizer(), systemSettingService, fieldCryptoService, regionService,
             breedService, eventPublisher, mock(ProfanityFilter.class));
 
-    /** 운영 설정 기본값 (작성자 상세가 찾았어요 미리보기 문구를 만들 때 읽는다) */
+    /** 운영 설정 기본값, 찾았어요 미리보기 문구에 쓰임 */
     @BeforeEach
     void stubSetting() {
         when(systemSettingService.get()).thenReturn(new SystemSetting());
@@ -177,7 +177,7 @@ class LostReportServiceTest {
         when(lostReportMapper.selectDetail(LOST, NORMAL)).thenReturn(missing());
     }
 
-    // ===== 목록 =====
+    /** 목록 */
 
     @Test
     void 목록은_정상_글만_기본_12건으로_조회한다() {
@@ -228,7 +228,7 @@ class LostReportServiceTest {
                 "CMUC0008", true);
     }
 
-    // ===== 상세 =====
+    /** 상세 */
 
     @Test
     void 작성자는_연락처와_만료일을_본다() {
@@ -432,7 +432,7 @@ class LostReportServiceTest {
         assertError(() -> service.getReport(MBR, 99L), ErrorCode.LOST_REPORT_NOT_FOUND);
     }
 
-    // ===== 등록 =====
+    /** 등록 */
 
     @Test
     void 정상_등록은_게시글_제보_이력을_저장하고_연락처를_암호화한다() {
@@ -473,7 +473,7 @@ class LostReportServiceTest {
 
     @Test
     void 품종은_마스터_선택과_직접_입력을_함께_보내면_400() {
-        // 품종은 선택 항목이 됐다(사람 결정 2026-11-06) : 둘 다 없는 것은 허용, 둘 다 있는 것만 거절
+        /** 품종은 선택 항목, 둘 다 있을 때만 거절 */
         assertError(() -> service.create(MBR, create(1L, "믹스", true, null)), ErrorCode.INVALID_INPUT_VALUE);
         verify(postMapper, never()).insertPost(any());
     }
@@ -586,7 +586,7 @@ class LostReportServiceTest {
         verify(postMapper, never()).insertPost(any());
     }
 
-    // ===== 수정 =====
+    /** 수정 */
 
     @Test
     void 좌표가_그대로면_실종지역을_다시_계산하지_않는다() {
@@ -697,7 +697,7 @@ class LostReportServiceTest {
         assertThat(added.getValue().getSortSeq()).isEqualTo(1);
     }
 
-    // ===== 삭제 =====
+    /** 삭제 */
 
     @Test
     void 작성자_삭제는_게시글_상태를_삭제로_바꾸고_이력을_남긴다() {
@@ -723,7 +723,7 @@ class LostReportServiceTest {
         assertError(() -> service.delete(MBR, LOST), ErrorCode.LOST_REPORT_NOT_FOUND);
     }
 
-    // ===== 찾았어요 =====
+    /** 찾았어요 */
 
     @Test
     void 찾았어요_전환은_이력과_완료_안내_댓글을_남긴다() {
@@ -740,7 +740,7 @@ class LostReportServiceTest {
         verify(commentMapper).insertAutoComment(comment.capture());
         assertThat(comment.getValue().getPstSn()).isEqualTo(PST);
         assertThat(comment.getValue().getMbrSn()).isEqualTo(MBR);
-        /** 코드 상수 대신 운영 설정 기본 문구(「🎉 [펫이름]가 …」)에 펫 이름을 넣는다 (2026-11-20) */
+        /** 운영 설정 기본 문구에 펫 이름을 넣음 */
         assertThat(comment.getValue().getCmntCn()).isEqualTo("🎉 보리가 무사히 가족 품으로 돌아왔어요!");
     }
 
@@ -761,7 +761,7 @@ class LostReportServiceTest {
         verify(lostReportMapper, never()).updateFound(anyLong(), anyString(), anyString());
     }
 
-    // ===== 게시 기간 연장 =====
+    /** 게시 기간 연장 */
 
     @Test
     void 연장_창_안이면_연장한다() {

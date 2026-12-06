@@ -8,8 +8,8 @@ import com.nyangmeong.notification.domain.NotificationReceiveSetting;
 
 /**
  * [알림 설정 응답]
- * - 이메일은 가입 이메일 마스킹 (변경 불가, FN-COM-008-03)
- * - expndLimSetYn: 월 지출 한도 설정 여부 (미설정 시 가계부 이동 안내, FN-COM-008-10)
+ * - 이메일은 가입 이메일 마스킹 (변경 불가)
+ * - expndLimSetYn: 월 지출 한도 설정 여부, 미설정이면 화면이 가계부 이동 안내
  */
 public record NotificationSettingResponse(String maskedAcntEml, boolean emlNotiRcptnYn, boolean inappNotiRcptnYn,
         boolean careSchdlNotiRcptnYn, List<NotificationLeadTime> leadTimes, boolean mtchDlngNotiRcptnYn,

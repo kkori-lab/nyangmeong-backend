@@ -9,9 +9,9 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 /**
- * [지출 등록 반려동물·금액 줄]
- * - petSn 이 null 이면 공용 (FN-MYP-031-02·03)
- * - idmptDmndId : 줄마다 다른 값, 중복 클릭·재전송 방지
+ * [지출 등록 반려동물/금액 줄]
+ * - petSn이 null이면 공용
+ * - idmptDmndId는 줄마다 다른 값, 중복 클릭/재전송 방지
  */
 public record ExpenseLineRequest(
         Long petSn,

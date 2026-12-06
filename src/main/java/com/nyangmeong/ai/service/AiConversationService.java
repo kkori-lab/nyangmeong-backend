@@ -28,8 +28,8 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [AI 대화 서비스]
- * - SCR-AIM-011 대화 저장·조회·삭제, Python AI 서버가 /internal/ai/** 로 호출
- * - 제목·내용은 FieldCryptoService 로 암호화해 저장, 남의 대화는 없는 대화와 같은 NOT_FOUND
+ * - 대화 저장/조회/삭제, Python AI 서버가 /internal/ai/**로 호출
+ * - 제목/내용은 FieldCryptoService로 암호화해 저장, 남의 대화는 없는 대화와 같은 NOT_FOUND
  */
 @Service
 @RequiredArgsConstructor
@@ -127,7 +127,7 @@ public class AiConversationService {
         if (role == null) {
             throw new CustomException(ErrorCode.INVALID_INPUT_VALUE);
         }
-        /** 사용자 질문은 1,000자 (FN-AIM-001-04), AI 답변은 DTO 상한 10,000자 */
+        /** 사용자 질문은 1,000자, AI 답변은 DTO 상한 10,000자 (FN-AIM-001-04) */
         if (role == AiMessageRole.USER && req.cnvrsCn().length() > USER_MESSAGE_MAX_LENGTH) {
             throw new CustomException(ErrorCode.INVALID_INPUT_VALUE);
         }
@@ -172,7 +172,7 @@ public class AiConversationService {
         try {
             petAuthorizer.checkCaregiver(mbrSn, petSn);
         } catch (CustomException e) {
-            /** 존재 여부를 알려 주지 않기 위해 코드를 통일 */
+            /** 존재 여부를 숨기려고 코드를 통일 */
             throw new CustomException(ErrorCode.NOT_FOUND);
         }
     }
@@ -215,7 +215,7 @@ public class AiConversationService {
     }
 
     /**
-     * 관리자 대시보드 일별 AI 대화 수 조회 (사용자 메시지, fromDt 이상 toDt 미만)
+     * 관리자 대시보드 일별 AI 대화 수 (사용자 메시지, fromDt 이상 toDt 미만)
      */
     @Transactional(readOnly = true)
     public List<AdminDailyAiChatSummary> getDailyUserMessageCounts(LocalDateTime fromDt, LocalDateTime toDt) {

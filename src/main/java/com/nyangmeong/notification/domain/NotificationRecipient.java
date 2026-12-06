@@ -4,7 +4,7 @@ import lombok.Data;
 
 /**
  * [알림 수신자 VO]
- * - MBR 의 메일 주소·치환용 닉네임 컬럼만
+ * - MBR의 메일 주소와 치환용 닉네임 컬럼만 담음
  */
 @Data
 public class NotificationRecipient {
@@ -12,3 +12,4 @@ public class NotificationRecipient {
     private String acntEmlEnc;
     private String mbrNcnm;
 }
+

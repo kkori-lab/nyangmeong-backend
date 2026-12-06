@@ -43,9 +43,9 @@ import com.nyangmeong.member.service.TermsService;
 
 /**
  * [검사 - 회원 AI 쓰기 카드 도구]
- * - draft_member_nickname_update : PATCH 본문 mbrNcnm 하나(필수·10자·패턴)
- * - draft_member_profile_update : PATCH multipart, 사진·기본 이미지 되돌리기 2칸, 휴대전화번호는 싣지 않음
- * - mark_service_tutorial_viewed : PUT 본문 없음(멱등), 칸 없음
+ * - draft_member_nickname_update는 PATCH 본문 mbrNcnm 하나(필수/10자/패턴)
+ * - draft_member_profile_update는 PATCH multipart, 사진/기본 이미지 되돌리기 2칸, 휴대전화번호는 안 실음
+ * - mark_service_tutorial_viewed는 PUT 본문 없음(멱등), 칸 없음
  */
 @WebMvcTest(controllers = {AiToolCatalogController.class, MemberController.class, TermsController.class})
 @Import({SecurityConfig.class, JwtTokenProvider.class, JwtProperties.class, TokenCookies.class,

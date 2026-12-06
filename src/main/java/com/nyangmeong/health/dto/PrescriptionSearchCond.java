@@ -6,7 +6,7 @@ import lombok.Data;
 
 /**
  * [처방약 목록 검색 조건]
- * - 검진기록 1건 단위, ckupRcdSn 이 없으면 반려동물 전체 (FN-HLT-005-03·HLT-011-08)
+ * - 검진기록 1건 단위, ckupRcdSn 이 없으면 반려동물 전체
  */
 @Data
 public class PrescriptionSearchCond {

@@ -6,7 +6,7 @@ import lombok.NoArgsConstructor;
 
 /**
  * [영수증으로 만든 검진기록]
- * - 같은 요청 재전송 응답용 (FN-HLT-002-45)
+ * - 같은 요청 재전송 응답용
  */
 @Data
 @NoArgsConstructor

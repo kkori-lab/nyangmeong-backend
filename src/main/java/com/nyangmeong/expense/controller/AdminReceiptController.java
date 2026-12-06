@@ -20,7 +20,6 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [관리자 영수증 OCR 현황 컨트롤러]
- * - SCR-ADM-082 처리 현황 영수증 OCR 탭 (FN-ADM-082-01)
  */
 @RestController
 @RequiredArgsConstructor

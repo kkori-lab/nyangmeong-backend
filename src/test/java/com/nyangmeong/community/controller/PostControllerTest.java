@@ -54,7 +54,7 @@ import com.nyangmeong.global.security.jwt.JwtTokenProvider;
 import com.nyangmeong.global.security.jwt.TokenCookies;
 
 /**
- * [검사 - 펫이야기 게시글·댓글·신고 API]
+ * [검사 - 펫이야기 게시글/댓글/신고 API]
  */
 @WebMvcTest(controllers = { PostController.class, CommentController.class, ReportController.class,
         CommunityAiCommentaryController.class })

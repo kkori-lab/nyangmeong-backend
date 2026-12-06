@@ -18,9 +18,9 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [AI 등록 카드 컨텍스트 서비스]
- * - SCR-AIM-012 Python AI 서버가 반려동물 결정·같은 이름 케어 항목 안내에 쓴다
+ * - Python AI 서버가 반려동물 결정/같은 이름 케어 항목 안내에 씀
  * - 반려동물은 공동양육 포함 회원이 양육하는 전부
- * - 종은 코드가 아니라 이름(PETG01)으로 준다. AI가 코드 값을 두지 않게
+ * - 종은 코드가 아니라 이름(PETG01)으로 줌, AI가 코드 값을 두지 않게
  */
 @Service
 @RequiredArgsConstructor

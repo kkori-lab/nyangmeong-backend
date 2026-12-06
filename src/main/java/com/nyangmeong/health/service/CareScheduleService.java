@@ -32,9 +32,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [케어 캘린더 일정]
- * - 일정 조회·등록·수정·삭제 (SCR-HLT-003, AI 대화 등록 FN-AIM-012-13·14)
- * - 병원 일정: 검진유형·병원명 필수, 그 외: 일정명 필수 (FN-HLT-003-35)
- * - 케어미션 반영은 직접 등록 출처만 (AI 대화·검진기록 연동 일정은 제외)
+ * - 케어미션 반영은 직접 등록한 일정만 대상
  */
 @Service
 @RequiredArgsConstructor
@@ -89,7 +87,7 @@ public class CareScheduleService {
 
     /**
      * 일정일의 병원 일정 목록 조회
-     * - 케어 일정 사전 알림 배치용 : 권한 검사 없음, 삭제된 일정·반려동물 제외 (FN-AIM-006-02)
+     * - 케어 일정 사전 알림 배치용, 권한 검사 없음
      */
     @Transactional(readOnly = true)
     public List<HospitalScheduleSummary> searchHospitalSchedules(LocalDate schdlYmd) {
@@ -181,7 +179,7 @@ public class CareScheduleService {
             careScheduleMapper.updateLinkedCareItemsPet(schdlSn, req.petSn(), actorId);
             careScheduleMapper.updateLinkedRepeatPreventionsPet(schdlSn, req.petSn(), actorId);
         }
-        /** 병원 일정의 병원명·검진유형이 바뀌면 연결 검진기록 전부에 반영, 병원 외 종류로 바뀌면 검진기록 유지 (※신규 정책) */
+        /** 병원명/검진유형 변경은 연결 검진기록 전부에 반영 */
         if (kind == ScheduleKind.HOSPITAL && schedule.getHsptlNm() != null
                 && (!schedule.getHsptlNm().equals(beforeHsptlNm)
                         || !schedule.getCkupTypeCd().equals(beforeCkupTypeCd))) {
@@ -213,7 +211,7 @@ public class CareScheduleService {
     }
 
     /**
-     * 종류에 맞지 않는 필드 비움·시간 미입력 시각 정리
+     * 종류에 맞지 않는 필드 비움/시간 미입력 시각 정리
      */
     private void normalize(Schedule schedule, ScheduleKind kind) {
         if (kind == ScheduleKind.HOSPITAL) {
@@ -229,7 +227,7 @@ public class CareScheduleService {
     }
 
     /**
-     * 종류별 필수값·공통코드 검사
+     * 종류별 필수값/공통코드 검사
      */
     private void check(Schedule schedule, ScheduleKind kind) {
         if (schedule.getSchdlDt() == null) {
@@ -271,3 +269,4 @@ public class CareScheduleService {
         return value == null || value.isBlank() ? null : value.trim();
     }
 }
+

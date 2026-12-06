@@ -42,7 +42,7 @@ import lombok.Data;
 
 /**
  * [검사 - /internal/ai/tools 쿼리 칸 수집]
- * - @ModelAttribute 검색 조건 클래스 필드, 경로 변수와 같은 이름 필드 제외, PageQuery page·size
+ * - @ModelAttribute 검색 조건 클래스 필드, 경로 변수와 같은 이름 필드 제외, PageQuery page/size
  */
 @WebMvcTest(controllers = AiToolCatalogController.class)
 @Import({SecurityConfig.class, JwtTokenProvider.class, JwtProperties.class, TokenCookies.class,

@@ -39,7 +39,7 @@ import jakarta.validation.constraints.Size;
 
 /**
  * [검사 - 도구 목록 칸 제외 @AiExclude]
- * - 싣지 못하는 모양(중첩 객체·값 목록)의 칸에 붙이면 그 칸만 빠지고 도구는 실린다
+ * - 싣지 못하는 모양(중첩 객체/값 목록)의 칸에 붙이면 그 칸만 빠지고 도구는 실림
  */
 @WebMvcTest(controllers = AiToolCatalogController.class)
 @Import({SecurityConfig.class, JwtTokenProvider.class, JwtProperties.class, TokenCookies.class,

@@ -26,12 +26,12 @@ public interface NoticeMapper {
     Notice selectNotice(Long ntcMttrSn);
 
     /**
-     * 관리자 공지 목록 조회 (비노출 포함, 제목 검색)
+     * 관리자 공지 목록 (비노출 포함, 제목 검색)
      */
     List<AdminNoticeSummary> selectAdminList(@Param("keyword") String keyword);
 
     /**
-     * 관리자 공지 단건 조회 (사용 여부 무관)
+     * 관리자 공지 단건 (사용 여부 가리지 않음)
      */
     Notice selectAdminNotice(Long ntcMttrSn);
 

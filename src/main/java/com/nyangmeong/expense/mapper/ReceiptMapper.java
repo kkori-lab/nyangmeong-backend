@@ -48,7 +48,7 @@ public interface ReceiptMapper {
     Receipt selectByIdmptDmndId(@Param("idmptDmndId") String idmptDmndId);
 
     /**
-     * 저장 완료 처리 : 상태, 저장 일시, 멱등 요청 ID
+     * 저장완료 반영, 상태/저장 일시/멱등 요청 ID
      */
     int updateSaved(@Param("recptSn") Long recptSn, @Param("bfrSttsCds") List<String> bfrSttsCds,
             @Param("aftrSttsCd") String aftrSttsCd, @Param("idmptDmndId") String idmptDmndId);
@@ -64,24 +64,24 @@ public interface ReceiptMapper {
     String selectLastChgRsn(@Param("recptSn") Long recptSn);
 
     /**
-     * 관리자 OCR 현황 건수 묶음 : 기간·출처만 건다 (SCR-ADM-082)
+     * 관리자 OCR 현황 건수 묶음, 기간/출처만 걸음
      */
     AdminReceiptSummary selectAdminReceiptSummary(@Param("cond") AdminReceiptSearchCond cond,
             @Param("scsCds") List<String> scsCds, @Param("failCd") String failCd, @Param("prcsCd") String prcsCd,
             @Param("errCd") String errCd);
 
     /**
-     * 관리자 OCR 현황 목록 : 기간·출처·상태, 최신순 (SCR-ADM-082)
+     * 관리자 OCR 현황 목록, 기간/출처/상태 조건, 최신순
      */
     List<AdminReceiptRow> selectAdminReceiptList(@Param("cond") AdminReceiptSearchCond cond);
 
     /**
-     * 관리자 원본 보기용 첨부파일 번호 (회원 소유 검사 없음, SCR-ADM-082)
+     * 관리자 원본 보기용 첨부파일 번호 (회원 소유 검사 없음)
      */
     Long selectAtchFileSn(@Param("recptSn") Long recptSn);
 
     /**
-     * 관리자 대시보드 일별 OCR 요청 수 조회 (fromDt 이상 toDt 미만)
+     * 관리자 대시보드 일별 OCR 요청 수 (fromDt 이상 toDt 미만)
      */
     List<AdminDailyOcrRequestSummary> selectDailyRequestCounts(@Param("fromDt") LocalDateTime fromDt,
             @Param("toDt") LocalDateTime toDt);

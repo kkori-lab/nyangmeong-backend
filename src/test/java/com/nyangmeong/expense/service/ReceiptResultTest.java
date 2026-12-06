@@ -34,7 +34,7 @@ import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.json.JsonMapper;
 
 /**
- * [검사 - AI 대화창 업로드 출처·분석 결과 다시 열기] (FN-AIM-013-04·06)
+ * [검사 - AI 대화창 업로드 출처/분석 결과 다시 열기] (FN-AIM-013-04, 013-06)
  */
 class ReceiptResultTest {
 

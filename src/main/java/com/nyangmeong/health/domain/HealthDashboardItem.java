@@ -1,11 +1,13 @@
 package com.nyangmeong.health.domain;
 
 import java.util.Arrays;
+import java.util.EnumSet;
 import java.util.Optional;
+import java.util.Set;
 
 /**
  * [건강기록 대시보드 항목 코드]
- * - HLTG25 (MBR_DSHBD_WDGT.DSHBD_WDGT_CD) : 선언 순서가 기본 순서
+ * - HLTG25, 선언 순서가 기본 순서
  */
 public enum HealthDashboardItem {
     WEIGHT("HLTC0084"),
@@ -21,6 +23,9 @@ public enum HealthDashboardItem {
     ALLERGY("HLTC0094"),
     VACC("HLTC0095"),
     CARE("HLTC0096");
+
+    /** 튜토리얼 추천 항목, 체중/식사량/음수량 (프론트 RECOMMENDED_IDS와 같게) */
+    private static final Set<HealthDashboardItem> RECOMMENDED = EnumSet.of(WEIGHT, MEAL, WATER);
 
     private final String code;
 
@@ -41,5 +46,12 @@ public enum HealthDashboardItem {
      */
     public static Optional<HealthDashboardItem> of(String code) {
         return Arrays.stream(values()).filter(item -> item.is(code)).findFirst();
+    }
+
+    /**
+     * 튜토리얼 추천 항목 여부
+     */
+    public static boolean isRecommended(String code) {
+        return of(code).map(RECOMMENDED::contains).orElse(false);
     }
 }

@@ -7,7 +7,7 @@ import lombok.Data;
 
 /**
  * [일별미션 VO]
- * - DAY_MSN 1:1, MBR_SN = 출제 때의 주양육자(포인트 적립 대상), CMPTN_MBR_SN = 완료한 회원
+ * - DAY_MSN 1:1, MBR_SN은 출제 때의 주양육자, CMPTN_MBR_SN은 완료한 회원
  */
 @Data
 public class DayMsn {

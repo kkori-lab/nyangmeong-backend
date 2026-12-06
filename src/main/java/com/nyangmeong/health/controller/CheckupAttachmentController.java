@@ -38,7 +38,6 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [검진기록 첨부 컨트롤러]
- * - SCR-HLT-005 첨부 자료 목록·등록·파일·교체·삭제 (docs/api/health.md)
  */
 @RestController
 @RequiredArgsConstructor

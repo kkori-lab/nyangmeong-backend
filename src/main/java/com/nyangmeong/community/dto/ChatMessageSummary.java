@@ -7,9 +7,9 @@ import lombok.Data;
 
 /**
  * [채팅 메시지 항목]
- * - 목록 조회와 실시간 전송에 같이 쓴다
- * - msgCn·shrnAddr 는 DB 에서 암호문으로 받아 서비스가 복호화하고, dtlAddr 는 주소 문자열에서 나눈다
- * - mine 은 받는 사람 기준이라 전송할 때마다 만든다
+ * - 목록 조회와 실시간 전송 공용
+ * - msgCn/shrnAddr는 DB 암호문을 서비스가 복호화, dtlAddr는 주소 문자열에서 나눔
+ * - mine은 받는 사람마다 달라 전송할 때마다 만듦
  */
 @Data
 public class ChatMessageSummary {

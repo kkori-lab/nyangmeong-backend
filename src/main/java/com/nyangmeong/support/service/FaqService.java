@@ -20,7 +20,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * [자주 묻는 질문 서비스]
- * - SCR-CSC-002 목록, 작성은 관리자 기능이라 없음
+ * - 작성은 관리자 기능이라 없음
  */
 @Service
 @RequiredArgsConstructor
@@ -29,7 +29,7 @@ public class FaqService {
     private final FaqMapper faqMapper;
 
     /**
-     * FAQ 목록 조회 (카테고리·키워드는 AND)
+     * FAQ 목록 (카테고리/키워드는 AND)
      */
     @Transactional(readOnly = true)
     public PageResponse<FaqSummary> search(FaqSearchCond cond, PageQuery pq) {
