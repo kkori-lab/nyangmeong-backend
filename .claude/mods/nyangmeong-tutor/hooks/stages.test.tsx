@@ -40,7 +40,7 @@ function setup(on: any) {
   on('ui.scroll', () => ({}) as any)
 }
 
-test('단계를 주면 세로 레일에 단계가 보이고 오른쪽엔 지금 단계 박스만 보인다', async ($, on) => {
+test('단계를 주면 흐름도 노드가 단계이고 펼친 내용엔 지금 단계 박스만 보인다', async ($, on) => {
   setup(on)
   await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
   const res: any = await $.tool.call({ tool: 'mcp__nyangmeong-tutor__tutor_chain', feature: '저장', boxes: BOXES, stages: STAGES })
@@ -66,12 +66,7 @@ test('단계를 주면 세로 레일에 단계가 보이고 오른쪽엔 지금 
   expect(await ui2.find({ type: 'Text', text: /① 누름/ })).toBeFalsy()
   expect((await ui2.find({ type: 'Text', text: /갈림길: 400 칸별 오류/ }))?.text).toBeTruthy()
 
-  await ui2.press({ key: 'tutor-rail-fold' } as any)
   await ui2.unmount()
-  const ui3 = await $.ui.mount({ ...PANE, surface: 'desktop' })
-  expect((await ui3.find({ type: 'Button', key: 'stage-2' } as any))?.text).toBe('○ 3')
-  expect((await ui3.find({ type: 'Button', key: 'stage-1' } as any))?.text).toBe('● 2')
-  await ui3.unmount()
 })
 
 test('tutor_focus: 박스 번호는 그 박스의 단계로, stage는 그 단계로 옮긴다', async ($, on) => {
@@ -88,7 +83,7 @@ test('tutor_focus: 박스 번호는 그 박스의 단계로, stage는 그 단계
   expect(JSON.stringify(r2)).toContain('단계 4/4')
 })
 
-test('단계 입력이 틀리면 거절하고, 좁은 패널은 레일을 처음부터 접는다', async ($, on) => {
+test('단계 입력이 틀리면 거절하고, 좁은 패널에서도 단계 노드가 그려진다', async ($, on) => {
   setup(on)
   await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
   const bad: any = await $.tool.call({
@@ -109,25 +104,18 @@ test('단계 입력이 틀리면 거절하고, 좁은 패널은 레일을 처음
   await $.tool.call({ tool: 'mcp__nyangmeong-tutor__tutor_chain', feature: '저장', boxes: BOXES, stages: STAGES })
   await $.tool.call({ tool: 'mcp__nyangmeong-tutor__tutor_focus', stage: 0 })
   const ui = await $.ui.mount({ ...PANE, surface: 'desktop', props: { ...PANE.props, bodyColumns: 40 } } as any)
-  expect((await ui.find({ type: 'Button', key: 'stage-0' } as any))?.text).toBe('● 1')
+  expect((await ui.find({ type: 'Button', key: 'stage-0' } as any))?.text).toContain('┃1.')
   await ui.unmount()
 })
 
-test('레일: 경계선, 단계 카드를 누르면 이동, 지난 단계 ✔ 없음, 카드엔 이름만', async ($, on) => {
+test('흐름도: 단계 노드를 누르면 이동, 지난 단계 ✔ 없음, 갈림길은 그 단계에서만', async ($, on) => {
   setup(on)
   await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
   await $.tool.call({ tool: 'mcp__nyangmeong-tutor__tutor_chain', feature: '저장', boxes: BOXES, stages: STAGES })
   await $.tool.call({ tool: 'mcp__nyangmeong-tutor__tutor_focus', stage: 0 })
   const ui = await $.ui.mount({ ...PANE, surface: 'desktop' })
-  const railBox: any = await ui.find({ type: 'Box', key: 'tutor-rail' } as any)
-  expect(railBox?.props?.borderStyle).toBeFalsy()
-  const card: any = await ui.find({ type: 'Box', key: 'stage-card-0' } as any)
-  expect(card?.props?.borderStyle).toBe('round')
-  const divider: any = await ui.find({ type: 'Box', key: 'tutor-divider' } as any)
-  expect(divider).toBeTruthy()
-  expect((await ui.findAll({ type: 'Text', text: /^│$/ })).length).toBeGreaterThan(5)
-  expect((await ui.find({ type: 'Button', key: 'stage-2' } as any))?.text).toBe('○ 3. 서버 검사')
-  expect((await ui.find({ type: 'Button', key: 'stage-1' } as any))?.text).toBe('○ 2. API 요청')
+  expect((await ui.find({ type: 'Button', key: 'stage-2' } as any))?.text).toContain('│3. 서버 검사')
+  expect((await ui.find({ type: 'Button', key: 'stage-1' } as any))?.text).toContain('│2. API 요청')
   expect(await ui.find({ type: 'Text', text: /400 칸별/ })).toBeFalsy()
   await ui.press({ key: 'stage-2' } as any)
   await ui.unmount()
@@ -138,20 +126,20 @@ test('레일: 경계선, 단계 카드를 누르면 이동, 지난 단계 ✔ �
   await ui2.unmount()
 })
 
-test('머리에 체인에 나오는 저장소만 범례로 보인다', async ($, on) => {
+test('흐름도 머리에 체인에 나오는 저장소만 레인 이름으로 보인다', async ($, on) => {
   setup(on)
   await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
   await $.tool.call({ tool: 'mcp__nyangmeong-tutor__tutor_chain', feature: '저장', boxes: BOXES, stages: STAGES })
   await $.tool.call({ tool: 'mcp__nyangmeong-tutor__tutor_focus', stage: 0 })
   const ui = await $.ui.mount({ ...PANE, surface: 'desktop' })
-  expect((await ui.find({ type: 'Text', text: /^● 프론트$/ }))?.props).toMatchObject({ color: 'cyan' })
-  expect((await ui.find({ type: 'Text', text: /^● 백엔드$/ }))?.props).toMatchObject({ color: 'green' })
-  expect((await ui.find({ type: 'Text', text: /^● DB$/ }))?.props).toMatchObject({ color: 'yellow' })
-  expect(await ui.find({ type: 'Text', text: /^● AI 서버$/ })).toBeFalsy()
+  expect((await ui.find({ type: 'Text', text: /^프론트$/ }))?.props).toMatchObject({ color: 'cyan' })
+  expect((await ui.find({ type: 'Text', text: /^백엔드$/ }))?.props).toMatchObject({ color: 'green' })
+  expect((await ui.find({ type: 'Text', text: /^DB$/ }))?.props).toMatchObject({ color: 'yellow' })
+  expect(await ui.find({ type: 'Text', text: /AI 서버/ })).toBeFalsy()
   await ui.unmount()
 })
 
-test('레일 카드 사이에 다음 단계로 넘어가는 화살표가 보인다', async ($, on) => {
+test('단계 노드 사이에 화살표가 보이고 박스 arrow 글은 흐름도에 없다', async ($, on) => {
   setup(on)
   await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
   const boxes = BOXES.map((b, i) => (i === 1 ? { ...b, arrow: 'POST /bulk' } : b))
@@ -159,7 +147,7 @@ test('레일 카드 사이에 다음 단계로 넘어가는 화살표가 보인�
   await $.tool.call({ tool: 'mcp__nyangmeong-tutor__tutor_focus', stage: 0 })
   const ui = await $.ui.mount({ ...PANE, surface: 'desktop' })
   expect(await ui.find({ type: 'Text', text: /↓ POST/ })).toBeFalsy()
-  expect((await ui.findAll({ type: 'Text', text: /^  ↓$/ })).length).toBe(3)
+  expect((await ui.findAll({ type: 'Text', text: /▼/ })).length).toBeGreaterThanOrEqual(3)
   await ui.unmount()
 })
 
