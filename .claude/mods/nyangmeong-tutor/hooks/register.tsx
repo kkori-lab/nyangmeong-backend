@@ -6,17 +6,16 @@ import type { Chain, ChainBox, ChainLine, ChainStage, FileView, IoKind, Lane, St
 const PANE = 'nyangmeong-tutor'
 const TITLE = '튜터 · 코드 체인'
 const MAX_LINES = 14
-/** 세로 레일 폭(칸, 단계 카드 테두리 양쪽 2칸 포함). 오른쪽 세로선 1칸은 따로. 접으면 번호만 */
-const RAIL_WIDTH = 19
-const RAIL_FOLDED_WIDTH = 6
-/** 패널이 이 폭보다 좁으면 레일을 처음부터 접는다 */
-const RAIL_AUTO_FOLD_BELOW = 50
 const chain = atom({ plugin: 'nyangmeong-tutor', key: 'chain' } as const, null, {
   shape: 'chain-2',
 })
 
 const FILE_STEP = 80
 const fileView = atom({ plugin: 'nyangmeong-tutor', key: 'file' } as const, null, { shape: 'file-1' })
+/** 흐름도와 코드 배치: 지금 단계 노드 아래로 펼침(accordion) 또는 왼쪽 흐름도 · 오른쪽 코드(side) */
+const layout = atom({ plugin: 'nyangmeong-tutor', key: 'layout' } as const, 'accordion', { shape: 'layout-1' })
+/** 좌우 배치에서 흐름도 쪽이 차지하는 몫 */
+const SIDE_RATIO = 0.45
 
 const LANE_NAME: Record<Lane, string> = { front: '프론트', ai: 'AI 서버', back: '백엔드', db: 'DB' }
 const LANE_COLOR: Record<Lane, string> = { front: 'cyan', ai: 'magenta', back: 'green', db: 'yellow' }
@@ -340,8 +339,10 @@ async function openInEditor($: any, path: string, line: number): Promise<boolean
 }
 
 /** 박스의 파일을 패널 아래쪽에 연다: 그 줄 앞뒤만 읽어 두고 "더 보기"로 넓힌다 */
-async function openFileView($: any, b: ChainBox) {
+async function openFileView($: any, b: ChainBox, index?: number) {
   const all = await readLines($, b.path)
+  // A later move already changed the box: drop this late read
+  if (index !== undefined && (await read($, chain))?.current !== index) return
   const line = b.openLine
   const marks = b.lines.flatMap(l => ('gap' in l || !l.isMarked ? [] : [l.n]))
   const from = Math.max(1, line - 30)
@@ -355,37 +356,36 @@ async function openFileView($: any, b: ChainBox) {
   }
 }
 
-/** 박스를 옮긴다. 파일이 열려 있으면 파일도 그 박스의 파일로 따라간다 */
-async function focusBox($: any, index: number): Promise<Chain | null> {
+/**
+ * 지금 박스를 옮긴다. pick은 최신 체인에서 새 박스 번호를 고른다(연타해도 최신 상태 기준).
+ * 파일이 열려 있으면 파일도 그 박스의 파일로 따라간다
+ */
+async function moveTo($: any, pick: (old: Chain) => number): Promise<Chain | null> {
   let moved: Chain | null = null
   await update($, chain, old => {
     if (!old) return old
-    const current = Math.max(0, Math.min(index, old.boxes.length - 1))
+    const current = Math.max(0, Math.min(pick(old), old.boxes.length - 1))
     moved = { ...old, current, stage: stageOf(old, current), view: 'stage' }
     return moved
   })
   const c = moved as Chain | null
   const box = c ? c.boxes[c.current] : undefined
-  if (box && (await read($, fileView))) await openFileView($, box)
+  if (c && box && (await read($, fileView))) await openFileView($, box, c.current)
   return c
 }
 
-/** 단계를 옮긴다: 그 단계의 첫 박스를 지금 박스로. 파일이 열려 있으면 그 박스 파일로 따라간다 */
-async function goStage($: any, index: number): Promise<Chain | null> {
-  const c = await read($, chain)
-  if (!c) return null
-  const stage = Math.max(0, Math.min(index, c.stages.length - 1))
-  return focusBox($, c.stages[stage]?.boxes[0] ?? 0)
+/** 박스를 옮긴다: 번호 또는 지금 박스에서 고르는 함수 */
+function focusBox($: any, to: number | ((current: number) => number)): Promise<Chain | null> {
+  return moveTo($, old => (typeof to === 'function' ? to(old.current) : to))
 }
 
-/** 전체 흐름도로 돌아간다 */
-async function showFlow($: any) {
-  await update($, chain, old => (old ? { ...old, view: 'flow' } : old))
-  await update($, fileView, () => null)
-}
-
-async function toggleRail($: any, isFoldedNow: boolean) {
-  await update($, chain, old => (old ? { ...old, isRailFolded: !isFoldedNow } : old))
+/** 단계를 옮긴다: 그 단계의 첫 박스를 지금 박스로 */
+function goStage($: any, to: number | ((stage: number) => number)): Promise<Chain | null> {
+  return moveTo($, old => {
+    const want = typeof to === 'function' ? to(old.stage) : to
+    const stage = Math.max(0, Math.min(want, old.stages.length - 1))
+    return old.stages[stage]?.boxes[0] ?? old.current
+  })
 }
 
 async function growFileView($: any, dir: 'up' | 'down') {
@@ -489,6 +489,184 @@ async function updateIfNeeded($: any, text: string): Promise<UpdateResult> {
   return { text: `${head}> 사용자에게 먼저 한 줄로 알린다: ${note}\n\n${body}`, note }
 }
 
+type Style = { color?: string; bold?: boolean; dim?: boolean }
+type Cell = { ch: string; st: Style } | null
+type Seg = { text: string; st: Style }
+
+const GAP = 2
+/** 터미널의 카드 버튼은 왼쪽 1칸에 포커스 막대를 그린다: 노드와 화살표가 같은 칸에 서도록 모두 1칸 민다 */
+const MARGIN = 1
+const NODE_ROWS = 4
+/** 좌우 배치에서 레인 하나당 들여쓰기 칸 수 */
+const STEP = 3
+
+function textWidth(s: string): number {
+  let n = 0
+  for (const ch of s) n += cellWidth(ch)
+  return n
+}
+
+/** 칸 수 기준으로 자르고 넘치면 … 을 붙인다 */
+function cutCells(s: string, room: number): string {
+  if (room <= 0) return ''
+  if (textWidth(s) <= room) return s
+  let out = ''
+  let used = 0
+  for (const ch of s) {
+    const w = cellWidth(ch)
+    if (used + w > room - 1) break
+    out += ch
+    used += w
+  }
+  return out + '…'
+}
+
+const sameStyle = (a: Style, b: Style) => a.color === b.color && !!a.bold === !!b.bold && !!a.dim === !!b.dim
+
+/** 글자 칸 격자. 한글처럼 2칸인 글자는 뒤 칸을 null 로 둔다 */
+class Canvas {
+  rows: Cell[][] = []
+  constructor(readonly width: number) {}
+
+  add(): number {
+    this.rows.push(Array.from({ length: this.width }, () => ({ ch: ' ', st: {} })))
+    return this.rows.length - 1
+  }
+
+  put(y: number, x: number, s: string, st: Style = {}) {
+    const r = this.rows[y]
+    if (!r) return
+    let c = x
+    for (const ch of s) {
+      const w = cellWidth(ch)
+      if (c < 0) {
+        c += w
+        continue
+      }
+      if (c + w > r.length) break
+      for (let k = c; k < c + w; k++) {
+        if (r[k] === null && k - 1 < c) r[k - 1] = { ch: ' ', st: {} }
+        const cell = r[k]
+        if (cell && cellWidth(cell.ch) === 2 && k + 1 >= c + w && k + 1 < r.length) r[k + 1] = { ch: ' ', st: {} }
+      }
+      r[c] = { ch, st }
+      if (w === 2) r[c + 1] = null
+      c += w
+    }
+  }
+
+  segments(y: number, from = 0, to = this.width): Seg[] {
+    const segs: Seg[] = []
+    for (const cell of (this.rows[y] ?? []).slice(from, to)) {
+      if (!cell) continue
+      const last = segs[segs.length - 1]
+      if (last && sameStyle(last.st, cell.st)) last.text += cell.ch
+      else segs.push({ text: cell.ch, st: cell.st })
+    }
+    while (segs.length && segs[segs.length - 1]?.text.trim() === '') segs.pop()
+    return segs
+  }
+}
+
+/** 흐름도 노드 하나(단계 하나)의 자리 */
+type NodePos = { index: number; y: number; x: number; w: number; rows: number }
+
+/** 단계 사이 화살표 이름: 다음 단계 io.head. 같은 저장소 안 호출(call)이면 ƒ 를 붙인다 */
+function hopLabel(s: ChainStage | undefined): string {
+  if (!s?.io) return ''
+  return s.io.kind === 'call' ? `ƒ ${s.io.head}` : s.io.head
+}
+
+/**
+ * 단계를 레인 흐름도로 배치한다: 나온 레인만 열로, 레인을 넘는 화살표는 꺾은선으로.
+ * compact: 좌우 배치용. 레인은 열이 아니라 STEP칸씩 들여쓰기(계단), 노드는 3줄(파일 이름 줄 없음)
+ */
+function layoutChain(c: Chain, width: number, compact = false): { cv: Canvas; nodes: NodePos[] } {
+  const lanes = LANES.filter(l => c.stages.some(s => s.lane === l))
+  const n = Math.max(1, lanes.length)
+  // compact: lanes are indent steps, not columns, so every node can use the free width of its row
+  const colW = compact
+    ? Math.max(8, width - MARGIN - STEP * (n - 1))
+    : Math.max(8, Math.floor((width - MARGIN - GAP * (n - 1)) / n))
+  const cv = new Canvas(compact ? Math.max(width, MARGIN + STEP * (n - 1) + colW) : Math.max(width, MARGIN + colW * n + GAP * (n - 1)))
+  const nodes: NodePos[] = []
+  const left = (l: Lane) => MARGIN + lanes.indexOf(l) * (compact ? STEP : colW + GAP)
+  const mid = (l: Lane) => left(l) + (compact ? 2 : Math.floor(colW / 2))
+
+  const head = cv.add()
+  if (compact) {
+    let x = MARGIN
+    for (const l of lanes) {
+      cv.put(head, x, '■', { color: LANE_COLOR[l] })
+      cv.put(head, x + 1, LANE_NAME[l], { color: LANE_COLOR[l], bold: true })
+      x += 1 + textWidth(LANE_NAME[l]) + 2
+    }
+  } else {
+    for (const l of lanes) {
+      const name = cutCells(LANE_NAME[l], colW)
+      cv.put(head, left(l) + Math.max(0, Math.floor((colW - textWidth(name)) / 2)), name, { color: LANE_COLOR[l], bold: true })
+    }
+  }
+  if (c.stages.some((s, i) => i > 0 && s.io?.kind === 'call')) cv.put(cv.add(), MARGIN, 'ƒ 함수 호출', { color: 'gray', dim: true })
+  const rule = cv.add()
+  if (compact) cv.put(rule, MARGIN, '┄'.repeat(Math.max(0, width - MARGIN)), { color: 'gray', dim: true })
+  else for (const l of lanes) cv.put(rule, left(l), '┄'.repeat(colW), { color: LANE_COLOR[l], dim: true })
+
+  c.stages.forEach((s, i) => {
+    const isNow = i === c.stage
+    const x = left(s.lane)
+    const inner = colW - 2
+    const st: Style = { color: LANE_COLOR[s.lane], bold: isNow, dim: !isNow }
+    const [tl, tr, bl, br, h, v] = isNow ? ['┏', '┓', '┗', '┛', '━', '┃'] : ['╭', '╮', '╰', '╯', '─', '│']
+    const files = s.boxes.map(b => c.boxes[b]?.label.split('/').pop() ?? '').filter(Boolean).join(' · ')
+
+    let y = cv.add()
+    nodes.push({ index: i, y, x, w: colW, rows: compact ? NODE_ROWS - 1 : NODE_ROWS })
+    cv.put(y, x, tl + h.repeat(inner) + tr, st)
+    y = cv.add()
+    cv.put(y, x, v + cutCells(stageLabel(c, i), inner), st)
+    cv.put(y, x + colW - 1, v, st)
+    if (!compact) {
+      y = cv.add()
+      cv.put(y, x, v, st)
+      cv.put(y, x + 1, cutCells(files, inner), { color: st.color, dim: true })
+      cv.put(y, x + colW - 1, v, st)
+    }
+    y = cv.add()
+    cv.put(y, x, bl + h.repeat(inner) + br, st)
+
+    const to = c.stages[i + 1]
+    if (!to) return
+    cv.put(y, mid(s.lane), isNow ? '┳' : '┬', st)
+    const a = mid(s.lane)
+    const t = mid(to.lane)
+    const line: Style = isNow ? { color: LANE_COLOR[s.lane], bold: true } : { color: 'gray' }
+    const lst: Style = isNow ? { color: 'yellow' } : { color: 'gray', dim: true }
+    const label = hopLabel(to)
+    y = cv.add()
+    cv.put(y, a, '│', line)
+    if (label) {
+      // Right of the line when it fits there, otherwise on whichever side has more room
+      const rightRoom = cv.width - a - 2
+      const leftRoom = a - 1
+      const onRight = t >= a ? textWidth(label) <= rightRoom || rightRoom >= leftRoom : textWidth(label) > leftRoom && rightRoom > leftRoom
+      if (onRight) cv.put(y, a + 2, cutCells(label, rightRoom), lst)
+      else {
+        const cut = cutCells(label, leftRoom)
+        cv.put(y, a - 1 - textWidth(cut), cut, lst)
+      }
+    }
+    if (t !== a) {
+      y = cv.add()
+      if (t > a) cv.put(y, a, '╰' + '─'.repeat(t - a - 1) + '╮', line)
+      else cv.put(y, t, '╭' + '─'.repeat(a - t - 1) + '╯', line)
+    }
+    y = cv.add()
+    cv.put(y, t, '▼', line)
+  })
+  return { cv, nodes }
+}
+
 async function openPane($: any) {
   return $.ui.open({ id: PANE, title: TITLE })
 }
@@ -584,6 +762,7 @@ export const register: Register = on => {
       )
     }
     const v = await read($, fileView)
+    const mode = await read($, layout)
     const width = Math.max(30, (e.props as any).bodyColumns ?? 60)
     const cut = (s: string, room: number) => (s.length > room ? s.slice(0, Math.max(1, room - 1)) + '…' : s)
 
@@ -603,7 +782,7 @@ export const register: Register = on => {
                   onPress={async press => {
                     if (press.surface === 'vscode' && (await openInEditor($, b.path, b.openLine))) return
                     await focusBox($, i)
-                    await openFileView($, b)
+                    await openFileView($, b, i)
                   }}
                 >
                   {`↗ 열기 ${b.openLine}`}
@@ -672,221 +851,108 @@ export const register: Register = on => {
       )
     }
 
-    const now = c.boxes[c.current]
-    const st = c.stages[c.stage]
-    const isFolded = c.isRailFolded ?? width < RAIL_AUTO_FOLD_BELOW
-    const railW = isFolded ? RAIL_FOLDED_WIDTH : RAIL_WIDTH
-    const mainW = Math.max(20, width - railW - 1)
-
-    /** 박스 하나가 차지하는 줄 수(drawBox와 같은 줄바꿈 기준) */
-    const boxRows = (b: ChainBox, w: number) => {
-      let n = 2 + 1 + wrapCells(b.label, w - 4).length + (b.error ? 1 : 0)
-      for (const l of b.lines) n += 'gap' in l ? 1 : wrapCells(l.text, Math.max(10, w - 4 - 6)).length
-      if (b.arrow) n += wrapCells(`   ↓ ${b.arrow}`, w).length
-      return n
-    }
-
-    /** 레일 카드는 이름만(C안). 박스 번호는 머리 줄, 갈림길은 오른쪽에 보인다. 카드 안 전체가 버튼 하나라 어디를 눌러도 이동 */
-    const cardRoom = railW - 2
-
-    /** 카드 사이 흐름 화살표(글자 없이 화살표만) */
-    const flowRow = (s: ChainStage, i: number) => {
-      if (i >= c.stages.length - 1) return null
-      return '  ↓'
-    }
-
-    const drawRail = () => (
-      <Box key="tutor-rail" flexDirection="column" width={railW}>
-        <Button key="tutor-rail-fold" hotkey="f" onPress={() => toggleRail($, isFolded)}>
-          {isFolded ? '»' : '« 접기'}
-        </Button>
-        {c.stages.flatMap((s, i) => {
-          const isNow = i === c.stage
-          const label = isFolded ? String(i + 1) : cut(stageLabel(c, i), cardRoom - 2)
-          const card = (
-            <Box
-              key={`stage-card-${i}`}
-              flexDirection="column"
-              width={railW}
-              borderStyle="round"
-              borderColor={isNow ? LANE_COLOR[s.lane] : 'gray'}
-            >
-              <Button key={`stage-${i}`} plain onPress={() => goStage($, i)}>
-                <Text bold={isNow} color={LANE_COLOR[s.lane]}>{isNow ? '●' : '○'}</Text>
-                <Text bold={isNow}>{' ' + label}</Text>
-              </Button>
-            </Box>
-          )
-          const flow = flowRow(s, i)
-          return flow ? [card, <Text key={`stage-flow-${i}`} dimColor>{flow}</Text>] : [card]
-        })}
-      </Box>
-    )
-
-    /** 가운데 층 줄(테두리 안 폭에 맞춰 줄바꿈) */
-    const ioRoom = Math.max(10, mainW - 4)
-    function ioRows(io: StageIo) {
-      return ioLines(io).flatMap(l => wrapIoLine(l, ioRoom).map(part => ({ part, kind: l.kind })))
-    }
-    const drawIo = (s: ChainStage) =>
-      s.io ? (
+    /** 가운데 층: 머리 줄 + Input·Body·Output·Error, 테두리 안 폭에 맞춰 줄바꿈 */
+    const drawIo = (s: ChainStage, w: number) => {
+      if (!s.io) return null
+      const room = Math.max(10, w - 4)
+      const rows = ioLines(s.io).flatMap(l => wrapIoLine(l, room).map(part => ({ part, kind: l.kind })))
+      return (
         <Box key="tutor-io" flexDirection="column" borderStyle="round" borderColor={LANE_COLOR[s.lane]} paddingX={1}>
-          {ioRows(s.io).map(r => (
+          {rows.map(r => (
             <Text bold={r.kind === 'head'} color={r.kind === 'head' ? LANE_COLOR[s.lane] : r.kind === 'fail' ? 'red' : undefined}>
               {r.part}
             </Text>
           ))}
         </Box>
-      ) : null
-
-    const railRows =
-      1 + c.stages.reduce((n, s, i) => n + 3 + (flowRow(s, i) ? 1 : 0), 0)
-    const stageRows =
-      (st?.desc ? wrapCells(st.desc, mainW).length : 0) +
-      (st?.branch ? wrapCells(`↳ 갈림길: ${st.branch}`, mainW).length : 0) +
-      (st?.io ? 2 + ioRows(st.io).length : 0) +
-      (st?.boxes ?? [c.current]).reduce((n, i) => n + (c.boxes[i] ? boxRows(c.boxes[i], mainW) : 0), 0)
-
-    /** 레일과 코드 사이 세로선: 둘 중 긴 쪽 줄 수만큼 */
-    const drawDivider = () => (
-      <Box key="tutor-divider" flexDirection="column" width={1}>
-        {Array.from({ length: Math.max(railRows, stageRows) }, () => (
-          <Text color="gray">│</Text>
-        ))}
-      </Box>
-    )
-
-    const drawStage = () => (
-      <Box flexDirection="column" width={mainW}>
-        {st?.desc ? wrapCells(st.desc, mainW).map(part => <Text>{part}</Text>) : null}
-        {st?.branch ? wrapCells(`↳ 갈림길: ${st.branch}`, mainW).map(part => <Text color="red">{part}</Text>) : null}
-        {st ? drawIo(st) : null}
-        {(st?.boxes ?? [c.current]).map(i => (c.boxes[i] ? drawBox(c.boxes[i], i, mainW) : null))}
-      </Box>
-    )
-
-    /** 전체 흐름도: 레인마다 세로 줄, 단계 메모, 레인이 바뀌는 곳 화살표 */
-    const isFlow = c.view === 'flow' && !v
-    const flowLanes = LANES.filter(l => c.stages.some(s => s.lane === l))
-    const colW = Math.max(8, Math.floor(width / Math.max(1, flowLanes.length)))
-    const flowW = colW * flowLanes.length
-    const posOf = (l: Lane) => flowLanes.indexOf(l) * colW + 1
-    /** start 칸 앞까지 세로 줄만 그린 머리(그 뒤에는 글자가 온다) */
-    const lifeUntil = (start: number) => {
-      let s = ''
-      for (let x = 0; x < start; x++) s += flowLanes.some(l => posOf(l) === x) ? '│' : ' '
-      return s
+      )
     }
-    const lifeAll = () => lifeUntil(flowW).replace(/\s+$/, '')
-    const arrowRow = (hop: FlowHop) => {
-      const a = posOf(hop.from)
-      const b = posOf(hop.to)
-      const lo = Math.min(a, b)
-      const hi = Math.max(a, b)
-      const line = hop.isReturn ? '┄' : '─'
-      let s = lifeUntil(lo)
-      for (let x = lo; x <= hi; x++) {
-        if (x === lo) s += a < b ? '├' : '│'
-        else if (x === hi) s += a < b ? '│' : '┤'
-        else if (a < b && x === hi - 1) s += '▶'
-        else if (a > b && x === lo + 1) s += '◀'
-        else if (flowLanes.some(l => posOf(l) === x)) s += '┼'
-        else s += line
-      }
-      for (let x = hi + 1; x < flowW; x++) s += flowLanes.some(l => posOf(l) === x) ? '│' : ' '
-      return s.replace(/\s+$/, '')
-    }
-    /** 글자 줄: start 칸에서 시작해 남은 폭에 맞춰 자르지 않고 나눈다 */
-    const textRows = (start: number, text: string) =>
-      wrapCells(text, Math.max(8, width - start)).map(part => lifeUntil(start) + part)
 
-    const drawFlow = () => {
-      const hops = flowHops(c)
-      const rows: any[] = []
-      c.stages.forEach((s, i) => {
-        for (const hop of hops.filter(x => x.before === i && !x.isReturn)) {
-          textRows(Math.min(posOf(hop.from), posOf(hop.to)) + 2, hop.label).forEach(t =>
-            rows.push(<Text color={LANE_COLOR[hop.to]}>{t}</Text>),
-          )
-          rows.push(<Text color="gray">{arrowRow(hop)}</Text>)
-        }
-        const p = posOf(s.lane)
-        rows.push(
-          <Button key={`flow-stage-${i}`} plain onPress={() => goStage($, i)}>
-            <Text dimColor>{lifeUntil(p)}</Text>
-            <Text bold color={LANE_COLOR[s.lane]}>{`● ${i + 1}. ${s.name}`}</Text>
-          </Button>,
-        )
-      })
-      for (const hop of hops.filter(x => x.isReturn)) {
-        rows.push(<Text color="gray">{arrowRow(hop) + ' ' + hop.label}</Text>)
-      }
+    /** 지금 단계 내용: 설명 · 갈림길 · 가운데 층 · 그 단계 박스 코드 */
+    const drawStage = (w: number) => {
+      const st = c.stages[c.stage]
       return (
-        <Box key="tutor-flow" flexDirection="column">
-          <Text bold>
-            {flowLanes
-              .map(l => {
-                const name = LANE_NAME[l]
-                const cells = [...name].reduce((n, ch) => n + cellWidth(ch), 0)
-                return name + ' '.repeat(Math.max(1, colW - cells))
-              })
-              .join('')
-              .replace(/\s+$/, '')}
-          </Text>
-          <Text color="gray">{lifeAll()}</Text>
-          {rows}
-          <Text color="gray">{lifeAll()}</Text>
+        <Box key="tutor-stage" flexDirection="column">
+          {st?.desc ? wrapCells(st.desc, w).map(part => <Text>{part}</Text>) : null}
+          {st?.branch ? wrapCells(`↳ 갈림길: ${st.branch}`, w).map(part => <Text color="red">{part}</Text>) : null}
+          {st ? drawIo(st, w) : null}
+          {(st?.boxes ?? [c.current]).map(i => (c.boxes[i] ? drawBox(c.boxes[i], i, w) : null))}
         </Box>
       )
     }
 
+    const drawSegs = (segs: Seg[]) =>
+      segs.length
+        ? segs.map(s => (
+            <Text color={s.st.color} bold={s.st.bold} dimColor={s.st.dim}>
+              {s.text}
+            </Text>
+          ))
+        : ' '
+
+    /** 흐름도: 노드(단계)를 누르면 그 단계로. 아코디언이면 지금 단계 노드 아래에 내용을 펼친다 */
+    const drawDiagram = (w: number, isSide: boolean) => {
+      const { cv, nodes } = layoutChain(c, w, isSide)
+      const nodeAt = new Map(nodes.map(p => [p.y, p]))
+      const inNode = new Set(nodes.flatMap(p => Array.from({ length: p.rows - 1 }, (_, k) => p.y + k + 1)))
+      return (
+        <Box key="tutor-flow" flexDirection="column">
+          {cv.rows.map((_, y) => {
+            const p = nodeAt.get(y)
+            if (p) {
+              return (
+                <Box flexDirection="column" key={`node-row-${p.index}`}>
+                  <Box flexDirection="row">
+                    {p.x > MARGIN ? <Text>{' '.repeat(p.x - MARGIN)}</Text> : null}
+                    <Button key={`stage-${p.index}`} plain label={stageLabel(c, p.index)} onPress={() => goStage($, p.index)}>
+                      <Box flexDirection="column">
+                        {Array.from({ length: p.rows }, (_, k) => (
+                          <Text wrap="clip">{drawSegs(cv.segments(y + k, p.x, p.x + p.w))}</Text>
+                        ))}
+                      </Box>
+                    </Button>
+                  </Box>
+                  {!isSide && p.index === c.stage ? drawStage(width) : null}
+                </Box>
+              )
+            }
+            if (inNode.has(y)) return null
+            return <Text wrap="clip">{drawSegs(cv.segments(y))}</Text>
+          })}
+        </Box>
+      )
+    }
+
+    const st = c.stages[c.stage]
+    const now = c.boxes[c.current]
+    const leftW = Math.floor(width * SIDE_RATIO)
+    const rightW = width - leftW - 1
     return (
       <Box flexDirection="column">
         <Text bold>{cut(c.feature, width)}</Text>
-        {isFlow ? (
-          <Text dimColor>{cut(`전체 흐름 · 단계 ${c.stages.length}개 · 단계 이름(●)을 누르면 그 단계 코드로`, width)}</Text>
-        ) : (
-          <Box flexDirection="row" justifyContent="space-between">
-            <Text dimColor>
-              {cut(`단계 ${c.stage + 1}/${c.stages.length} · ${st ? stageLabel(c, c.stage) : ''}${st && !c.isAutoStages ? ` (${boxNums(st)})` : ''}`, width - 14)}
-            </Text>
-            <Button key="tutor-flow-open" hotkey="o" onPress={() => showFlow($)}>
-              전체 흐름
-            </Button>
-          </Box>
-        )}
-        <Box key="tutor-legend" flexDirection="row" gap={1}>
-          {LANES.filter(l => c.boxes.some(b => b.lane === l)).map(l => (
-            <Text color={LANE_COLOR[l]}>{`● ${LANE_NAME[l]}`}</Text>
-          ))}
+        <Text dimColor>
+          {cut(`단계 ${c.stage + 1}/${c.stages.length} · ${st ? stageLabel(c, c.stage) : ''}${st && !c.isAutoStages ? ` (${boxNums(st)})` : ''}`, width)}
+        </Text>
+        <Box flexDirection="row" gap={1}>
+          <Button key="tutor-prev" hotkey="p" onPress={() => goStage($, cur => cur - 1)}>◀ 이전</Button>
+          <Button key="tutor-next" hotkey="n" onPress={() => goStage($, cur => cur + 1)}>다음 ▶</Button>
+          <Button key="tutor-layout" hotkey="l" dimColor onPress={() => update($, layout, m => (m === 'side' ? 'accordion' : 'side'))}>
+            {mode === 'side' ? '배치: 좌우' : '배치: 아코디언'}
+          </Button>
         </Box>
-        {isFlow ? (
-          drawFlow()
-        ) : v && now ? (
-          drawBox(now, c.current, width)
-        ) : (
-          <Box flexDirection="row">
-            {drawRail()}
-            {drawDivider()}
-            {drawStage()}
-          </Box>
-        )}
-        {isFlow ? (
-          <Box key="tutor-flow-summary" flexDirection="column">
-            <Text> </Text>
-            <Text bold>단계 요약</Text>
-            {c.stages.flatMap((s, i) =>
-              wrapCells(`${i + 1}. ${s.name}${s.desc ? ` — ${s.desc}` : ''}`, Math.max(10, width - 3)).map((part, k) => (
-                <Text>{k === 0 ? part : '   ' + part}</Text>
-              )),
-            )}
-          </Box>
-        ) : (
+        {v ? null : mode === 'side' ? (
           <Box flexDirection="row" gap={1}>
-            <Button key="tutor-prev" hotkey="p" onPress={() => goStage($, c.stage - 1)}>◀ 이전</Button>
-            <Button key="tutor-next" hotkey="n" onPress={() => goStage($, c.stage + 1)}>다음 ▶</Button>
+            <Box flexDirection="column" width={leftW}>
+              {drawDiagram(leftW, true)}
+            </Box>
+            <Box flexDirection="column" width={rightW}>
+              {drawStage(rightW)}
+            </Box>
           </Box>
+        ) : (
+          drawDiagram(width, false)
         )}
+        {v && st ? drawIo(st, width) : null}
+        {v && now ? drawBox(now, c.current, width) : null}
         {v ? drawFile(v) : null}
       </Box>
     )

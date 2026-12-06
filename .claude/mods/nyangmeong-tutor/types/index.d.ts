@@ -85,6 +85,11 @@ export type FileView = {
 
 declare module 'claude-code' {
   interface PluginState {
-    'nyangmeong-tutor': { chain: Shaped<Chain | null>; file: Shaped<FileView | null> }
+    'nyangmeong-tutor': {
+      chain: Shaped<Chain | null>
+      file: Shaped<FileView | null>
+      /** 흐름도와 코드 배치: accordion = 지금 단계 노드 아래로 펼침, side = 왼쪽 흐름도 · 오른쪽 내용 */
+      layout: Shaped<'accordion' | 'side'>
+    }
   }
 }
