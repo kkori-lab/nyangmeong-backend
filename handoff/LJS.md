@@ -2,17 +2,15 @@
 
 ## 지금 하는 것
 
-코드 튜터 전체 흐름도 — 끝 (2026-12-06, 0.4.0 → 0.6.0). 화면 ID 없음(팀 도구 `.claude/mods/nyangmeong-tutor`), 프론트·ai 변경 없음. 0.6.0에서 패널 그리기 엔진을 단계 노드 흐름도(레인 열·`io.head` 화살표·`ƒ` 호출·아코디언/좌우 배치)로 바꿨다. 입력·스킬 절차·`tutor_focus`는 그대로. 검증 2회차 통과(1회차는 기획 밖 주석 커밋 → 추가-3), 사람 확인 2026-12-06.
+코드 튜터 설명 말투 변경 — 끝 (2026-12-07, 0.6.0 → 0.6.1). 화면 ID 없음(팀 도구 `.claude/mods/nyangmeong-tutor`), 프론트·ai 변경 없음. `skills/tutor/SKILL.md`: 쉬운 한국어 대신 개발 용어를 그대로 쓰고, 따로 물을 때 답변에 코드 블록 인용 허용(단계 설명은 줄 링크). `plugin.json` 0.6.1, `README.md` 한 줄. 검증 1회차 통과, 사람 확인 2026-12-07.
 
 ### 추가 요청
 
-| 추가-1 | `hooks/register.tsx`, `hooks/flow.test.tsx`, `skills/tutor/SKILL.md`, `README.md` | `명령:` mod 테스트 통과(흐름도 화면에 [단계 읽기 ▶] 버튼이 없고, 흐름도 아래에 단계마다 `1. 이름 — desc` 번호 붙은 글이 보인다. 단계 이동은 흐름도의 단계 메모를 눌러서) + `./gradlew build -q` 0 | 요청 2026-12-04 15:55 "단계 읽기 버튼을 없애고 텍스트만 두고 하단에 각 단계별로 넘버링해서 텍스트로 정리, 각 단계는 흐름도에서 클릭해서 갈 수 있다" |
-| 추가-2 | `hooks/register.tsx`(그리기만), `types/index.d.ts`(배치 상태 `layout`), `hooks/register.test.tsx`·`hooks/flow.test.tsx`·`hooks/stages.test.tsx`(화면 단언만), `skills/tutor/SKILL.md`(옛 패널 안내 문구만), `README.md`, `.claude-plugin/plugin.json` 0.6.0 | 0.5.2 패널을 버리고 그리기 엔진만 바꾼다. 입력(`boxes`·`stages`·`io`)과 스킬 절차(면접형 문답·예상 문항 목록)는 그대로. 흐름도 노드 = 단계: 레인 열 배치, 노드 클릭으로 그 단계, 위쪽 [◀ 이전][다음 ▶][배치], 화살표 이름 = 다음 단계 `io.head`(`call`이면 `ƒ head`, 범례 `ƒ 함수 호출`), 오른쪽에 안 들어가면 왼쪽에. 배치 2가지: 아코디언(누른 단계 노드 아래에 desc·branch → Input·Body·Output·Error(`in`·`body`·`out`·`fail`, body·out은 지금처럼 펴서) → 그 단계 박스 코드), 좌우(왼쪽 계단식 레인 흐름도 · 오른쪽 같은 내용). 버림: 세로 레일·접기, 흐름도/단계 두 화면, `◀ 응답` 화살표. 연타는 최신 상태 기준, 소스 보기에서 늦게 끝난 파일 읽기는 버린다. `tutor_focus`는 지금처럼 패널을 그 단계로 옮긴다. `명령:` mod 테스트 전부 통과(화면이 아닌 단언 — 단계 검사·글자 요약 — 은 기대값 그대로) + `./gradlew build -q` 0. `화면:` 튜터로 "대화창과 대화 기록"을 띄워 단계 노드 흐름도·배치 전환·단계 클릭·`io.head` 화살표·Input/Body/Output/Error 확인 | 요청 2026-12-06 15:24 "그냥 0.5.2 패널 버리고 오늘 우리가 만든 패널로 바꾸면 돼 나머지는 그대로 두고 패널에 그리는 렌더 엔진만 바꾸면 댐" |
-| 추가-3 | `src/main/**`·`src/test/**` 주석만(커밋 `f0861c3f` "[LJS] style: 백엔드 주석 정리", PR #345로 develop 병합됨) | `명령:` `./gradlew build -q` 0. 동작 변경 없음(주석만) | 요청 2026-12-06 18:05 "주석 정리 커밋을 이 마일스톤의 추가 요청으로 인정" |
+| 추가-1 | `.claude/mods/nyangmeong-tutor/hooks/flow.test.tsx`(파일 내용 정규식의 경로 구분자만. 기대하는 동작·순서·개수는 그대로) | `명령:` mod 테스트(`claude plugin test .claude/mods/nyangmeong-tutor`) 22개 전부 통과(develop `eac107b3`에서도 실패하던 flow 3건: 펼침 순서, 노드 클릭 이동, 배치 전환. 원인은 Windows 테스트 하네스가 `fs.read` 경로 `/c.java`를 `C:\c.java`로 바꿔 넘기는 것이라 `register.tsx`로는 못 고침) + `./gradlew build -q` 0 | 요청 2026-12-07 15:11 "0.6.0부터 실패하던 flow 테스트 3건을 이번에 같이 고친다(2번)", 2026-12-07 15:16 "테스트 정규식 수정 허용(1번)" |
 
 ## 다음에 할 것
 
-- 코드 튜터 0.6.0 머지 뒤(사람): 각자 튜터 실행 → 최신화 안내 → `/reload-plugins`(패널 hooks가 바뀌어 다시 로드해야 새 패널이 뜬다)
+- 코드 튜터 0.6.1 PR·머지 뒤(사람): 각자 튜터 실행 → 최신화 안내 → `/reload-plugins`. 머지 전에 새 스킬을 쓰려면 `claude --plugin-dir .claude/mods/nyangmeong-tutor`
 - SCR-AIM-012 파일 GET 6개 연결 남음: ai 세션(ai-95) — `tool_prompts.yaml` 6개 설명(PDF 첨부는 열 수 없음, `part`는 full·face)·`tools.snapshot.json`. PR을 올리면 ai-95에 브랜치·PR 번호를 알린다. PR 본문에 알림: JAJ(`CheckupAttachmentController.getFile`)·SJM(`ReceiptController.getImage`·`PetCharacterController.getCharacterImage`·`ItemController.getImage`)·KSJ(`InquiryController.getImage`)에 `@AiTool` 한 줄, 경로·응답 변경 없음. 관찰 사진 `get_observation_photo`는 ai 연결 끝(2026-12-01, ai-95)
 - SCR-AIM-012 받은 공동양육 초대 읽기 도구 연결 남음: ai 세션 `data/tool_prompts.yaml` `list_received_caregiver_invitations` 설명·`tools.snapshot.json`·`tool_eval` T135(수락·거절 카드가 이 도구로 초대 번호를 얻는다, 응답 `ReceivedCaregiverInvitationSummary` — `docs/api/pet.md`). PR 본문에 SJM 알림: pet 도메인 컨트롤러·서비스·매퍼에 받은 초대 목록 메서드 하나씩 추가, 기존 메서드 변경 없음
 - 라우팅 플레이스 행 연결 남음: 공용 DB에 기준 데이터 변경 절 v0.15 (3) UPDATE 2개 실행(사람, 병합 뒤. 화면 ID·화면 이름으로 찾음 — 공용 DB 순서 값은 5·27로 바뀌어 있음. 이미 실행했으면 이 줄을 지운다), ai 저장소 `data/routes.snapshot.json` 갱신(ai 세션)
