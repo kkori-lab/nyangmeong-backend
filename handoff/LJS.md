@@ -2,15 +2,11 @@
 
 ## 지금 하는 것
 
-코드 튜터 설명 말투 변경 — 끝 (2026-12-07, 0.6.0 → 0.6.1). 화면 ID 없음(팀 도구 `.claude/mods/nyangmeong-tutor`), 프론트·ai 변경 없음. `skills/tutor/SKILL.md`: 쉬운 한국어 대신 개발 용어를 그대로 쓰고, 따로 물을 때 답변에 코드 블록 인용 허용(단계 설명은 줄 링크). `plugin.json` 0.6.1, `README.md` 한 줄. 검증 1회차 통과, 사람 확인 2026-12-07.
-
-### 추가 요청
-
-| 추가-1 | `.claude/mods/nyangmeong-tutor/hooks/flow.test.tsx`(파일 내용 정규식의 경로 구분자만. 기대하는 동작·순서·개수는 그대로) | `명령:` mod 테스트(`claude plugin test .claude/mods/nyangmeong-tutor`) 22개 전부 통과(develop `eac107b3`에서도 실패하던 flow 3건: 펼침 순서, 노드 클릭 이동, 배치 전환. 원인은 Windows 테스트 하네스가 `fs.read` 경로 `/c.java`를 `C:\c.java`로 바꿔 넘기는 것이라 `register.tsx`로는 못 고침) + `./gradlew build -q` 0 | 요청 2026-12-07 15:11 "0.6.0부터 실패하던 flow 테스트 3건을 이번에 같이 고친다(2번)", 2026-12-07 15:16 "테스트 정규식 수정 허용(1번)" |
+코드 튜터 데스크톱 앱 패널 미표시·VS Code 좌우 배치 폭 수정 — 끝 (2026-12-07, 0.6.1 → 0.6.2). 화면 ID 없음(팀 도구 `.claude/mods/nyangmeong-tutor`), 프론트·ai 변경 없음. 데스크톱 앱이 쓰는 Claude Code 2.1.334가 `Button` 안 `Box`를 거부해 패널이 안 그려지던 것을, 단계 노드의 위아래 테두리는 Text, 안쪽 줄은 Button 안 Text 하나로 바꿔 고쳤다(2.1.334·2.1.337 모두 mod 테스트 24개 통과). `/tutor-panel` 답에 `마지막 그림: <표면> · 폭 N칸 · 창 N칸` 진단 줄을 붙였고, VS Code 값이 `폭 64칸 · 창 64칸`(칸 수는 맞고 그림만 좁음)이라 VS Code 표면만 좌우 칸 너비를 비율(45%·54%)로 준다. 새 테스트 `hooks/panel-info.test.tsx`·`hooks/vscode-side.test.tsx`. 검증 1회차 통과, 사람 확인 2026-12-07.
 
 ## 다음에 할 것
 
-- 코드 튜터 0.6.1 PR·머지 뒤(사람): 각자 튜터 실행 → 최신화 안내 → `/reload-plugins`. 머지 전에 새 스킬을 쓰려면 `claude --plugin-dir .claude/mods/nyangmeong-tutor`
+- 코드 튜터 0.6.2 PR·머지 뒤(사람): 각자 튜터 실행 → 최신화 안내 → `/reload-plugins`. 데스크톱 앱에서도 패널이 그려지는지, VS Code 좌우 배치가 패널 폭을 끝까지 쓰는지 본다
 - SCR-AIM-012 파일 GET 6개 연결 남음: ai 세션(ai-95) — `tool_prompts.yaml` 6개 설명(PDF 첨부는 열 수 없음, `part`는 full·face)·`tools.snapshot.json`. PR을 올리면 ai-95에 브랜치·PR 번호를 알린다. PR 본문에 알림: JAJ(`CheckupAttachmentController.getFile`)·SJM(`ReceiptController.getImage`·`PetCharacterController.getCharacterImage`·`ItemController.getImage`)·KSJ(`InquiryController.getImage`)에 `@AiTool` 한 줄, 경로·응답 변경 없음. 관찰 사진 `get_observation_photo`는 ai 연결 끝(2026-12-01, ai-95)
 - SCR-AIM-012 받은 공동양육 초대 읽기 도구 연결 남음: ai 세션 `data/tool_prompts.yaml` `list_received_caregiver_invitations` 설명·`tools.snapshot.json`·`tool_eval` T135(수락·거절 카드가 이 도구로 초대 번호를 얻는다, 응답 `ReceivedCaregiverInvitationSummary` — `docs/api/pet.md`). PR 본문에 SJM 알림: pet 도메인 컨트롤러·서비스·매퍼에 받은 초대 목록 메서드 하나씩 추가, 기존 메서드 변경 없음
 - 라우팅 플레이스 행 연결 남음: 공용 DB에 기준 데이터 변경 절 v0.15 (3) UPDATE 2개 실행(사람, 병합 뒤. 화면 ID·화면 이름으로 찾음 — 공용 DB 순서 값은 5·27로 바뀌어 있음. 이미 실행했으면 이 줄을 지운다), ai 저장소 `data/routes.snapshot.json` 갱신(ai 세션)

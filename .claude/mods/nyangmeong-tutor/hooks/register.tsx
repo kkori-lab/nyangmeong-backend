@@ -16,6 +16,9 @@ const fileView = atom({ plugin: 'nyangmeong-tutor', key: 'file' } as const, null
 const layout = atom({ plugin: 'nyangmeong-tutor', key: 'layout' } as const, 'accordion', { shape: 'layout-1' })
 /** 좌우 배치에서 흐름도 쪽이 차지하는 몫 */
 const SIDE_RATIO = 0.45
+/** VS Code 좌우 배치 너비(비율). 오른쪽은 사이 1칸 몫을 뺀다 */
+const SIDE_LEFT_PCT = `${SIDE_RATIO * 100}%`
+const SIDE_RIGHT_PCT = `${100 - SIDE_RATIO * 100 - 1}%`
 
 const LANE_NAME: Record<Lane, string> = { front: '프론트', ai: 'AI 서버', back: '백엔드', db: 'DB' }
 const LANE_COLOR: Record<Lane, string> = { front: 'cyan', ai: 'magenta', back: 'green', db: 'yellow' }
@@ -667,6 +670,16 @@ function layoutChain(c: Chain, width: number, compact = false): { cv: Canvas; no
   return { cv, nodes }
 }
 
+/** 패널이 마지막으로 그릴 때 받은 표면과 칸 수: /tutor-panel 답에 붙여 표면별 폭 문제를 진단한다 */
+let lastDraw: { surface: string; body?: number; cols?: number } | null = null
+
+function drawInfo(): string {
+  if (!lastDraw) return '마지막 그림: 아직 그리지 않음'
+  const body = lastDraw.body == null ? '폭 없음' : `폭 ${lastDraw.body}칸`
+  const cols = lastDraw.cols == null ? '창 없음' : `창 ${lastDraw.cols}칸`
+  return `마지막 그림: ${lastDraw.surface} · ${body} · ${cols}`
+}
+
 async function openPane($: any) {
   return $.ui.open({ id: PANE, title: TITLE })
 }
@@ -713,7 +726,7 @@ export const register: Register = on => {
 
   on('command.run', { command: 'tutor-panel' }, async $ => {
     await openPane($)
-    return { text: '튜터 패널을 열었습니다.' }
+    return { text: `튜터 패널을 열었습니다.\n${drawInfo()}` }
   })
 
   on('tool.run', { tool: 'mcp__nyangmeong-tutor__tutor_chain' }, async ($, e) => {
@@ -752,6 +765,7 @@ export const register: Register = on => {
 
   on('ui.render', { component: 'Pane', requestId: PANE }, async ($, e) => {
     const { Box, Text, Button } = $.ui.resolve(e)
+    lastDraw = { surface: e.surface, body: (e.props as any).bodyColumns, cols: (e as any).viewport?.columns }
     const c = await read($, chain)
     if (!c || !Array.isArray(c.stages)) {
       return (
@@ -880,6 +894,13 @@ export const register: Register = on => {
       )
     }
 
+    const drawSegsList = (segs: Seg[]) =>
+      segs.map(s => (
+        <Text color={s.st.color} bold={s.st.bold} dimColor={s.st.dim}>
+          {s.text}
+        </Text>
+      ))
+
     const drawSegs = (segs: Seg[]) =>
       segs.length
         ? segs.map(s => (
@@ -901,16 +922,17 @@ export const register: Register = on => {
             if (p) {
               return (
                 <Box flexDirection="column" key={`node-row-${p.index}`}>
+                  {/* 2.1.334(데스크톱 앱)는 Button 안 Box를 거부한다: 테두리 안쪽 줄들만 Button(Text 하나에 줄바꿈), 위아래 테두리는 Text */}
+                  <Text wrap="clip">{' '.repeat(p.x)}{drawSegs(cv.segments(y, p.x, p.x + p.w))}</Text>
                   <Box flexDirection="row">
                     {p.x > MARGIN ? <Text>{' '.repeat(p.x - MARGIN)}</Text> : null}
                     <Button key={`stage-${p.index}`} plain label={stageLabel(c, p.index)} onPress={() => goStage($, p.index)}>
-                      <Box flexDirection="column">
-                        {Array.from({ length: p.rows }, (_, k) => (
-                          <Text wrap="clip">{drawSegs(cv.segments(y + k, p.x, p.x + p.w))}</Text>
-                        ))}
-                      </Box>
+                      <Text wrap="clip">
+                        {Array.from({ length: p.rows - 2 }, (_, k) => [k > 0 ? '\n' : null, ...drawSegsList(cv.segments(y + 1 + k, p.x, p.x + p.w))])}
+                      </Text>
                     </Button>
                   </Box>
+                  <Text wrap="clip">{' '.repeat(p.x)}{drawSegs(cv.segments(y + p.rows - 1, p.x, p.x + p.w))}</Text>
                   {!isSide && p.index === c.stage ? drawStage(width) : null}
                 </Box>
               )
@@ -926,6 +948,7 @@ export const register: Register = on => {
     const now = c.boxes[c.current]
     const leftW = Math.floor(width * SIDE_RATIO)
     const rightW = width - leftW - 1
+    const isVscode = e.surface === 'vscode'
     return (
       <Box flexDirection="column">
         <Text bold>{cut(c.feature, width)}</Text>
@@ -941,10 +964,11 @@ export const register: Register = on => {
         </Box>
         {v ? null : mode === 'side' ? (
           <Box flexDirection="row" gap={1}>
-            <Box flexDirection="column" width={leftW}>
+            {/* VS Code는 bodyColumns(칸 수)는 맞게 주지만 칸을 좁게 그린다: 좌우 칸 너비를 비율로 준다. 줄바꿈 칸 수는 같은 비율 */}
+            <Box key="tutor-side-left" flexDirection="column" width={isVscode ? SIDE_LEFT_PCT : leftW}>
               {drawDiagram(leftW, true)}
             </Box>
-            <Box flexDirection="column" width={rightW}>
+            <Box key="tutor-side-right" flexDirection="column" width={isVscode ? SIDE_RIGHT_PCT : rightW}>
               {drawStage(rightW)}
             </Box>
           </Box>
