@@ -140,8 +140,8 @@ test('지금 단계 내용은 그 노드와 다음 화살표 사이에 설명·�
   const desc = all.findIndex(t => /^값을 검사한다$/.test(t))
   const branch = all.findIndex(t => /갈림길: 400 칸별 오류/.test(t))
   const io = all.findIndex(t => /^⇄ HTTP POST \/api\/logs$/.test(t))
-  const code = all.findIndex(t => /content of \/c\.java/.test(t))
-  const code2 = all.findIndex(t => /content of \/d\.java/.test(t))
+  const code = all.findIndex(t => /content of (?:[A-Za-z]:)?[\\/]c\.java/.test(t))
+  const code2 = all.findIndex(t => /content of (?:[A-Za-z]:)?[\\/]d\.java/.test(t))
   const nextNode = all.findIndex(t => /4\. DB 저장/.test(t))
   expect(node).toBeGreaterThanOrEqual(0)
   expect(desc).toBeGreaterThan(node)
@@ -167,8 +167,8 @@ test('흐름도의 단계 노드를 누르면 그 단계로 넘어가야 한다'
   // Assert
   const all = await texts($)
   expect(all.some(t => /단계 3\/4 · 3\. 서버 검사 \(③④\)/.test(t))).toBe(true)
-  expect(all.some(t => /content of \/c\.java/.test(t))).toBe(true)
-  expect(all.some(t => /content of \/a\.js/.test(t))).toBe(false)
+  expect(all.some(t => /content of (?:[A-Za-z]:)?[\\/]c\.java/.test(t))).toBe(true)
+  expect(all.some(t => /content of (?:[A-Za-z]:)?[\\/]a\.js/.test(t))).toBe(false)
 })
 
 test('노드를 빠르게 연달아 누르면 마지막으로 누른 단계가 남아야 한다', async ($, on) => {
@@ -253,7 +253,7 @@ test('배치 버튼을 누르면 왼쪽 계단식 흐름도와 오른쪽 단계 
   expect(all.filter(t => /content of/.test(t)).length).toBe(1)
   const moved = await texts($, wide)
   expect(moved.some(t => /^⇄ HTTP POST \/api\/logs$/.test(t))).toBe(true)
-  expect(moved.some(t => /content of \/c\.java/.test(t))).toBe(true)
+  expect(moved.some(t => /content of (?:[A-Za-z]:)?[\\/]c\.java/.test(t))).toBe(true)
 })
 
 test('아코디언 배치는 레인을 열로 그려야 한다', async ($, on) => {
